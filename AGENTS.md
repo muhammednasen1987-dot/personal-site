@@ -34,17 +34,28 @@ Hostinger builds and serves this Next.js app on Linux images with older glibc (`
 ## 4. Light and Dark Themes
 
 - **Both themes required**: Every new component, page, and UI state must look intentional and maintain WCAG AA contrast in **both** light and dark modes.
-- **Theme strategy**: Use the semantic CSS variables in `src/app/globals.css` (`--ink`, `--ink-raised`, `--paper`, `--paper-dim`, `--brass`, `--olive`, `--destructive`, `--border`, `--popover`, etc.) together with Tailwind v4's class strategy (`@custom-variant dark (&:where(.dark, .dark *));`).
+- **Theme strategy**: Use the semantic CSS variables in `src/app/globals.css` (`--background`, `--foreground`, `--card`, `--surface-2`, `--primary`, `--accent-text`, `--secondary-accent`, `--status-*`, `--destructive`, `--border`, `--popover`, etc.) together with Tailwind v4's class strategy (`@custom-variant dark (&:where(.dark, .dark *));`).
 - **No hard-coded colors**: Do not introduce raw hex values or one-mode Tailwind palette classes (such as `text-red-300` or fixed light/dark backgrounds) that break readability in either theme.
 - **Zero-flash initialization & metadata**: Preserve the pre-paint inline `<script>` (`THEME_INIT_SCRIPT` in `src/lib/theme.ts`) inside `<head>` in `src/app/layout.tsx`, `suppressHydrationWarning` on `<html>`, `color-scheme` support, and `<meta name="theme-color">` for both modes. Never re-add a hard-coded `.dark` class in layouts or `DocumentAttrs`.
 
-## 5. Content Integrity Rules
+## 5. Design System (Direction B — Tech / Product)
+
+- **Typography** (`next/font/google` in `src/app/layout.tsx`, mapped by `html[lang]` in `src/app/globals.css`):
+  - **Arabic**: headings `Alexandria`, body `IBM Plex Sans Arabic` (`arabic`, `latin`, `latin-ext`).
+  - **English / Turkish**: headings `Space Grotesk`, body `Inter` (`latin`, `latin-ext`).
+  - **Monospace**: `IBM Plex Mono` (`latin`, `latin-ext`) for product names, indices, and technical metadata.
+- **Light tokens (`:root`)**: background `#F6FAFC` · surface/card `#FFFFFF` · surface-2 `#EAF2F6` · border `#D2E1EB` (strong `#B1CADB`) · text `#0B192C` · muted `#3E5469` · primary `#0E7490` (hover `#0B5C73`, fg `#FFFFFF`, accent text `#0C627A`, soft `#E0F3F8`, border `#99D5E6`) · secondary accent `#4F46E5` (text `#4338CA` on `#EEF0FE`, border `#C7D2FE`).
+- **Dark tokens (`.dark`)**: background `#07111F` · surface/card `#0C1A2E` · surface-2 `#12243D` · border `#1C3352` (strong `#2B4C75`) · text `#EDF5FC` · muted `#94ADC7` · primary `#22D3EE` (hover `#38E0F7`, fg `#041521`, accent text `#38DCF5`, soft `#0B293B`, border `#17546F`) · secondary accent `#818CF8` (text `#A5B4FC` on `#1B2145`, border `#3730A3`).
+- **Radii & surfaces**: `12px` cards, `10px` buttons and inputs, `8px` badges and icon controls, `16px` CTA panels, pill (`9999px`) status badges. Hero uses subtle engineering dot grid + dual radial glow (`.hero-surface`).
+- **Token-only rule**: All new components and styles must reference semantic Tailwind tokens (`bg-background`, `bg-card`, `bg-surface-2`, `text-foreground`, `text-muted-foreground`, `text-accent-text`, `bg-primary`, `border-border`, etc.) or CSS custom properties from `src/app/globals.css` — never hard-coded hex colors.
+
+## 6. Content Integrity Rules
 
 - **No invented testimonials** or fabricated social proof.
 - **No fake pricing** tables, placeholder tiers, or unverified packages.
 - **No public signup** flows or fake SaaS backends (`wa-platform` is built/deployed per walkthrough; contact uses direct email and a `mailto:` form).
 
-## 6. Local Verification Before Finishing
+## 7. Local Verification Before Finishing
 
 Before committing final work, verify:
 
