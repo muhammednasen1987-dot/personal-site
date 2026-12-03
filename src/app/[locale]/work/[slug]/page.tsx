@@ -381,7 +381,7 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
               {desktopShots.length > 0 && (
                 <div
                   className={cn(
-                    "grid gap-6",
+                    "grid gap-x-6 gap-y-8",
                     desktopShots.length > 1 ? "lg:grid-cols-2" : "grid-cols-1"
                   )}
                 >
@@ -406,7 +406,7 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
                         />
                       </BrowserFrame>
                       {shot.caption && (
-                        <figcaption className="text-sm text-muted-foreground">
+                        <figcaption className="text-sm leading-relaxed text-muted-foreground">
                           {shot.caption[raw]}
                         </figcaption>
                       )}
@@ -417,12 +417,20 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
 
               {mobileShots.length > 0 && (
                 <div className="surface-card p-6 sm:p-8">
-                  <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-center md:gap-12">
-                    {mobileShots.map((shot) => (
-                      <figure
-                        key={shot.src}
-                        className="flex flex-col items-center gap-4 text-center"
-                      >
+                  {mobileShots.length === 1 ? (
+                    <figure className="flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:justify-center md:gap-10 md:text-start">
+                      <PhoneFrame className="mx-0 shrink-0 max-w-[250px] sm:max-w-[260px]">
+                        <Image
+                          src={mobileShots[0].src}
+                          alt={mobileShots[0].alt[raw]}
+                          width={mobileShots[0].width}
+                          height={mobileShots[0].height}
+                          loading="eager"
+                          sizes="260px"
+                          className="h-auto w-full"
+                        />
+                      </PhoneFrame>
+                      <div className="flex max-w-md flex-col items-center gap-3 md:items-start">
                         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
                           <Smartphone
                             className="size-3.5 text-accent-text"
@@ -430,25 +438,47 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
                           />
                           <span>{copy.work.mobileView}</span>
                         </div>
-                        <PhoneFrame>
-                          <Image
-                            src={shot.src}
-                            alt={shot.alt[raw]}
-                            width={shot.width}
-                            height={shot.height}
-                            loading="eager"
-                            sizes="280px"
-                            className="h-auto w-full"
-                          />
-                        </PhoneFrame>
-                        {shot.caption && (
-                          <figcaption className="max-w-xs text-sm text-muted-foreground">
-                            {shot.caption[raw]}
+                        {mobileShots[0].caption && (
+                          <figcaption className="text-[0.95rem] leading-relaxed text-muted-foreground">
+                            {mobileShots[0].caption[raw]}
                           </figcaption>
                         )}
-                      </figure>
-                    ))}
-                  </div>
+                      </div>
+                    </figure>
+                  ) : (
+                    <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-center md:gap-12">
+                      {mobileShots.map((shot) => (
+                        <figure
+                          key={shot.src}
+                          className="flex flex-col items-center gap-4 text-center"
+                        >
+                          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                            <Smartphone
+                              className="size-3.5 text-accent-text"
+                              aria-hidden="true"
+                            />
+                            <span>{copy.work.mobileView}</span>
+                          </div>
+                          <PhoneFrame>
+                            <Image
+                              src={shot.src}
+                              alt={shot.alt[raw]}
+                              width={shot.width}
+                              height={shot.height}
+                              loading="eager"
+                              sizes="280px"
+                              className="h-auto w-full"
+                            />
+                          </PhoneFrame>
+                          {shot.caption && (
+                            <figcaption className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                              {shot.caption[raw]}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

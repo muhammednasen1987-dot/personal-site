@@ -488,7 +488,7 @@ export const dictionary = {
       title: "Çalışmalar",
       lead: "Pratik ortamlarda çalışmak üzere geliştirilen gerçek projeler — her vaka çalışması sorunu, çözümü ve teknoloji yığınını abartısız şekilde aktarır.",
       metaDescription:
-        "Muhammed Nasen'in seçili çalışmaları: Tabib klinik yönetim sistemi, Khaled Dersleri etkileşimli okuma uygulaması ve yerel WhatsApp Cloud ağ geçidi wa-platform.",
+        "Muhammed Nasen'in seçili çalışmaları: Tabib klinik yönetim sistemi, Halid'in Dersleri etkileşimli okuma uygulaması ve yerel WhatsApp Cloud ağ geçidi wa-platform.",
       filterLabel: "Projeleri kategoriye göre filtrele",
       filterAll: "Tümü",
       caseStudy: "Vaka çalışması",

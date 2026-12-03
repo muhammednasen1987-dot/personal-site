@@ -230,58 +230,106 @@ export const projects: readonly Project[] = [
     browserLabel: "tabib · demo",
     images: {
       cover: {
-        src: "/work/tabib/desktop.webp",
+        src: "/work/tabib/dashboard.webp",
         width: 1440,
         height: 900,
         device: "desktop",
         alt: {
-          ar: "شاشة تسجيل الدخول في النسخة التجريبية لمنصة طبيب على سطح المكتب",
-          en: "Desktop login screen of the Tabib clinic management platform demo",
-          tr: "Tabib klinik yönetim platformu demosunun masaüstü giriş ekranı",
+          ar: "لوحة عمل الطبيب في نظام طبيب وتعرض المريض الحالي في الغرفة وقائمة مواعيد اليوم والنتائج الجاهزة للمراجعة",
+          en: "Doctor workspace dashboard in Tabib showing the active patient in room, today's queue and appointments, and lab/imaging results ready for review",
+          tr: "Tabib doktor çalışma paneli: odadaki aktif hasta, günün randevu ve sıra listesi ile incelemeye hazır tetkik sonuçları",
         },
         caption: {
-          ar: "شاشة تسجيل الدخول للنسخة التجريبية مع تنبيه البيانات الوهمية والاختيار السريع للحسابات.",
-          en: "Demo login screen showing the sample-data banner and quick demo account picker.",
-          tr: "Örnek veri uyarısı ve hızlı demo hesap seçicisiyle demo giriş ekranı.",
+          ar: "لوحة عمل الطبيب: متابعة المريض الحالي في الغرفة، قائمة اليوم والانتظار، والمهام والنتائج المخبرية والشعاعية الجاهزة للمراجعة.",
+          en: "Doctor workspace dashboard: active in-room patient, today's queue and appointments, and clinical tasks and results ready for review.",
+          tr: "Doktor çalışma paneli: odadaki aktif hasta, günün sıra ve randevu listesi ile incelemeye hazır tetkik sonuçları.",
         },
       },
-      ogImage: "/work/tabib/desktop.webp",
+      ogImage: "/work/tabib/dashboard.webp",
       coverAlt: {
-        ar: "شاشة تسجيل الدخول في النسخة التجريبية لمنصة طبيب",
-        en: "Login screen of the Tabib clinic management platform demo",
-        tr: "Tabib klinik yönetim platformu demosunun giriş ekranı",
+        ar: "لوحة عمل الطبيب في نظام طبيب لإدارة العيادات والمراكز الطبية",
+        en: "Doctor workspace dashboard of the Tabib clinic management platform",
+        tr: "Tabib klinik yönetim platformunun doktor çalışma paneli",
       },
       gallery: [
         {
-          src: "/work/tabib/desktop.webp",
+          src: "/work/tabib/dashboard.webp",
           width: 1440,
           height: 900,
           device: "desktop",
           alt: {
-            ar: "واجهة تسجيل الدخول لنظام طبيب على شاشة سطح المكتب",
-            en: "Tabib public demo login interface on desktop",
-            tr: "Masaüstünde Tabib herkese açık demo giriş arayüzü",
+            ar: "لوحة عمل الطبيب في نظام طبيب مع المريض الحالي وقائمة اليوم والمهام والنتائج الحرجة",
+            en: "Tabib doctor workspace dashboard displaying the active patient, today's appointments and queue, tasks, and critical lab/radiology alerts",
+            tr: "Aktif hasta, günün randevu ve bekleme sırası, görevler ile kritik tetkik uyarılarını gösteren Tabib doktor çalışma paneli",
           },
           caption: {
-            ar: "واجهة الويب على سطح المكتب — شاشة الدخول العامة للنسخة التجريبية.",
-            en: "Desktop web interface — public demo login screen.",
-            tr: "Masaüstü web arayüzü — herkese açık demo giriş ekranı.",
+            ar: "لوحة عمل الطبيب — المريض الحالي في الغرفة، قائمة مواعيد وانتظار اليوم، ونتائج التحاليل والأشعة الجاهزة للمراجعة.",
+            en: "Doctor dashboard — active in-room patient, today's queue and appointments, and lab/imaging results ready for review.",
+            tr: "Doktor paneli — odadaki aktif hasta, günün sıra ve randevu listesi ile incelemeye hazır laboratuvar ve görüntüleme sonuçları.",
           },
         },
         {
-          src: "/work/tabib/mobile.webp",
+          src: "/work/tabib/patient-record.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "ملف المريض الطبي في نظام طبيب ويعرض التشخيصات والخط الزمني للزيارات والعلامات الحيوية والتنبيهات",
+            en: "Patient medical record in Tabib showing recorded diagnoses, chronological visit timeline, vital signs, clinical notes, and medications tabs",
+            tr: "Kayıtlı tanılar, kronolojik ziyaret akışı, yaşamsal bulgular ve klinik notları gösteren Tabib hasta tıbbi dosyası",
+          },
+          caption: {
+            ar: "ملف المريض الموحّد — التشخيصات المسجّلة، الخط الزمني للزيارات والعلامات الحيوية، وتبويبات الأدوية واللقاحات والوصول الطارئ.",
+            en: "Unified patient medical record — recorded diagnoses, chronological visit timeline with vitals, medications and vaccinations tabs, and emergency access.",
+            tr: "Bütünleşik hasta dosyası — kayıtlı tanılar, yaşamsal bulgularla kronolojik ziyaret akışı, ilaç ve aşı sekmeleri ile acil erişim.",
+          },
+        },
+        {
+          src: "/work/tabib/reception.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "لوحة عمل الاستقبال في نظام طبيب وتعرض حجوزات اليوم وحالة الغرف والعيادات وأعداد المنتظرين",
+            en: "Reception workspace in Tabib showing clinic room occupancy and waiting queue counts across departments alongside today's appointments",
+            tr: "Bölümlere göre poliklinik oda doluluğu ve bekleme sayılarıyla günün randevularını gösteren Tabib resepsiyon ekranı",
+          },
+          caption: {
+            ar: "الاستقبال والمواعيد — حالة الغرف والعيادات وأعداد المنتظرين حسب الأقسام إلى جانب جدول حجوزات اليوم وحجز الأدوار.",
+            en: "Reception & appointments — live clinic room status and waiting counts across departments alongside today's bookings.",
+            tr: "Resepsiyon ve randevular — bölümler genelinde canlı poliklinik oda durumu, bekleme sıraları ve günün randevu listesi.",
+          },
+        },
+        {
+          src: "/work/tabib/finance.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "شاشة الإدارة المالية والصندوق في نظام طبيب مع ملخص الوردية وأدراج العملات وفواتير المرضى والتحصيل",
+            en: "Finance and cashbox screen in Tabib showing shift balances, multi-currency cash drawers, and the patient billing and collection table",
+            tr: "Vardiya özeti, çoklu para birimli kasa çekmeceleri ve hasta fatura tahsilat tablosunu gösteren Tabib finans ve kasa ekranı",
+          },
+          caption: {
+            ar: "الإدارة المالية والصندوق — ملخص وردية الصندوق وأدراج العملات المتعددة، وجدول فواتير المرضى والتحصيل والخزينة.",
+            en: "Finance & cashbox — shift summary, multi-currency drawers, and patient invoicing, collections, and treasury tabs.",
+            tr: "Finans ve kasa yönetimi — açık vardiya özeti, çoklu para birimli kasa çekmeceleri ve hasta fatura tahsilat tablosu.",
+          },
+        },
+        {
+          src: "/work/tabib/mobile-encounter.webp",
           width: 780,
           height: 1688,
           device: "mobile",
           alt: {
-            ar: "واجهة تسجيل الدخول لنظام طبيب على شاشة الهاتف المحمول",
-            en: "Tabib public demo login interface on mobile",
-            tr: "Mobilde Tabib herkese açık demo giriş arayüzü",
+            ar: "شاشة المعاينة السريرية لقسم أمراض القلب في نظام طبيب على الهاتف المحمول مع سبب الزيارة والعلامات الحيوية",
+            en: "Mobile clinical encounter screen for cardiology in Tabib showing patient header, triage priority, chief complaint, and vital signs",
+            tr: "Hasta başlığı, triyaj önceliği, başvuru şikâyeti ve yaşamsal bulgularla mobilde Tabib kardiyoloji klinik muayene ekranı",
           },
           caption: {
-            ar: "تصميم متجاوب للهاتف المحمول يتيح الوصول السريع من أي جهاز.",
-            en: "Responsive mobile layout adapted for phones.",
-            tr: "Telefon ekranlarına uyarlanmış mobil görünüm.",
+            ar: "المعاينة السريرية على الهاتف المحمول — الفرز الأولي، سبب الزيارة، والعلامات الحيوية المحسوبة تلقائياً بتصميم متجاوب.",
+            en: "Clinical encounter on mobile — responsive triage priority, chief complaint, and automatically calculated vital sign indicators.",
+            tr: "Mobilde klinik muayene — duyarlı arayüzde triyaj önceliği, başvuru şikâyeti ve otomatik hesaplanan yaşamsal bulgular.",
           },
         },
       ],
@@ -294,7 +342,7 @@ export const projects: readonly Project[] = [
     title: {
       ar: "دروس خالد",
       en: "Khaled's Lessons",
-      tr: "Khaled Dersleri",
+      tr: "Halid'in Dersleri",
     },
     summary: {
       ar: "لعبة ويب تفاعلية لتعليم الأطفال قراءة اللغة التركية والحساب عبر سلّم مقاطع ونجوم تقدّم.",
@@ -401,14 +449,14 @@ export const projects: readonly Project[] = [
         alt: {
           ar: "شاشة سلّم القراءة لحرف الميم في تطبيق دروس خالد مع عرض بطاقات الحروف والنجوم",
           en: "Letter M reading ladder screen in Khaled's Lessons showing letter tiles, star progress, and step buttons",
-          tr: "Khaled Dersleri uygulamasında harf kartları, yıldız ilerlemesi ve basamak düğmeleriyle M harfi okuma merdiveni",
+          tr: "Halid'in Dersleri uygulamasında harf kartları, yıldız ilerlemesi ve basamak düğmeleriyle M harfi okuma merdiveni",
         },
       },
       ogImage: "/work/khaled-lessons/desktop.webp",
       coverAlt: {
         ar: "سلّم القراءة لحرف الميم في تطبيق دروس خالد",
         en: "Letter M reading ladder in Khaled's Lessons",
-        tr: "Khaled Dersleri uygulamasında M harfi okuma merdiveni",
+        tr: "Halid'in Dersleri uygulamasında M harfi okuma merdiveni",
       },
       gallery: [
         {
@@ -419,7 +467,7 @@ export const projects: readonly Project[] = [
           alt: {
             ar: "الشاشة الرئيسية لتطبيق دروس خالد مع تبويبي القراءة والرياضيات وقائمة الدروس",
             en: "Main screen of Khaled's Lessons with Reading and Math tabs and the lesson list",
-            tr: "Okuma ve Matematik sekmeleri ile ders listesini gösteren Khaled Dersleri ana ekranı",
+            tr: "Okuma ve Matematik sekmeleri ile ders listesini gösteren Halid'in Dersleri ana ekranı",
           },
           caption: {
             ar: "الشاشة الرئيسية لاختيار القسم (قراءة أو رياضيات) والدروس المتاحة.",
@@ -451,7 +499,7 @@ export const projects: readonly Project[] = [
           alt: {
             ar: "عرض سلّم القراءة في تطبيق دروس خالد على شاشة الهاتف المحمول",
             en: "Letter M reading ladder in Khaled's Lessons on a mobile screen",
-            tr: "Mobil ekranda Khaled Dersleri M harfi okuma merdiveni",
+            tr: "Mobil ekranda Halid'in Dersleri M harfi okuma merdiveni",
           },
           caption: {
             ar: "تجربة لمس واضحة ومريحة للأطفال على شاشة الهاتف.",
