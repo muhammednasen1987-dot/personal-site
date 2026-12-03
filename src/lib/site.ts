@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 export const site = {
   nameAr: "محمد نعسان",
   nameEn: "Muhammed Nasen",
@@ -8,6 +10,6 @@ export const site = {
   origin: "https://muhammednasen.com",
 } as const;
 
-export function displayName(locale: "ar" | "en") {
+export function displayName(locale: Locale) {
   return locale === "ar" ? site.nameAr : site.nameEn;
 }

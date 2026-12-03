@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { DocumentAttrs } from "@/components/document-attrs";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { isLocale, t, type Locale } from "@/lib/i18n";
+import { isLocale, localeAlternates, locales, t, type Locale } from "@/lib/i18n";
+import { displayName } from "@/lib/site";
 
 type Props = {
   children: React.ReactNode;
@@ -11,7 +12,7 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return [{ locale: "ar" }, { locale: "en" }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,14 +21,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const copy = t(raw);
   return {
     title: {
-      absolute: copy.meta.title,
+      default: copy.meta.title,
+      template: `%s · ${displayName(raw)}`,
     },
     description: copy.meta.description,
-    alternates: {
-      languages: {
-        ar: "/",
-        en: "/en",
-      },
+    alternates: localeAlternates(raw, "/"),
+    openGraph: {
+      title: copy.meta.title,
+      description: copy.meta.description,
+      locale: copy.htmlLang,
+      alternateLocale: locales.filter((l) => l !== raw),
+      type: "website",
     },
   };
 }
@@ -42,7 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang="${locale}";document.documentElement.dir="${locale === "ar" ? "rtl" : "ltr"}";document.documentElement.classList.add("dark");`,
+          __html: `document.documentElement.lang="${copy.htmlLang}";document.documentElement.dir="${copy.dir}";document.documentElement.classList.add("dark");`,
         }}
       />
       <DocumentAttrs locale={locale} />

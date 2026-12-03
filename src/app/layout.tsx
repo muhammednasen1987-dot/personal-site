@@ -8,28 +8,28 @@ import "./globals.css";
 export const revalidate = 60;
 
 const body = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
+  subsets: ["arabic", "latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
 
 const latin = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-ibm",
   display: "swap",
 });
 
 const display = Amiri({
-  subsets: ["arabic", "latin"],
+  subsets: ["arabic", "latin", "latin-ext"],
   weight: ["400", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
 const serif = Instrument_Serif({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: "400",
   variable: "--font-serif",
   display: "swap",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     description:
       "أعمل بشكل مستقل على بناء أنظمة عملية: بوابات واتساب، أتمتة سير العمل، ووكلاء ذكاء اصطناعي قابلة للنشر.",
     locale: "ar",
-    alternateLocale: "en",
+    alternateLocale: ["en", "tr"],
     type: "website",
   },
   icons: {

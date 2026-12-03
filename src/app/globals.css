@@ -127,7 +127,9 @@
     line-height: 1.9;
   }
 
-  html[lang="en"] body {
+  html[lang="en"] body,
+  html[lang="tr"] body {
+    font-family: var(--font-ibm), var(--font-body), "IBM Plex Sans", sans-serif;
     font-size: 1.02rem;
     line-height: 1.75;
   }
@@ -149,7 +151,8 @@
   line-height: 1.28;
 }
 
-html[lang="en"] .display {
+html[lang="en"] .display,
+html[lang="tr"] .display {
   font-family: var(--font-serif), "Instrument Serif", serif;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -163,6 +166,11 @@ html[lang="en"] .display {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--brass);
+}
+
+html[lang="en"] .kicker,
+html[lang="tr"] .kicker {
+  font-family: var(--font-ibm), var(--font-body), "IBM Plex Sans", sans-serif;
 }
 
 html[lang="ar"] .kicker {

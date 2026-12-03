@@ -21,7 +21,10 @@ export function SiteFooter({
           </div>
           <p className="text-sm text-paper-dim">{copy.footer.note}</p>
         </div>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <nav
+          className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
+          aria-label={copy.nav.footerNav}
+        >
           {navItems(locale).map((item) => (
             <Link
               key={item.key}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isLocale, t } from "@/lib/i18n";
+import { isLocale, localeAlternates, t } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -8,7 +8,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: t(locale).about.title };
+  return {
+    title: t(locale).about.title,
+    alternates: localeAlternates(locale, "/about"),
+  };
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { localePath, type Locale } from "@/lib/i18n";
+import { defaultLocale, localePath, locales, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 const publicPaths = ["/", "/products", "/services", "/about", "/contact"] as const;
@@ -11,17 +11,18 @@ function absoluteUrl(locale: Locale, path: (typeof publicPaths)[number]) {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return publicPaths.flatMap((path) => {
-    const ar = absoluteUrl("ar", path);
-    const en = absoluteUrl("en", path);
+    const urls = Object.fromEntries(
+      locales.map((locale) => [locale, absoluteUrl(locale, path)])
+    ) as Record<Locale, string>;
+
     const languages = {
-      ar,
-      en,
-      "x-default": ar,
+      ...urls,
+      "x-default": urls[defaultLocale],
     };
 
-    return [
-      { url: ar, alternates: { languages } },
-      { url: en, alternates: { languages } },
-    ];
+    return locales.map((locale) => ({
+      url: urls[locale],
+      alternates: { languages },
+    }));
   });
 }

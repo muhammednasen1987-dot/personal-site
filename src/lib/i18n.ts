@@ -1,6 +1,12 @@
-export const locales = ["ar", "en"] as const;
+export const locales = ["ar", "en", "tr"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "ar";
+
+export const localeShortLabels: Record<Locale, string> = {
+  ar: "ع",
+  en: "EN",
+  tr: "TR",
+};
 
 const localePrefixPattern = new RegExp(`^/(${locales.join("|")})(?=/|$)`);
 
@@ -22,10 +28,20 @@ export function localePath(locale: Locale, path = "/"): string {
   return locale === defaultLocale ? normalized || "/" : `/${locale}${normalized}`;
 }
 
-export function switchLocale(locale: Locale, pathname: string): string {
-  const stripped = currentPath(pathname);
-  const next: Locale = locale === "ar" ? "en" : "ar";
-  return localePath(next, stripped);
+export function switchLocale(targetLocale: Locale, pathname: string): string {
+  return localePath(targetLocale, currentPath(pathname));
+}
+
+export function localeAlternates(locale: Locale, path = "/") {
+  return {
+    canonical: localePath(locale, path),
+    languages: {
+      ar: localePath("ar", path),
+      en: localePath("en", path),
+      tr: localePath("tr", path),
+      "x-default": localePath(defaultLocale, path),
+    },
+  };
 }
 
 export const dictionary = {
@@ -43,8 +59,22 @@ export const dictionary = {
       services: "الخدمات",
       about: "عنّي",
       contact: "تواصل",
-      language: "English",
-      languageAria: "التبديل إلى الإنجليزية",
+      languageLabel: "اللغة",
+      languageSwitcher: "اختيار اللغة",
+      languageCurrent: "اللغة الحالية",
+      languages: {
+        ar: "العربية",
+        en: "الإنجليزية",
+        tr: "التركية",
+      },
+      switchTo: {
+        ar: "التبديل إلى العربية",
+        en: "التبديل إلى الإنجليزية",
+        tr: "التبديل إلى التركية",
+      },
+      primaryNav: "التنقل الرئيسي",
+      mobileNav: "قائمة الجوال",
+      footerNav: "روابط التذييل",
       menu: "القائمة",
       close: "إغلاق",
     },
@@ -196,6 +226,10 @@ export const dictionary = {
       rights: "محمد نعسان",
       note: "عمل مستقل — لا شهادات عملاء مخترعة.",
     },
+    notFound: {
+      title: "الصفحة غير موجودة",
+      home: "الرئيسية",
+    },
   },
   en: {
     dir: "ltr" as const,
@@ -211,8 +245,22 @@ export const dictionary = {
       services: "Services",
       about: "About",
       contact: "Contact",
-      language: "العربية",
-      languageAria: "Switch to Arabic",
+      languageLabel: "Language",
+      languageSwitcher: "Language selection",
+      languageCurrent: "Current language",
+      languages: {
+        ar: "Arabic",
+        en: "English",
+        tr: "Turkish",
+      },
+      switchTo: {
+        ar: "Switch to Arabic",
+        en: "Switch to English",
+        tr: "Switch to Turkish",
+      },
+      primaryNav: "Primary navigation",
+      mobileNav: "Mobile navigation",
+      footerNav: "Footer navigation",
       menu: "Menu",
       close: "Close",
     },
@@ -363,6 +411,196 @@ export const dictionary = {
     footer: {
       rights: "Muhammed Nasen",
       note: "Independent work — no invented testimonials.",
+    },
+    notFound: {
+      title: "Page not found",
+      home: "Home",
+    },
+  },
+  tr: {
+    dir: "ltr" as const,
+    htmlLang: "tr",
+    meta: {
+      title: "Muhammed Nasen — teknik çözümler, otomasyon ve yapay zeka",
+      description:
+        "Bağımsız çalışarak pratik sistemler geliştiriyorum: WhatsApp ağ geçitleri, iş akışı otomasyonu ve yayına alınabilir yapay zeka ajanları.",
+    },
+    nav: {
+      home: "Ana Sayfa",
+      products: "Ürünler",
+      services: "Hizmetler",
+      about: "Hakkımda",
+      contact: "İletişim",
+      languageLabel: "Dil",
+      languageSwitcher: "Dil seçimi",
+      languageCurrent: "Geçerli dil",
+      languages: {
+        ar: "Arapça",
+        en: "İngilizce",
+        tr: "Türkçe",
+      },
+      switchTo: {
+        ar: "Arapça diline geç",
+        en: "İngilizce diline geç",
+        tr: "Türkçe diline geç",
+      },
+      primaryNav: "Ana gezinme",
+      mobileNav: "Mobil menü",
+      footerNav: "Alt bilgi bağlantıları",
+      menu: "Menü",
+      close: "Kapat",
+    },
+    brand: {
+      name: "Muhammed Nasen",
+      mark: "N",
+      place: "İstanbul · Suriye",
+      field: "Teknik çözümler · Otomasyon · Yapay zeka",
+    },
+    home: {
+      eyebrow: "İstanbul · Suriye",
+      headline: "Teknik çözümler, otomasyon ve yapay zeka",
+      lead: "Bağımsız çalışarak işin yürüdüğü yerde çalışan sistemler geliştiriyorum: yerel bir WhatsApp ağ geçidi, süreç otomasyonu ve mevcut iş akışına eklenen ajanlar — alışılmış tanıtım gürültüsü olmadan.",
+      primary: "Tanıtım talep et",
+      secondary: "wa-platform'u incele",
+      featuredKicker: "Ürün",
+      featuredTitle: "wa-platform",
+      featuredSubtitle: "Yerel WhatsApp Cloud ağ geçidi",
+      featuredBody:
+        "WhatsApp Cloud görüşmelerini almak ve yönetmek için bir platform: yerel yönetim paneli, hesap yalıtımı, oturumlar ve değiştirilebilir yapay zeka ajanları. Sizinle birlikte kurulur ve yayına alınır — herkese açık bir kayıt sistemi değildir.",
+      featuredCta: "Platform detayları",
+      servicesKicker: "Neler sunuyorum",
+      servicesTitle: "Somut işler, yapay bir katalog değil",
+      contactBandTitle: "Çalıştırmak istediğiniz bir süreç varsa",
+      contactBandBody:
+        "Sorunu olduğu gibi anlatın. E-postayla dönüş yapar, bir tanıtımın uygun olup olmadığını belirtirim.",
+      contactBandCta: "syria4future@gmail.com",
+    },
+    products: {
+      title: "Ürünler",
+      lead: "Bugün somut bir ürün var. Gerisi ihtiyaç doğduğunda geliştirilir — rafta bekleyen vaatler olarak değil.",
+      kicker: "Güncel ürün",
+      name: "wa-platform",
+      tagline: "Yerel bir WhatsApp Cloud ağ geçidi — otomasyon ve gelen kutusu",
+      intro:
+        "WhatsApp Cloud'u değiştirilebilir bir ajana bağlayan genel bir platform; oturumlar, yetkiler ve yerel yönetim paneliyle birlikte. Python ve FastAPI ile yazıldı; kendi bilgisayarınızda veya sunucunuzda çalışır.",
+      honest:
+        "Herkese açık bir SaaS ya da self-servis kayıt sayfası değildir. Tanıtım veya kurulum için iletişime geçin.",
+      cta: "Tanıtım talep et",
+      stack: "Python · FastAPI · yerel yönetim paneli",
+      specsTitle: "Platformun gerçekte yaptıkları",
+      specs: [
+        {
+          num: "01",
+          title: "WhatsApp Cloud alımı",
+          body: "Meta sözleşmesi için yerel bir webhook, platforma her zaman onay yanıtı ve mesaj kimliklerinin disk üzerinde tekilleştirilmesi.",
+        },
+        {
+          num: "02",
+          title: "Yerel yönetim paneli",
+          body: "Durum, ajanlar, yönergeler, oturumlar, yetkiler, WhatsApp, olaylar ve ayarlar. Panel tünel üzerinden dışarıya açılmaz.",
+        },
+        {
+          num: "03",
+          title: "Hesap ve oturum yalıtımı",
+          body: "Her kanal, gönderen ve ajan için ayrı oturum. Başlangıç ve takip yönergeleri; bekleme süresi dolduğunda oturum kapanır ve bağlam birbirine karışmaz.",
+        },
+        {
+          num: "04",
+          title: "Değiştirilebilir ajanlar",
+          body: "Bir ajan kaydı ve çalışma zamanı bağdaştırıcısı. Geniş yetkiler açmadan yerel bir CLI ajanı ya da API bağdaştırıcısı eklenebilir.",
+        },
+        {
+          num: "05",
+          title: "Varsayılan olarak reddeden yetkiler",
+          body: "Açıkça tanımlanmadıkça hiçbir yetki verilmez: ajan × kaynak × işlem. Joker yetkiler açık onay gerektirir.",
+        },
+        {
+          num: "06",
+          title: "Yerel çalışma, gizli anahtar koruması",
+          body: "Veriler diskte tutulur, gizli anahtarlar ortam dosyasından okunur, günlükler değerleri maskeler. Tünel yalnızca mesaj alım noktasını yayınlar.",
+        },
+      ],
+      outTitle: "Bu sürümün kapsamadıkları",
+      outItems: [
+        "Zorunlu bir bulut veritabanı",
+        "Self-servis kayıt veya herkese açık fiyatlandırma",
+        "Hazır sektör mantığı (randevu, ödeme, mağaza)",
+        "İnternete açık bir yönetim konsolu",
+      ],
+    },
+    services: {
+      title: "Hizmetler",
+      lead: "Hazır paketler değil, çalışma kapsamları. Her iş, mevcut süreç netleştikten sonra belirlenir.",
+      items: [
+        {
+          num: "01",
+          title: "Özel otomasyon",
+          body: "Dağınık sistemleri birbirine bağlar, tekrarlayan manuel işi azaltır ve kırılgan tablolara dayanmadan her gün çalışabilecek bir akış kurar.",
+        },
+        {
+          num: "02",
+          title: "İş akışları için yapay zeka ajanları",
+          body: "Bağlamı okuyup bir sonraki adımı ya da yanıtı hazırlayan, sınırları tanımlı bir ajan. Dosyalarınıza sınırsız erişen bir kara kutu değil.",
+        },
+        {
+          num: "03",
+          title: "WhatsApp ve gelen kutusu sistemleri",
+          body: "wa-platform'da olduğu gibi alım, oturumlar, yönlendirme ve yerel panel — kendi numaralarınıza ve hesaplarınıza göre uyarlanır.",
+        },
+        {
+          num: "04",
+          title: "Genel teknik çözümler",
+          body: "Gerçekten ihtiyaç duyduğunuz aracı kurup çalıştırmak: bir arayüz, bir servis ya da sistemler arası bir köprü. Uydurma platform özellikleri olmadan.",
+        },
+      ],
+      howTitle: "Çalışma nasıl başlar",
+      how: [
+        "Mevcut sistemi ve ihtiyacı özetleyen kısa bir mesaj.",
+        "Uygunsa ucu açık vaatler yerine net bir kapsam.",
+        "Sizinle birlikte geliştirme ve kurulum; çalışır durumda teslim.",
+      ],
+      cta: "Bana yazın",
+    },
+    about: {
+      title: "Hakkımda",
+      lead: "Kısa bir not. Sabit olanın ötesinde bir şey yok.",
+      p1: "Muhammed Nasen. Bağımsız çalışarak otomasyon araçları, yapay zeka ajanları ve pratik teknik sistemler geliştiriyorum.",
+      p2: "İstanbul ve Suriye bağlamında çalışıyorum. Bir sistemin yerel olarak, net sınırlarla çalışabilmesini ve var olmayan herkese açık bir platform iddiası taşımamasını önemsiyorum.",
+      p3: "Bugün geliştirdiğim ve tanıtımını yapabildiğim somut ürün wa-platform: yerel yönetim paneli ve değiştirilebilir ajanlara sahip bir WhatsApp Cloud ağ geçidi.",
+      linksTitle: "Sabit bağlantılar",
+      emailLabel: "E-posta",
+      githubLabel: "GitHub",
+      facebookLabel: "Facebook",
+    },
+    contact: {
+      title: "İletişim",
+      lead: "İletişim kanalı e-postadır. Form, e-posta uygulamanızda bir taslak açar — bu sayfanın arkasında sahte bir sunucu yoktur.",
+      emailLabel: "Doğrudan e-posta",
+      copy: "Adresi kopyala",
+      copied: "Adres kopyalandı",
+      formTitle: "Mesaj yazın",
+      name: "Adınız",
+      namePh: "Adınız soyadınız",
+      email: "E-posta adresiniz",
+      emailPh: "you@example.com",
+      subject: "Konu",
+      subjectPh: "Tanıtım · wa-platform / otomasyon / diğer",
+      message: "Mesaj",
+      messagePh: "Mevcut sistemi ve çalıştırmak istediğiniz süreci anlatın.",
+      submit: "E-posta uygulamasında aç",
+      opened: "E-posta uygulamanız açılmalıdır. Hiçbir şey açılmazsa yukarıdaki adrese doğrudan yazabilirsiniz.",
+      errorName: "Ad alanı zorunludur.",
+      errorEmail: "Geçerli bir e-posta adresi gereklidir.",
+      errorMessage: "Mesaj alanı zorunludur.",
+      github: "GitHub",
+    },
+    footer: {
+      rights: "Muhammed Nasen",
+      note: "Bağımsız çalışma — uydurma müşteri yorumları yok.",
+    },
+    notFound: {
+      title: "Sayfa bulunamadı",
+      home: "Ana Sayfa",
     },
   },
 } as const;
