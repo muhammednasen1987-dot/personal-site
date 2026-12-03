@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { dictionary, localePath } from "@/lib/i18n";
+import { defaultLocale, dictionary, localePath } from "@/lib/i18n";
+import { displayName } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: `${dictionary[defaultLocale].notFound.title} · ${displayName(defaultLocale)}`,
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (

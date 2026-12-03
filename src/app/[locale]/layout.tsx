@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DocumentAttrs } from "@/components/document-attrs";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { isLocale, localeAlternates, locales, t, type Locale } from "@/lib/i18n";
+import { isLocale, locales, t, type Locale } from "@/lib/i18n";
 import { displayName } from "@/lib/site";
 
 type Props = {
@@ -25,10 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       template: `%s · ${displayName(raw)}`,
     },
     description: copy.meta.description,
-    alternates: localeAlternates(raw, "/"),
     openGraph: {
-      title: copy.meta.title,
-      description: copy.meta.description,
       locale: copy.htmlLang,
       alternateLocale: locales.filter((l) => l !== raw),
       type: "website",
