@@ -55,7 +55,18 @@ Hostinger builds and serves this Next.js app on Linux images with older glibc (`
 - **No fake pricing** tables, placeholder tiers, or unverified packages.
 - **No public signup** flows or fake SaaS backends (`wa-platform` is built/deployed per walkthrough; contact uses direct email and a `mailto:` form).
 
-## 7. Local Verification Before Finishing
+## 7. Portfolio ("Work")
+
+- **Data & assets**: All portfolio entries live in `src/lib/projects.ts` (typed with localized `ar`/`en`/`tr` copy and static metadata); optimized screenshots live under `public/work/<slug>/`.
+- **How to add a project**:
+  1. Capture light-mode screenshots (desktop `1440×900` and mobile `390×844`), convert them to WebP under `public/work/<slug>/`, and verify each file stays under `250 KB`.
+  2. Add one typed entry to `projects` in `src/lib/projects.ts` (with localized title, summary, tags, client/type, problem, solution, features, non-localized `techStack`, optional `liveUrl`/`demoNote`/`year`, `images`, `featured`, and `order`). Add a new tag to `TAGS` if needed.
+  3. `/[locale]/work`, `/[locale]/work/[slug]`, Home's "Selected work" grid (`featured: true`), static params, and `src/app/sitemap.ts` update automatically from `src/lib/projects.ts`.
+  4. Re-run typecheck, lint, and production build before committing.
+- **Image size & honesty rules**: Keep every image under `public/work/<slug>/` in WebP format and strictly `< 250 KB`. If a project has no public UI screenshot (like `wa-platform`), use a token-based CSS/SVG branded cover component (`brandedCover`) plus a clean static OG graphic — never fabricate fake screenshots.
+- **Content honesty**: Describe only verifiable behavior observed on the live product or repository. Never invent clients, testimonials, metrics, prices, or launch dates (omit `year` if unknown), and clearly label public demos that use sample/fake data.
+
+## 8. Local Verification Before Finishing
 
 Before committing final work, verify:
 
