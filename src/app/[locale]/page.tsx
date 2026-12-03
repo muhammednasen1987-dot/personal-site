@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   MessageSquare,
 } from "lucide-react";
+import { HomeHero } from "@/components/home-hero";
 import { ProjectCard } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { isLocale, localeAlternates, localePath, t } from "@/lib/i18n";
@@ -50,55 +51,7 @@ export default async function HomePage({
   return (
     <div>
       {/* Hero */}
-      <section className="hero-surface relative overflow-hidden">
-        <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
-          <div className="max-w-3xl">
-            <div className="mb-6 flex flex-wrap items-center gap-2.5">
-              <span className="status-pill">
-                <span className="status-dot" aria-hidden="true" />
-                <span>{copy.home.status}</span>
-              </span>
-              <span className="meta-tag">{copy.home.eyebrow}</span>
-            </div>
-
-            <h1 className="heading-hero text-foreground">
-              {copy.home.headlinePrefix}
-              <span className="text-accent-text">
-                {copy.home.headlineAccent}
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-[660px] text-[clamp(1.02rem,1.35vw,1.14rem)] text-muted-foreground">
-              {copy.home.lead}
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
-                href={localePath(raw, "/contact")}
-                className={cn(
-                  buttonVariants({ variant: "default" }),
-                  "w-full sm:w-auto"
-                )}
-              >
-                <span>{copy.home.primary}</span>
-                <ArrowRight
-                  className="size-4 rtl:rotate-180"
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link
-                href={localePath(raw, "/work")}
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  "w-full sm:w-auto"
-                )}
-              >
-                {copy.home.secondary}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero locale={raw} copy={copy} />
 
       <div className="section-divider" aria-hidden="true" />
 
