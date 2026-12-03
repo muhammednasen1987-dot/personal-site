@@ -53,7 +53,7 @@ Hostinger builds and serves this Next.js app on Linux images with older glibc (`
 
 - **No invented testimonials** or fabricated social proof.
 - **No fake pricing** tables, placeholder tiers, or unverified packages.
-- **No public signup** flows or fake SaaS backends (`wa-platform` is built/deployed per walkthrough; contact uses direct email and a `mailto:` form).
+- **No public signup** flows or fake SaaS backends (`wa-platform` is built/deployed per walkthrough; contact offers direct email, an optional WhatsApp link when `site.whatsapp` is set, and a contact form that submits to `POST /api/contact` via SMTP with automatic `mailto:` fallback when runtime SMTP env vars are absent). Optional runtime env vars (configured in Hostinger's environment variables panel, never committed, never required at build time): `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and optional `CONTACT_TO` (defaults to `site.email`). See `.env.example`.
 
 ## 7. Portfolio ("Work")
 
