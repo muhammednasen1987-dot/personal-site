@@ -52,7 +52,7 @@ export function SiteFooter({
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5 text-xs text-muted-foreground">
           <span>{copy.footer.note}</span>
           <Link
-            href={localePath(locale, "/products")}
+            href={localePath(locale, "/work/wa-platform")}
             className="font-mono text-muted-foreground transition-colors hover:text-accent-text"
             dir="ltr"
           >

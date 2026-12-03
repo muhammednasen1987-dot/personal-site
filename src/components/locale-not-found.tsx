@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { defaultLocale, isLocale, localePath, t } from "@/lib/i18n";
+import { displayName } from "@/lib/site";
 
 export function LocaleNotFound() {
   const params = useParams<{ locale?: string }>();
@@ -12,6 +14,11 @@ export function LocaleNotFound() {
       ? params.locale
       : defaultLocale;
   const copy = t(locale);
+  const pageTitle = `${copy.notFound.title} · ${displayName(locale)}`;
+
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col justify-center px-4 py-20 sm:px-6">

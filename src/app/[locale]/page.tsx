@@ -3,16 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
-  ArrowUpRight,
   Bot,
   Mail,
   MessageSquare,
   Workflow,
   Wrench,
 } from "lucide-react";
-import { Mark } from "@/components/mark";
+import { ProjectCard } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { isLocale, localeAlternates, localePath, t } from "@/lib/i18n";
+import { getFeaturedProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -39,13 +39,14 @@ export default async function HomePage({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const copy = t(raw);
+  const featuredProjects = getFeaturedProjects();
   const services = copy.services.items;
 
   return (
     <div>
       <section className="hero-surface relative overflow-hidden">
-        <div className="mx-auto grid max-w-[1160px] gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12 lg:py-24">
-          <div className="min-w-0">
+        <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+          <div className="max-w-3xl">
             <div className="mb-6 flex flex-wrap items-center gap-2.5">
               <span className="status-pill">
                 <span className="status-dot" aria-hidden="true" />
@@ -68,7 +69,10 @@ export default async function HomePage({
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href={localePath(raw, "/contact")}
-                className={cn(buttonVariants({ variant: "default" }), "w-full sm:w-auto")}
+                className={cn(
+                  buttonVariants({ variant: "default" }),
+                  "w-full sm:w-auto"
+                )}
               >
                 <span>{copy.home.primary}</span>
                 <ArrowRight
@@ -77,45 +81,54 @@ export default async function HomePage({
                 />
               </Link>
               <Link
-                href={localePath(raw, "/products")}
-                className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}
+                href={localePath(raw, "/work/wa-platform")}
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "w-full sm:w-auto"
+                )}
               >
                 {copy.home.secondary}
               </Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          <aside className="surface-card relative overflow-hidden p-6 sm:p-8">
-            <div
-              className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+      <div className="section-divider" aria-hidden="true" />
+
+      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="section-kicker">{copy.home.workKicker}</p>
+            <h2 className="heading-section mt-2 text-foreground">
+              {copy.home.workTitle}
+            </h2>
+            <p className="mt-3 text-[0.98rem] text-muted-foreground">
+              {copy.home.workLead}
+            </p>
+          </div>
+          <Link
+            href={localePath(raw, "/work")}
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
+          >
+            <span>{copy.home.workAllCta}</span>
+            <ArrowRight
+              className="size-4 rtl:rotate-180"
               aria-hidden="true"
             />
-            <div className="flex items-center justify-between gap-3">
-              <p className="section-kicker">{copy.home.featuredKicker}</p>
-              <Mark className="size-9" />
-            </div>
-            <h2 className="mt-4 font-mono text-2xl font-semibold tracking-tight text-foreground">
-              {copy.home.featuredTitle}
-            </h2>
-            <p className="mt-1 text-[0.98rem] font-semibold text-accent-text">
-              {copy.home.featuredSubtitle}
-            </p>
-            <p className="mt-3.5 text-[0.94rem] leading-relaxed text-muted-foreground">
-              {copy.home.featuredBody}
-            </p>
-            <div className="mt-6 border-t border-border pt-4">
-              <Link
-                href={localePath(raw, "/products")}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
-              >
-                <span>{copy.home.featuredCta}</span>
-                <ArrowUpRight
-                  className="size-4 rtl:-scale-x-100"
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-          </aside>
+          </Link>
+        </div>
+
+        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={raw}
+              copy={copy}
+              headingAs="h3"
+            />
+          ))}
         </div>
       </section>
 
