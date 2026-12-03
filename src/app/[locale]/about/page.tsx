@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { isLocale, t } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -14,38 +15,51 @@ export default async function AboutPage({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-      <h1 className="display text-4xl sm:text-5xl">{a.title}</h1>
-      <p className="mt-5 text-lg text-paper-dim">{a.lead}</p>
-      <div className="mt-10 space-y-6 text-lg text-paper">
+      <p className="section-kicker">{copy.brand.place}</p>
+      <h1 className="heading-page mt-2 text-foreground">{a.title}</h1>
+      <p className="mt-4 text-lg text-muted-foreground">{a.lead}</p>
+
+      <div className="mt-10 space-y-5 text-[1.05rem] leading-relaxed text-foreground">
         <p>{a.p1}</p>
         <p>{a.p2}</p>
         <p>{a.p3}</p>
       </div>
-      <section className="mt-14 border-t border-brass/20 pt-8">
-        <h2 className="kicker">{a.linksTitle}</h2>
-        <dl className="mt-5 space-y-4">
-          <div>
-            <dt className="text-sm text-paper-dim">{a.emailLabel}</dt>
-            <dd>
+
+      <section className="surface-card mt-12 p-6 sm:p-8">
+        <h2 className="section-kicker">{a.linksTitle}</h2>
+        <dl className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div className="rounded-[10px] border border-border bg-surface-2/60 p-4">
+            <dt className="text-xs font-semibold text-muted-foreground">
+              {a.emailLabel}
+            </dt>
+            <dd className="mt-1.5">
               <a
                 href={`mailto:${site.email}`}
-                className="text-brass underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1.5 break-all font-mono text-sm font-medium text-accent-text underline-offset-4 hover:underline"
                 dir="ltr"
               >
-                {site.email}
+                <Mail className="size-4 shrink-0" aria-hidden="true" />
+                <span>{site.email}</span>
               </a>
             </dd>
           </div>
-          <div>
-            <dt className="text-sm text-paper-dim">{a.facebookLabel}</dt>
-            <dd>
+
+          <div className="rounded-[10px] border border-border bg-surface-2/60 p-4">
+            <dt className="text-xs font-semibold text-muted-foreground">
+              {a.facebookLabel}
+            </dt>
+            <dd className="mt-1.5">
               <a
                 href={site.facebook}
-                className="text-brass underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
                 rel="noreferrer"
                 target="_blank"
               >
-                {site.facebookName}
+                <span>{site.facebookName}</span>
+                <ArrowUpRight
+                  className="size-4 shrink-0 rtl:-scale-x-100"
+                  aria-hidden="true"
+                />
               </a>
             </dd>
           </div>

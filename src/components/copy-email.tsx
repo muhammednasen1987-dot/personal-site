@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
@@ -24,13 +25,13 @@ export function CopyEmail({
   }
 
   return (
-    <Button
-      type="button"
-      variant="outline"
-      onClick={copy}
-      className="h-10 rounded-sm border-brass/30 bg-transparent text-paper hover:border-brass hover:bg-brass/10 hover:text-brass dark:border-brass/30 dark:bg-transparent dark:hover:bg-brass/10"
-    >
-      {copied ? copiedLabel : copyLabel}
+    <Button type="button" variant="outline" size="sm" onClick={copy}>
+      {copied ? (
+        <Check className="size-3.5 text-accent-text" aria-hidden="true" />
+      ) : (
+        <Copy className="size-3.5" aria-hidden="true" />
+      )}
+      <span>{copied ? copiedLabel : copyLabel}</span>
     </Button>
   );
 }

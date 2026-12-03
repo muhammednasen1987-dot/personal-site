@@ -54,7 +54,6 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={copy.namePh}
-            className="h-11 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
           />
         </Field>
         <Field id="email" label={copy.email}>
@@ -68,7 +67,6 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={copy.emailPh}
-            className="h-11 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
             dir="ltr"
           />
         </Field>
@@ -80,7 +78,6 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder={copy.subjectPh}
-          className="h-11 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
         />
       </Field>
       <Field id="message" label={copy.message}>
@@ -89,27 +86,30 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
           name="message"
           required
           aria-required="true"
-          rows={7}
+          rows={6}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={copy.messagePh}
-          className="min-h-40 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
+          className="min-h-36"
         />
       </Field>
       {error ? (
-        <p role="alert" className="text-sm text-destructive">
+        <p
+          role="alert"
+          className="rounded-[10px] border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-sm font-medium text-destructive"
+        >
           {error}
         </p>
       ) : null}
       {opened ? (
-        <p role="status" className="text-sm text-olive">
+        <p
+          role="status"
+          className="rounded-[10px] border border-status-border bg-status-bg px-3.5 py-2.5 text-sm font-medium text-status-text"
+        >
           {copy.opened}
         </p>
       ) : null}
-      <Button
-        type="submit"
-        className="cta cta-primary h-12 rounded-sm px-6 text-base"
-      >
+      <Button type="submit" size="lg" className="w-full sm:w-auto">
         {copy.submit}
       </Button>
     </form>
@@ -127,9 +127,7 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="text-paper/85">
-        {label}
-      </Label>
+      <Label htmlFor={id}>{label}</Label>
       {children}
     </div>
   );

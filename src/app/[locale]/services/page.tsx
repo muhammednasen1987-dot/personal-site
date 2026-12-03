@@ -1,6 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowRight,
+  Bot,
+  MessageSquare,
+  Workflow,
+  Wrench,
+} from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { isLocale, localePath, t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+const serviceIcons = [Workflow, Bot, MessageSquare, Wrench] as const;
 
 export default async function ServicesPage({
   params,
@@ -13,41 +24,64 @@ export default async function ServicesPage({
   const s = copy.services;
 
   return (
-    <article className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-      <h1 className="display text-4xl sm:text-5xl">{s.title}</h1>
-      <p className="mt-5 max-w-2xl text-lg text-paper-dim">{s.lead}</p>
+    <article className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20">
+      <p className="section-kicker">{copy.home.servicesKicker}</p>
+      <h1 className="heading-page mt-2 text-foreground">{s.title}</h1>
+      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{s.lead}</p>
 
-      <ol className="mt-12 divide-y divide-brass/15 border-y border-brass/15">
-        {s.items.map((item) => (
-          <li
-            key={item.num}
-            className="grid gap-3 py-8 md:grid-cols-[5rem_1fr] md:gap-10"
-          >
-            <span className="font-mono text-sm text-brass">{item.num}</span>
-            <div>
-              <h2 className="text-2xl text-paper">{item.title}</h2>
-              <p className="mt-2 max-w-2xl text-paper-dim">{item.body}</p>
-            </div>
-          </li>
-        ))}
+      <ol className="mt-10 grid gap-5 md:grid-cols-2">
+        {s.items.map((item, index) => {
+          const Icon = serviceIcons[index % serviceIcons.length];
+          return (
+            <li
+              key={item.num}
+              className="surface-card surface-card-interactive flex flex-col gap-3.5 p-6 sm:p-7"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="service-icon" aria-hidden="true">
+                  <Icon className="size-[18px]" />
+                </span>
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  {item.num}
+                </span>
+              </div>
+              <h2 className="font-heading text-xl font-semibold leading-snug text-foreground">
+                {item.title}
+              </h2>
+              <p className="text-[0.94rem] leading-relaxed text-muted-foreground">
+                {item.body}
+              </p>
+            </li>
+          );
+        })}
       </ol>
 
-      <section className="mt-14 grid gap-8 lg:grid-cols-[1fr_18rem]">
+      <section className="mt-14 grid gap-6 lg:grid-cols-[1fr_21rem] lg:items-start">
         <div>
-          <h2 className="display text-3xl">{s.howTitle}</h2>
-          <ol className="mt-6 space-y-4">
+          <h2 className="heading-section text-foreground">{s.howTitle}</h2>
+          <ol className="mt-6 space-y-3.5">
             {s.how.map((step, index) => (
-              <li key={step} className="flex gap-4 text-paper-dim">
-                <span className="font-mono text-brass">0{index + 1}</span>
-                <span>{step}</span>
+              <li
+                key={step}
+                className="surface-card flex items-start gap-4 p-5 text-[0.96rem] text-muted-foreground"
+              >
+                <span className="step-badge shrink-0">0{index + 1}</span>
+                <span className="pt-0.5 text-foreground">{step}</span>
               </li>
             ))}
           </ol>
         </div>
-        <aside className="frame flex flex-col justify-between p-6">
-          <p className="text-paper">{s.lead}</p>
-          <Link href={localePath(raw, "/contact")} className="cta cta-primary mt-8">
-            {s.cta}
+
+        <aside className="cta-panel flex flex-col justify-between gap-6 p-6 sm:p-7">
+          <p className="text-[0.98rem] font-medium leading-relaxed text-foreground">
+            {s.lead}
+          </p>
+          <Link
+            href={localePath(raw, "/contact")}
+            className={cn(buttonVariants({ variant: "default" }), "w-full")}
+          >
+            <span>{s.cta}</span>
+            <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </aside>
       </section>
