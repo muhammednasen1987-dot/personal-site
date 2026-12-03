@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DocumentAttrs } from "@/components/document-attrs";
+import { MotionProvider, ScrollProgress } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { isLocale, locales, t, type Locale } from "@/lib/i18n";
@@ -40,16 +41,17 @@ export default async function LocaleLayout({ children, params }: Props) {
   const copy = t(locale);
 
   return (
-    <>
+    <MotionProvider>
       <script
         dangerouslySetInnerHTML={{
           __html: `document.documentElement.lang="${copy.htmlLang}";document.documentElement.dir="${copy.dir}";`,
         }}
       />
       <DocumentAttrs locale={locale} />
+      <ScrollProgress />
       <SiteHeader locale={locale} copy={copy} />
       <main className="flex-1">{children}</main>
       <SiteFooter locale={locale} copy={copy} />
-    </>
+    </MotionProvider>
   );
 }

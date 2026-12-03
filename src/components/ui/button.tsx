@@ -4,16 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-transparent bg-clip-padding font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-150 outline-none select-none focus-visible:outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/25 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "btn-interactive group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-transparent bg-clip-padding font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-[var(--ease-out-expo)] outline-none select-none focus-visible:outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/25 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "border-primary bg-primary text-primary-foreground shadow-xs hover:-translate-y-px hover:border-primary-hover hover:bg-primary-hover",
+          "btn-primary-surface btn-shine border-primary/80 bg-primary text-primary-foreground hover:-translate-y-[1.5px] hover:border-primary-hover",
         outline:
-          "border-border-strong bg-card text-foreground shadow-xs hover:-translate-y-px hover:border-muted-foreground hover:bg-surface-2 aria-expanded:bg-surface-2",
+          "border-border-strong bg-card/90 text-foreground shadow-xs hover:-translate-y-[1px] hover:border-primary-border hover:bg-surface-2/85 aria-expanded:bg-surface-2",
         secondary:
-          "border-border bg-surface-2 text-foreground hover:border-border-strong hover:bg-accent hover:text-accent-foreground aria-expanded:bg-surface-2",
+          "border-border bg-surface-2 text-foreground hover:-translate-y-[1px] hover:border-border-strong hover:bg-accent hover:text-accent-foreground aria-expanded:bg-surface-2",
         ghost:
           "text-foreground hover:bg-surface-2 hover:text-foreground aria-expanded:bg-surface-2",
         destructive:
