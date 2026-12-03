@@ -49,13 +49,13 @@ export function ThemeToggle({
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(
-        "inline-flex h-9 cursor-pointer items-center justify-center border border-brass/30 bg-transparent text-paper/85 transition-colors hover:border-brass hover:bg-brass/10 hover:text-brass focus-visible:outline-2 focus-visible:outline-ring",
-        showLabel ? "gap-2 px-3 text-[0.76rem] tracking-wide" : "w-9",
+        "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-card text-foreground shadow-xs transition-colors hover:border-border-strong hover:bg-surface-2",
+        showLabel ? "gap-2 px-3 text-xs font-semibold" : "w-9",
         className
       )}
     >
-      <Sun className="hidden size-4 dark:block" aria-hidden="true" />
-      <Moon className="block size-4 dark:hidden" aria-hidden="true" />
+      <Sun className="hidden size-[17px] dark:block" aria-hidden="true" />
+      <Moon className="block size-[17px] dark:hidden" aria-hidden="true" />
       {showLabel ? (
         <>
           <span className="hidden dark:inline">{copy.themeLight}</span>

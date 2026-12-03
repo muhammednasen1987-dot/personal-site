@@ -29,7 +29,7 @@ export function LanguageToggle({
       role="group"
       aria-label={copy.languageSwitcher}
       className={cn(
-        "inline-flex h-9 items-center border border-brass/30 bg-transparent",
+        "inline-flex items-center gap-0.5 rounded-md border border-border bg-surface-2 p-0.5",
         className
       )}
     >
@@ -50,10 +50,10 @@ export function LanguageToggle({
             aria-label={label}
             onClick={onSelect}
             className={cn(
-              "inline-flex h-full items-center justify-center border-s border-brass/25 px-2.5 text-[0.76rem] tracking-wide transition-colors first:border-s-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring",
+              "inline-flex min-w-7 items-center justify-center rounded-[6px] px-2 py-1 text-[0.78rem] font-semibold transition-colors",
               isCurrent
-                ? "bg-primary font-semibold text-primary-foreground"
-                : "text-paper/85 hover:bg-brass/10 hover:text-brass"
+                ? "bg-card text-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             {localeShortLabels[target]}
