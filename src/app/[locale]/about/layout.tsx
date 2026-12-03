@@ -8,8 +8,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
+  const copy = t(locale);
   return {
-    title: t(locale).about.title,
+    title: copy.about.title,
+    description: copy.about.metaDescription,
     alternates: localeAlternates(locale, "/about"),
   };
 }

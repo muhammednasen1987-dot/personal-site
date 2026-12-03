@@ -4,19 +4,22 @@ import { notFound } from "next/navigation";
 import {
   ArrowRight,
   Bot,
-  Mail,
+  Globe,
+  LayoutDashboard,
   MessageSquare,
-  Workflow,
-  Wrench,
 } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { buttonVariants } from "@/components/ui/button";
 import { isLocale, localeAlternates, localePath, t } from "@/lib/i18n";
 import { getFeaturedProjects } from "@/lib/projects";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const serviceIcons = [Workflow, Bot, MessageSquare, Wrench] as const;
+const serviceIcons = [
+  LayoutDashboard,
+  Globe,
+  MessageSquare,
+  Bot,
+] as const;
 
 export async function generateMetadata({
   params,
@@ -25,8 +28,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw } = await params;
   if (!isLocale(raw)) return {};
+  const copy = t(raw);
   return {
-    title: { absolute: t(raw).meta.title },
+    title: { absolute: copy.meta.title },
+    description: copy.meta.description,
     alternates: localeAlternates(raw, "/"),
   };
 }
@@ -44,6 +49,7 @@ export default async function HomePage({
 
   return (
     <div>
+      {/* Hero */}
       <section className="hero-surface relative overflow-hidden">
         <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
           <div className="max-w-3xl">
@@ -62,7 +68,7 @@ export default async function HomePage({
               </span>
             </h1>
 
-            <p className="mt-5 max-w-[620px] text-[clamp(1.02rem,1.35vw,1.14rem)] text-muted-foreground">
+            <p className="mt-5 max-w-[660px] text-[clamp(1.02rem,1.35vw,1.14rem)] text-muted-foreground">
               {copy.home.lead}
             </p>
 
@@ -81,7 +87,7 @@ export default async function HomePage({
                 />
               </Link>
               <Link
-                href={localePath(raw, "/work/wa-platform")}
+                href={localePath(raw, "/work")}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
                   "w-full sm:w-auto"
@@ -96,6 +102,67 @@ export default async function HomePage({
 
       <div className="section-divider" aria-hidden="true" />
 
+      {/* What I can build for you */}
+      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="section-kicker">{copy.home.servicesKicker}</p>
+            <h2 className="heading-section mt-2 text-foreground">
+              {copy.home.servicesTitle}
+            </h2>
+            <p className="mt-3 text-[0.98rem] text-muted-foreground">
+              {copy.home.servicesLead}
+            </p>
+          </div>
+          <Link
+            href={localePath(raw, "/services")}
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
+          >
+            <span>{copy.home.servicesAllCta}</span>
+            <ArrowRight
+              className="size-4 rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+
+        <ol className="mt-9 grid gap-5 sm:grid-cols-2">
+          {services.map((item, index) => {
+            const Icon = serviceIcons[index % serviceIcons.length];
+            return (
+              <li key={item.id}>
+                <Link
+                  href={`${localePath(raw, "/services")}#${item.id}`}
+                  className="surface-card surface-card-interactive group flex h-full flex-col gap-3 p-6 sm:p-7"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="service-icon" aria-hidden="true">
+                      <Icon className="size-[18px]" />
+                    </span>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-muted-foreground">
+                      <span>{item.num}</span>
+                      <ArrowRight
+                        className="size-3.5 text-accent-text opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-[1.08rem] font-semibold leading-snug text-foreground transition-colors group-hover:text-accent-text">
+                    {item.title}
+                  </h3>
+                  <p className="text-[0.92rem] leading-relaxed text-muted-foreground">
+                    {item.summary}
+                  </p>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <div className="section-divider" aria-hidden="true" />
+
+      {/* Selected work */}
       <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -134,50 +201,37 @@ export default async function HomePage({
 
       <div className="section-divider" aria-hidden="true" />
 
+      {/* How we work */}
       <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="section-kicker">{copy.home.servicesKicker}</p>
+          <p className="section-kicker">{copy.home.processKicker}</p>
           <h2 className="heading-section mt-2 text-foreground">
-            {copy.home.servicesTitle}
+            {copy.home.processTitle}
           </h2>
+          <p className="mt-3 text-[0.98rem] text-muted-foreground">
+            {copy.home.processLead}
+          </p>
         </div>
 
-        <ol className="mt-9 grid gap-5 sm:grid-cols-2">
-          {services.map((item, index) => {
-            const Icon = serviceIcons[index % serviceIcons.length];
-            return (
-              <li
-                key={item.num}
-                className="surface-card surface-card-interactive flex flex-col gap-3 p-6 sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="service-icon" aria-hidden="true">
-                    <Icon className="size-[18px]" />
-                  </span>
-                  <span className="font-mono text-xs font-medium text-muted-foreground">
-                    {item.num}
-                  </span>
-                </div>
-                <h3 className="font-heading text-[1.08rem] font-semibold leading-snug text-foreground">
-                  {item.title}
-                </h3>
-                <p className="text-[0.92rem] leading-relaxed text-muted-foreground">
-                  {item.body}
-                </p>
-              </li>
-            );
-          })}
+        <ol className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {copy.home.processSteps.map((step) => (
+            <li
+              key={step.num}
+              className="surface-card flex flex-col gap-3 p-6"
+            >
+              <span className="step-badge self-start">{step.num}</span>
+              <h3 className="font-heading text-[1.06rem] font-semibold leading-snug text-foreground">
+                {step.title}
+              </h3>
+              <p className="text-[0.91rem] leading-relaxed text-muted-foreground">
+                {step.body}
+              </p>
+            </li>
+          ))}
         </ol>
-
-        <Link
-          href={localePath(raw, "/services")}
-          className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
-        >
-          <span>{copy.nav.services}</span>
-          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-        </Link>
       </section>
 
+      {/* Final CTA panel */}
       <section className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-6 sm:pb-20">
         <div className="cta-panel flex flex-col gap-6 p-7 sm:p-10 md:flex-row md:items-center md:justify-between md:gap-8 md:p-11">
           <div className="max-w-xl">
@@ -188,17 +242,19 @@ export default async function HomePage({
               {copy.home.contactBandBody}
             </p>
           </div>
-          <a
-            href={`mailto:${site.email}`}
+          <Link
+            href={localePath(raw, "/contact")}
             className={cn(
               buttonVariants({ variant: "default" }),
               "w-full shrink-0 md:w-auto"
             )}
-            dir="ltr"
           >
-            <Mail className="size-4" aria-hidden="true" />
             <span>{copy.home.contactBandCta}</span>
-          </a>
+            <ArrowRight
+              className="size-4 rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </section>
     </div>

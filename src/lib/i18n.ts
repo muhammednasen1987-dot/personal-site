@@ -49,9 +49,9 @@ export const dictionary = {
     dir: "rtl" as const,
     htmlLang: "ar",
     meta: {
-      title: "محمد نعسان — حلول تقنية، أتمتة، وذكاء اصطناعي",
+      title: "محمد نعسان — أنظمة ويب مخصّصة، أتمتة واتساب، وأدوات ذكاء اصطناعي",
       description:
-        "أعمل بشكل مستقل على بناء أنظمة عملية: بوابات واتساب، أتمتة سير العمل، ووكلاء ذكاء اصطناعي قابلة للنشر.",
+        "مطوّر مستقل في إسطنبول أبني للشركات والعيادات والفرق أنظمة ويب مخصّصة، وحلول أتمتة وربط واتساب، وأدوات ذكاء اصطناعي عملية تُسلَّم جاهزة للتشغيل.",
     },
     nav: {
       home: "الرئيسية",
@@ -93,29 +93,52 @@ export const dictionary = {
     home: {
       eyebrow: "إسطنبول · سوريا",
       status: "متاح لمشاريع جديدة",
-      headline: "حلول تقنية، أتمتة، وذكاء اصطناعي",
-      headlinePrefix: "حلول تقنية، ",
-      headlineAccent: "أتمتة، وذكاء اصطناعي",
-      lead: "أعمل بشكل مستقل على بناء أنظمة تعمل حيث يعمل العمل: بوابة واتساب محلية، أتمتة للعمليات، ووكلاء يُركَّبون على سير قائم — بلا ضجيج تسويقي.",
-      primary: "تواصل للعرض",
-      secondary: "تعرّف على wa-platform",
-      featuredKicker: "المنتج",
-      featuredTitle: "wa-platform",
-      featuredSubtitle: "بوابة واتساب كلاود محلية",
-      featuredBody:
-        "منصة استقبال وإدارة لمحادثات واتساب كلاود: لوحة محلية، عزل للحسابات، جلسات، ووكلاء ذكاء اصطناعي قابلة للاستبدال. تُبنى وتُنشر عندك — ليست تسجيلاً عاماً.",
-      featuredCta: "تفاصيل المنصة",
+      headline: "أنظمة ويب وأتمتة وأدوات ذكاء اصطناعي للشركات والفرق",
+      headlinePrefix: "أنظمة ويب وأتمتة وأدوات ذكاء اصطناعي ",
+      headlineAccent: "للشركات والفرق",
+      lead: "مطوّر مستقل أعمل من إسطنبول على تحويل العمليات اليدوية إلى برمجيات واضحة يعتمد عليها فريقك كل يوم — من لوحات الإدارة المخصّصة إلى تكاملات واتساب وأدوات الذكاء الاصطناعي، بتواصل مباشر ونطاق عمل واضح.",
+      primary: "ابدأ مشروعك",
+      secondary: "تصفّح الأعمال",
+      servicesKicker: "الخدمات",
+      servicesTitle: "ماذا يمكنني أن أبني لك",
+      servicesLead:
+        "أربعة مسارات عمل واضحة، يُفصَّل كل مشروع فيها حسب طبيعة عملك لا حسب قالب جاهز.",
+      servicesAllCta: "تفاصيل الخدمات والأسئلة الشائعة",
       workKicker: "أعمال مختارة",
       workTitle: "مشاريع حقيقية تعمل على أرض الواقع",
       workLead:
-        "أنظمة وتطبيقات بُنيت لاستخدام فعلي — من إدارة العيادات إلى التعليم التفاعلي وأتمتة واتساب.",
+        "نماذج من أنظمة وتطبيقات بُنيت لاستخدام فعلي — من إدارة العيادات إلى التعليم التفاعلي وأتمتة واتساب.",
       workAllCta: "عرض كل الأعمال",
-      servicesKicker: "ماذا أقدّم",
-      servicesTitle: "عمل محدد، لا كتالوج وهمي",
-      contactBandTitle: "إن كان لديك مسار تريد تشغيله",
+      processKicker: "طريقة العمل",
+      processTitle: "من الفكرة إلى نظام يعمل لدى فريقك",
+      processLead:
+        "خطوات واضحة ومتابعة مستمرة حتى لا تكون هناك مفاجآت في النطاق أو النتيجة.",
+      processSteps: [
+        {
+          num: "01",
+          title: "فهم الاحتياج",
+          body: "نبدأ بمحادثة أو رسالة تشرح فيها طريقة عملك الحالية، والمشكلة التي تريد حلها، والهدف المطلوب من النظام.",
+        },
+        {
+          num: "02",
+          title: "عرض نطاق واضح",
+          body: "أقدّم لك تصوّراً مكتوباً يشمل ما سيُبنى، وما هو خارج النطاق، وخطة التنفيذ المتفق عليها قبل البدء.",
+        },
+        {
+          num: "03",
+          title: "التنفيذ بعروض دورية",
+          body: "أبني النظام على مراحل مع نسخ تجريبية منتظمة تتيح لك المعاينة والتجربة وتثبيت التعديلات مبكراً.",
+        },
+        {
+          num: "04",
+          title: "الإطلاق والمتابعة",
+          body: "أشرف على النشر والتشغيل والتسليم على خادمك أو استضافتك، مع إمكانية المتابعة والدعم بعد الإطلاق حسب الحاجة.",
+        },
+      ],
+      contactBandTitle: "لديك مشروع أو فكرة تريد تحويلها إلى نظام عملي؟",
       contactBandBody:
-        "صف المشكلة كما هي. أردّ على البريد وأحدد إن كان العرض مناسباً.",
-      contactBandCta: "syria4future@gmail.com",
+        "شاركني وصفاً مختصراً لما تحتاج إليه، وسأردّ عليك لتحديد إن كان المشروع مناسباً وكيف يمكن البدء بخطوة أولى واضحة.",
+      contactBandCta: "ابدأ مشروعك",
     },
     work: {
       kicker: "معرض الأعمال",
@@ -154,48 +177,182 @@ export const dictionary = {
       },
     },
     services: {
+      kicker: "ماذا أقدّم",
       title: "الخدمات",
-      lead: "عروض عمل، لا وحدات بيع جاهزة. كل مشروع يُحدَّد بعد فهم المسار القائم.",
+      lead: "أبني أنظمة وأدوات برمجية مخصّصة حسب احتياج عملك الفعلي. لا باقات جامدة ولا وعود فضفاضة — كل مشروع يبدأ بفهم المسار والاتفاق على نطاق واضح.",
+      metaDescription:
+        "خدمات محمد نعسان في تطوير الأنظمة: أنظمة ويب ولوحات إدارة مخصّصة، مواقع وصفحات هبوط، أتمتة واتساب وربط الأنظمة، وأدوات ذكاء اصطناعي عملية.",
+      forWhoLabel: "لمن هذه الخدمة",
+      deliverablesLabel: "ما ستحصل عليه",
+      exampleLabel: "مثال من أعمالي",
+      viewCaseStudy: "عرض دراسة الحالة",
+      discussService: "ناقش متطلبات موقعك",
       items: [
         {
+          id: "web-systems",
           num: "01",
-          title: "أتمتة مخصّصة",
-          body: "ربط أنظمة متفرقة، تقليل التكرار اليدوي، ومسارات يمكن تشغيلها يومياً دون الاعتماد على جداول هشّة.",
+          title: "أنظمة ويب ولوحات إدارة مخصّصة",
+          summary:
+            "أنظمة تشغيلية وإدارية للعيادات والشركات تجمع البيانات والصلاحيات والتقارير في واجهة واحدة.",
+          forWho:
+            "للعيادات والمراكز الطبية والشركات والفرق التي تدير عملها اليومي عبر جداول متفرقة أو سجلات ورقية وتحتاج إلى نظام موحّد يناسب مسارها الفعلي.",
+          deliverables: [
+            "واجهة ويب متجاوبة تدعم العربية (RTL) واللغات الأخرى حسب الحاجة",
+            "صلاحيات متعددة الأدوار وعزل منضبط للبيانات على مستوى قاعدة البيانات",
+            "إدارة السجلات والمهام اليومية وتقارير قابلة للتصدير",
+            "نشر على استضافتك أو خادمك مع تسليم منظّم للمشروع",
+          ],
+          exampleSlug: "tabib",
+          exampleTitle: "نظام «طبيب» لإدارة العيادات والمراكز الطبية",
+        },
+        {
+          id: "websites",
+          num: "02",
+          title: "مواقع تعريفية وصفحات هبوط",
+          summary:
+            "مواقع سريعة ومتعددة اللغات تعرّف بعملك بوضوح وتسهّل على العميل فهم خدماتك والتواصل معك.",
+          forWho:
+            "للشركات والمكاتب والمستقلين الذين يحتاجون إلى حضور احترافي واضح على الويب يعرض خدماتهم أو أعمالهم بواجهة حديثة وسهلة التصفح.",
+          deliverables: [
+            "تصميم متجاوب يعمل بسلاسة على الجوال وسطح المكتب",
+            "دعم تعدد اللغات (العربية، الإنجليزية، التركية) والوضع الفاتح والداكن",
+            "هيكلة واضحة للمحتوى وتهيئة أساسية لمحركات البحث وسرعة التحميل",
+            "قنوات تواصل مباشرة وربط بالنطاق والاستضافة الخاصة بك",
+          ],
+          exampleSlug: null,
+          exampleTitle: null,
+        },
+        {
+          id: "whatsapp-automation",
+          num: "03",
+          title: "أتمتة واتساب وربط أنظمة الأعمال",
+          summary:
+            "بوابات واتساب كلاود ومسارات أتمتة تربط محادثات العملاء وأنظمتك لتقليل العمل اليدوي المتكرر.",
+          forWho:
+            "للفرق والأنشطة التجارية التي تستقبل حجماً يومياً من رسائل واتساب أو تنقل البيانات يدوياً بين أكثر من أداة وتريد مساراً منظّماً ومستقراً.",
+          deliverables: [
+            "ربط رسمي مع WhatsApp Cloud API لاستقبال الرسائل وتوجيهها ومنع التكرار",
+            "تنظيم الجلسات وعزل سياق المحادثات حسب القناة أو المرسل",
+            "جسر برمجي يربط واتساب بقاعدة بياناتك أو نظامك الداخلي",
+            "لوحة إدارة محلية أو خاصة تعمل على جهازك أو خادمك مع حماية الأسرار",
+          ],
+          exampleSlug: "wa-platform",
+          exampleTitle: "منصة wa-platform — بوابة واتساب كلاود محلية",
+        },
+        {
+          id: "ai-tools",
+          num: "04",
+          title: "أدوات ووكلاء ذكاء اصطناعي لسير العمل",
+          summary:
+            "وكلاء وأدوات مساعدة تعمل ضمن صلاحيات وحدود واضحة لتسريع الردود والفرز وتجهيز الخطوات التالية.",
+          forWho:
+            "للشركات والفرق التي تريد الاستفادة العملية من الذكاء الاصطناعي داخل عملها اليومي دون فقدان السيطرة على البيانات أو منح النظام صلاحيات مفتوحة.",
+          deliverables: [
+            "تحديد دقيق لدور الأداة أو الوكيل وحدود ما يُسمح له بقراءته أو تنفيذه",
+            "نظام صلاحيات بالمنع الافتراضي وعزل واضح للجلسات والسياق",
+            "ربط الوكيل بقنواتك أو أدواتك القائمة ببنية قابلة للاستبدال والتطوير",
+            "اختبار عملي على حالات واقعية قبل الاعتماد في التشغيل اليومي",
+          ],
+          exampleSlug: "wa-platform",
+          exampleTitle: "منصة wa-platform — وكلاء قابلة للاستبدال بصلاحيات مضبوطة",
+        },
+      ],
+      faqKicker: "أسئلة شائعة",
+      faqTitle: "أسئلة تتكرر قبل بدء المشروع",
+      faqLead: "إجابات مباشرة حول آلية العمل والتسليم والمتابعة.",
+      faq: [
+        {
+          q: "كيف نبدأ العمل على مشروع؟",
+          a: "أرسل رسالة مختصرة عبر صفحة التواصل تصف فيها عملك وما تحتاج إلى بنائه أو تحسينه. أراجع التفاصيل وأردّ عليك بأسئلة توضيحية إن لزم، ثم نحدّد نطاق عمل مكتوباً وواضحاً قبل بدء التنفيذ.",
+        },
+        {
+          q: "كم يستغرق تنفيذ المشروع؟",
+          a: "تُحدَّد المدة الزمنية حسب نطاق المشروع وتفاصيله بعد فهم المتطلبات كاملة. لا أضع مدداً موحّدة مسبقاً، بل نتفق على جدول مراحل واضح ومكتوب قبل البدء، مع عروض دورية لمتابعة التقدم.",
+        },
+        {
+          q: "ما اللغات التي تدعمها في التواصل وبناء الأنظمة؟",
+          a: "أعمل وأتواصل بشكل مباشر باللغات العربية والإنجليزية والتركية. كما يمكن بناء المواقع والأنظمة بواجهة عربية كاملة (RTL) أو متعددة اللغات حسب احتياج مستخدميك.",
+        },
+        {
+          q: "كيف يتم الاستضافة وتسليم المشروع؟",
+          a: "يُنشر النظام على استضافتك أو خادمك الخاص — أو يُشغَّل محلياً على جهازك حسب طبيعة المشروع — مع تسليم منظّم للوصول وإعدادات التشغيل (والشيفرة المصدرية في المشاريع المخصّصة وفق الاتفاق) حتى يبقى النظام تحت إدارتك وتحكّمك.",
+        },
+        {
+          q: "هل يتوفر دعم بعد الإطلاق؟",
+          a: "نعم، يمكن الاتفاق على متابعة بعد الإطلاق لمعالجة الملاحظات أو إضافة تحسينات ومراحل جديدة وفق احتياجك الفعلي، ويُحدَّد شكل المتابعة بوضوح ضمن الاتفاق.",
+        },
+      ],
+      ctaTitle: "هل لديك مشروع أو مسار عمل تريد تنظيمه؟",
+      ctaBody:
+        "اشرح لي الوضع الحالي والهدف المطلوب، وسأعود إليك بتصوّر واضح للخطوة الأولى.",
+      ctaButton: "ابدأ مشروعك",
+      ctaSecondary: "تصفّح أعمالي",
+    },
+    about: {
+      kicker: "محمد نعسان",
+      title: "عنّي",
+      lead: "مطوّر برمجيات مستقل أعمل من إسطنبول، أبني أنظمة ويب وأتمتة وأدوات ذكاء اصطناعي عملية تُستخدم فعلياً كل يوم.",
+      metaDescription:
+        "تعرّف على محمد نعسان: مطوّر مستقل في إسطنبول يبني أنظمة ويب مخصّصة، وحلول أتمتة واتساب، وأدوات ذكاء اصطناعي عملية بالتواصل المباشر باللغات العربية والإنجليزية والتركية.",
+      bioTitle: "من أنا",
+      p1: "أنا محمد نعسان، مطوّر مستقل سوري أعمل من إسطنبول. أركّز على بناء أنظمة ويب مخصّصة، وحلول أتمتة وربط واتساب، وأدوات مساعدة بالذكاء الاصطناعي تُصمَّم لتعمل بسلاسة داخل بيئة العمل الفعلية.",
+      p2: "أهتم بأن يكون كل نظام واضح الحدود ومناسباً لحجم المشكلة الحقيقية — سواء كان منصة متعددة الأدوار لإدارة العيادات مثل «طبيب»، أو تطبيقاً تفاعلياً لتعليم الأطفال مثل «دروس خالد»، أو بوابة واتساب كلاود محلية بصلاحيات مضبوطة مثل wa-platform.",
+      p3: "أعمل بشكل مباشر مع صاحب المشروع من لحظة فهم الاحتياج وحتى التشغيل والتسليم، دون وسطاء أو تعقيد غير ضروري، مع اهتمام خاص بالأمان، وببساطة الاستخدام، وبأن يبقى النظام قابلاً للتشغيل والإدارة لديك.",
+      profileTitle: "معلومات سريعة",
+      locationLabel: "الموقع",
+      locationValue: "إسطنبول · سوريا",
+      languagesLabel: "لغات التواصل",
+      languagesValue: "العربية · الإنجليزية · التركية",
+      modeLabel: "نمط العمل",
+      modeValue: "عمل مستقل ومباشر",
+      linksTitle: "روابط مباشرة",
+      emailLabel: "البريد الإلكتروني",
+      facebookLabel: "فيسبوك",
+      howKicker: "منهجية العمل",
+      howTitle: "كيف أعمل معك",
+      howLead:
+        "أربعة مبادئ ألتزم بها في كل مشروع للحفاظ على الوضوح وجودة التسليم.",
+      principles: [
+        {
+          num: "01",
+          title: "الوضوح قبل البدء",
+          body: "أستمع لطبيعة عملك ومسارك الحالي أولاً، وأقترح الحل الأنسب لحاجتك دون مبالغة أو إضافة مزايا لا تلزمك.",
         },
         {
           num: "02",
-          title: "وكلاء ذكاء اصطناعي لسير العمل",
-          body: "وكيل يقرأ السياق ويجهّز الخطوة التالية أو يرد ضمن حدود. صلاحيات واضحة، لا صندوق أسود مفتوح على ملفاتك.",
+          title: "نطاق عمل محدد ومكتوب",
+          body: "قبل كتابة الشيفرة، نتفق على نطاق واضح يبيّن المخرجات والخطوات والحدود حتى تكون التوقعات متطابقة من اليوم الأول.",
         },
         {
           num: "03",
-          title: "أنظمة واتساب والصندوق الوارد",
-          body: "استقبال، جلسات، توجيه، ولوحة محلية — كما في wa-platform — تُضبط على أرقامك وحساباتك.",
+          title: "عروض دورية على نسخ حقيقية",
+          body: "أشاركك تقدّم العمل بشكل منتظم عبر نسخ قابلة للتجربة لتراجع التفاصيل وتوجّه التعديلات أثناء البناء لا بعد انتهائه.",
         },
         {
           num: "04",
-          title: "حلول تقنية عامة",
-          body: "بناء وتشغيل الأداة التي تحتاجها: واجهة، خدمة، أو جسر بين أنظمة. بلا منصة جاهزة بمزايا مخترعة.",
+          title: "تواصل بالعربية والإنجليزية والتركية",
+          body: "نتواصل باللغة الأنسب لك ولفريقك، مع بناء واجهات عربية (RTL) وتطبيقات متعددة اللغات حسب احتياج المستخدمين.",
         },
       ],
-      howTitle: "كيف يبدأ العمل",
-      how: [
-        "رسالة قصيرة تصف النظام الحالي والمطلوب.",
-        "إن كان مناسباً: عرض نطاق واضح، لا وعد فضفاض.",
-        "البناء والنشر عندك، مع تسليم يمكن تشغيله.",
+      techKicker: "التقنيات",
+      techTitle: "التقنيات التي أستخدمها",
+      techLead:
+        "الأدوات والتقنيات المستخدمة فعلياً في المشاريع المنشورة في معرض الأعمال.",
+      techGroups: [
+        {
+          id: "interfaces",
+          title: "الواجهات وتطبيقات الويب",
+        },
+        {
+          id: "backend",
+          title: "الخوادم وقواعد البيانات والتكاملات",
+        },
       ],
-      cta: "اكتب لي",
-    },
-    about: {
-      title: "عنّي",
-      lead: "سيرة قصيرة. لا أكثر مما هو ثابت.",
-      p1: "محمد نعسان. أعمل بشكل مستقل على بناء أدوات أتمتة وذكاء اصطناعي وأنظمة تقنية عملية.",
-      p2: "أعمل من سياق إسطنبول وسوريا. أهتم بأن يعمل النظام محلياً، بحدود واضحة، دون ادعاء منصة عامة لا وجود لها.",
-      p3: "المنتج الملموس الذي أبنيه وأعرضه اليوم هو wa-platform: بوابة واتساب كلاود محلية مع لوحة إدارة ووكلاء قابلة للاستبدال.",
-      linksTitle: "روابط ثابتة",
-      emailLabel: "البريد",
-      githubLabel: "غيت هب",
-      facebookLabel: "حلول تقنية",
+      techWorkLink: "شاهد هذه التقنيات في المشاريع الفعلية",
+      ctaTitle: "هل لديك مشروع تودّ مناقشته؟",
+      ctaBody:
+        "أرسل لي فكرة مختصرة عن النظام أو الأداة التي تحتاج إليها، ولنناقش كيف نبدأ بشكل عملي وواضح.",
+      ctaButton: "تواصل معي",
     },
     contact: {
       title: "تواصل",
@@ -232,9 +389,9 @@ export const dictionary = {
     dir: "ltr" as const,
     htmlLang: "en",
     meta: {
-      title: "Muhammed Nasen — technical solutions, automation, and AI",
+      title: "Muhammed Nasen — Custom web systems, WhatsApp automation & AI tools",
       description:
-        "I work independently, building practical systems: WhatsApp gateways, workflow automation, and deployable AI agents.",
+        "Independent developer in Istanbul building custom web systems, WhatsApp automation, and practical AI-assisted tools for businesses and teams.",
     },
     nav: {
       home: "Home",
@@ -276,29 +433,53 @@ export const dictionary = {
     home: {
       eyebrow: "Istanbul · Syria",
       status: "Available for projects",
-      headline: "Technical solutions, automation, and AI",
-      headlinePrefix: "Technical solutions, ",
-      headlineAccent: "automation, and AI",
-      lead: "I work independently, building systems that run where the work happens: a local WhatsApp gateway, process automation, and agents that attach to an existing workflow — without the usual launch noise.",
-      primary: "Request a walkthrough",
-      secondary: "See wa-platform",
-      featuredKicker: "Product",
-      featuredTitle: "wa-platform",
-      featuredSubtitle: "Local WhatsApp Cloud gateway",
-      featuredBody:
-        "A receive-and-manage platform for WhatsApp Cloud: local admin, account isolation, sessions, and pluggable AI agents. Built and deployed with you — not a public signup.",
-      featuredCta: "Platform details",
+      headline:
+        "Custom web systems, automation, and AI tools for businesses and teams",
+      headlinePrefix: "Custom web systems, automation, and AI tools ",
+      headlineAccent: "for businesses and teams",
+      lead: "I’m an independent developer in Istanbul turning manual daily operations into reliable software — from custom dashboards and clinic platforms to WhatsApp integrations and practical AI tools, with direct communication and clear scope.",
+      primary: "Start a project",
+      secondary: "View work",
+      servicesKicker: "Services",
+      servicesTitle: "What I can build for you",
+      servicesLead:
+        "Four focused areas of work, scoped around how your team actually operates rather than rigid templates.",
+      servicesAllCta: "Explore services & FAQ",
       workKicker: "Selected work",
       workTitle: "Real projects built for daily use",
       workLead:
         "Systems and apps built to run in real settings — from clinic operations to interactive learning and WhatsApp automation.",
       workAllCta: "View all work",
-      servicesKicker: "Offerings",
-      servicesTitle: "Specific work, not a fake catalog",
-      contactBandTitle: "If you have a path you need running",
+      processKicker: "How we work",
+      processTitle: "From first conversation to a running system",
+      processLead:
+        "A straightforward process with clear boundaries and regular demos, so there are no surprises along the way.",
+      processSteps: [
+        {
+          num: "01",
+          title: "Discovery",
+          body: "Start with a short message or call explaining your current workflow, what is slowing you down, and what you need running.",
+        },
+        {
+          num: "02",
+          title: "Clear-scope proposal",
+          body: "You get a written scope outlining what will be built, what stays out of scope, and the agreed milestones before work begins.",
+        },
+        {
+          num: "03",
+          title: "Build with regular demos",
+          body: "Development moves in stages with working previews so you can test progress and adjust details early.",
+        },
+        {
+          num: "04",
+          title: "Launch & support",
+          body: "I deploy and hand over the system on your hosting or server, with post-launch follow-up available as needed.",
+        },
+      ],
+      contactBandTitle: "Have a system or workflow you need built?",
       contactBandBody:
-        "Describe the problem as it is. I reply by email and say whether a walkthrough makes sense.",
-      contactBandCta: "syria4future@gmail.com",
+        "Send a short note about what you’re trying to solve. I’ll reply directly to see if it’s a fit and outline a clear first step.",
+      contactBandCta: "Start a project",
     },
     work: {
       kicker: "Portfolio",
@@ -337,48 +518,184 @@ export const dictionary = {
       },
     },
     services: {
+      kicker: "What I build",
       title: "Services",
-      lead: "Offerings, not SKUs. Scope is set after the existing path is clear.",
+      lead: "Tailored software built around your actual workflow. No bloated packages or vague promises — every project starts with a clear written scope.",
+      metaDescription:
+        "Services by Muhammed Nasen: custom web systems and dashboards, websites and landing pages, WhatsApp and business automation, and practical AI-assisted workflow tools.",
+      forWhoLabel: "Who it’s for",
+      deliverablesLabel: "What you get",
+      exampleLabel: "Portfolio example",
+      viewCaseStudy: "Read case study",
+      discussService: "Discuss your website",
       items: [
         {
+          id: "web-systems",
           num: "01",
-          title: "Custom automation",
-          body: "Connect scattered systems, cut repeated manual work, and leave a path that can run every day without a fragile spreadsheet.",
+          title: "Custom web systems & dashboards",
+          summary:
+            "Operational platforms for clinics, businesses, and teams — combining records, roles, and reporting in one interface.",
+          forWho:
+            "Clinics, medical centers, businesses, and teams running daily operations across scattered spreadsheets or paper records who need one system tailored to their workflow.",
+          deliverables: [
+            "Responsive web interface with full Arabic (RTL) and multilingual support as needed",
+            "Multi-role permissions and strict database-level data isolation",
+            "Structured record management, daily workflows, and exportable reports",
+            "Deployment on your hosting or server with an organized handover",
+          ],
+          exampleSlug: "tabib",
+          exampleTitle: "Tabib — Clinic & medical facility platform",
+        },
+        {
+          id: "websites",
+          num: "02",
+          title: "Websites & landing pages",
+          summary:
+            "Fast, multilingual websites that present your work clearly and make it easy for clients to reach you.",
+          forWho:
+            "Companies, practices, and independent professionals who need a clean, credible web presence to present their services and work without unnecessary complexity.",
+          deliverables: [
+            "Responsive layout built for both mobile and desktop screens",
+            "Multilingual support (Arabic, English, Turkish) and light/dark themes",
+            "Clear content structure, clean performance, and foundational SEO metadata",
+            "Direct contact paths connected to your own domain and hosting",
+          ],
+          exampleSlug: null,
+          exampleTitle: null,
+        },
+        {
+          id: "whatsapp-automation",
+          num: "03",
+          title: "WhatsApp & business automation",
+          summary:
+            "WhatsApp Cloud gateways and workflow integrations that cut repetitive manual tasks and keep conversations organized.",
+          forWho:
+            "Teams and businesses handling daily WhatsApp inquiries or copying data manually between tools who want a reliable, structured automated path.",
+          deliverables: [
+            "Official WhatsApp Cloud API intake, routing, and message deduplication",
+            "Isolated conversation sessions per channel and sender so context stays clean",
+            "Custom bridges connecting WhatsApp with your database or internal tools",
+            "Private or local admin console on your machine or server with masked secrets",
+          ],
+          exampleSlug: "wa-platform",
+          exampleTitle: "wa-platform — Local WhatsApp Cloud gateway",
+        },
+        {
+          id: "ai-tools",
+          num: "04",
+          title: "AI-assisted tools & workflow agents",
+          summary:
+            "Focused AI agents and assistants operating within explicit permissions to speed up triage, drafting, and next steps.",
+          forWho:
+            "Businesses and teams that want practical AI assistance inside daily workflows without giving up data control or exposing open-ended permissions.",
+          deliverables: [
+            "Well-defined agent role and explicit boundaries on what it can read or trigger",
+            "Deny-by-default permissions and isolated session context",
+            "Pluggable architecture connected to your existing channels or tools",
+            "Hands-on testing against real scenarios before daily operational use",
+          ],
+          exampleSlug: "wa-platform",
+          exampleTitle:
+            "wa-platform — Pluggable agents with deny-by-default permissions",
+        },
+      ],
+      faqKicker: "FAQ",
+      faqTitle: "Common questions before starting",
+      faqLead:
+        "Straight answers on scope, timelines, languages, handover, and ongoing support.",
+      faq: [
+        {
+          q: "How does a project start?",
+          a: "Send a short note through the contact page describing your workflow and what you want built. I’ll review it, ask any clarifying questions, and share a clear written scope before development starts.",
+        },
+        {
+          q: "How long does a project take?",
+          a: "Timelines depend on the scope and complexity of the system and are agreed in writing once requirements are clear. Rather than quoting arbitrary timeframes upfront, we set realistic milestones with regular demos along the way.",
+        },
+        {
+          q: "Which languages do you work in?",
+          a: "I communicate directly in Arabic, English, and Turkish, and I build interfaces in Arabic (full RTL), English, Turkish, or multilingual setups depending on your audience.",
+        },
+        {
+          q: "How do hosting and handover work?",
+          a: "Your system is deployed to your own hosting account or server — or run locally on your machine for local-first tools like wa-platform — with organized handover of access, setup details, and source code for custom builds as agreed.",
+        },
+        {
+          q: "Is support available after launch?",
+          a: "Yes. Post-launch follow-up, bug fixes, or next-phase additions can be arranged based on what your team needs, with terms agreed clearly upfront.",
+        },
+      ],
+      ctaTitle: "Ready to scope your project?",
+      ctaBody:
+        "Tell me what your team currently uses and what you’d like running instead. I’ll reply with a clear next step.",
+      ctaButton: "Start a project",
+      ctaSecondary: "View selected work",
+    },
+    about: {
+      kicker: "Muhammed Nasen",
+      title: "About",
+      lead: "Independent developer in Istanbul building custom web systems, WhatsApp automation, and practical AI tools meant for real daily work.",
+      metaDescription:
+        "About Muhammed Nasen — independent developer based in Istanbul building web systems, WhatsApp integrations, and AI-assisted tools in Arabic, English, and Turkish.",
+      bioTitle: "Who I am",
+      p1: "I’m Muhammed Nasen, a Syrian independent developer based in Istanbul. I build custom web systems, WhatsApp and business automation, and practical AI-assisted tools designed to fit cleanly into day-to-day operations.",
+      p2: "I focus on software with clear boundaries that solves a real operational problem — whether that’s a multi-role clinic platform like Tabib, a bilingual interactive reading app like Khaled’s Lessons, or a locally run WhatsApp Cloud gateway like wa-platform.",
+      p3: "When we work together, you deal directly with the person designing, building, and deploying the system — no agency handoffs, no inflated promises, and a strong focus on security, clarity, and maintainability.",
+      profileTitle: "At a glance",
+      locationLabel: "Location",
+      locationValue: "Istanbul · Syria",
+      languagesLabel: "Languages",
+      languagesValue: "Arabic · English · Turkish",
+      modeLabel: "Work style",
+      modeValue: "Independent, direct collaboration",
+      linksTitle: "Direct links",
+      emailLabel: "Email",
+      facebookLabel: "Facebook",
+      howKicker: "Working style",
+      howTitle: "How I work",
+      howLead:
+        "Four principles that keep projects clear, predictable, and useful.",
+      principles: [
+        {
+          num: "01",
+          title: "Clarity before code",
+          body: "I start by understanding your actual workflow and constraints so we build what solves the problem, without unnecessary features.",
         },
         {
           num: "02",
-          title: "AI agents for business workflows",
-          body: "An agent that reads context and prepares the next step or a reply — inside named limits. Not an open box on your files.",
+          title: "Clear, written scope",
+          body: "Before implementation begins, we agree on concrete deliverables, boundaries, and milestones so expectations stay aligned.",
         },
         {
           num: "03",
-          title: "WhatsApp and inbox systems",
-          body: "Intake, sessions, routing, and a local console — as in wa-platform — fitted to your numbers and accounts.",
+          title: "Regular working demos",
+          body: "You see runnable progress at regular checkpoints so feedback and adjustments happen early rather than at the very end.",
         },
         {
           num: "04",
-          title: "General technical solutions",
-          body: "Build and run the tool you actually need: an interface, a service, or a bridge. No invented platform features.",
+          title: "Arabic, English & Turkish",
+          body: "Direct communication in whichever language fits you and your team best, alongside RTL and multilingual UI work.",
         },
       ],
-      howTitle: "How work starts",
-      how: [
-        "A short note describing the current system and the need.",
-        "If it fits: a clear scope, not a vague promise.",
-        "Build and deploy with you, delivered in a runnable state.",
+      techKicker: "Tech stack",
+      techTitle: "Technologies I use",
+      techLead:
+        "Tools and technologies used across the published projects in my portfolio.",
+      techGroups: [
+        {
+          id: "interfaces",
+          title: "Interfaces & web apps",
+        },
+        {
+          id: "backend",
+          title: "Backend, data & integrations",
+        },
       ],
-      cta: "Write to me",
-    },
-    about: {
-      title: "About",
-      lead: "A short note. Nothing beyond what is fixed.",
-      p1: "Muhammed Nasen. I work independently, building automation tools, AI agents, and practical technical systems.",
-      p2: "I work from an Istanbul / Syria context. I care that a system can run locally, with clear limits, without claiming a public platform that does not exist.",
-      p3: "The concrete product I build and can walk through today is wa-platform: a local WhatsApp Cloud gateway with an admin dashboard and pluggable agents.",
-      linksTitle: "Fixed links",
-      emailLabel: "Email",
-      githubLabel: "GitHub",
-      facebookLabel: "Facebook",
+      techWorkLink: "See these technologies in real case studies",
+      ctaTitle: "Have a project you’d like to discuss?",
+      ctaBody:
+        "Share a brief description of the system or workflow you need, and I’ll reply with a clear next step.",
+      ctaButton: "Get in touch",
     },
     contact: {
       title: "Contact",
@@ -415,9 +732,10 @@ export const dictionary = {
     dir: "ltr" as const,
     htmlLang: "tr",
     meta: {
-      title: "Muhammed Nasen — teknik çözümler, otomasyon ve yapay zeka",
+      title:
+        "Muhammed Nasen — Özel web sistemleri, WhatsApp otomasyonu ve yapay zeka araçları",
       description:
-        "Bağımsız çalışarak pratik sistemler geliştiriyorum: WhatsApp ağ geçitleri, iş akışı otomasyonu ve yayına alınabilir yapay zeka ajanları.",
+        "İstanbul’da bağımsız çalışan bir geliştirici olarak işletmeler ve ekipler için özel web sistemleri, WhatsApp otomasyonu ve pratik yapay zeka araçları geliştiriyorum.",
     },
     nav: {
       home: "Ana Sayfa",
@@ -459,29 +777,54 @@ export const dictionary = {
     home: {
       eyebrow: "İstanbul · Suriye",
       status: "Yeni projeler için uygun",
-      headline: "Teknik çözümler, otomasyon ve yapay zeka",
-      headlinePrefix: "Teknik çözümler, ",
-      headlineAccent: "otomasyon ve yapay zeka",
-      lead: "Bağımsız çalışarak işin yürüdüğü yerde çalışan sistemler geliştiriyorum: yerel bir WhatsApp ağ geçidi, süreç otomasyonu ve mevcut iş akışına eklenen ajanlar — alışılmış tanıtım gürültüsü olmadan.",
-      primary: "Tanıtım talep et",
-      secondary: "wa-platform'u incele",
-      featuredKicker: "Ürün",
-      featuredTitle: "wa-platform",
-      featuredSubtitle: "Yerel WhatsApp Cloud ağ geçidi",
-      featuredBody:
-        "WhatsApp Cloud görüşmelerini almak ve yönetmek için bir platform: yerel yönetim paneli, hesap yalıtımı, oturumlar ve değiştirilebilir yapay zeka ajanları. Sizinle birlikte kurulur ve yayına alınır — herkese açık bir kayıt sistemi değildir.",
-      featuredCta: "Platform detayları",
+      headline:
+        "İşletmeler ve ekipler için özel web sistemleri, otomasyon ve yapay zeka araçları",
+      headlinePrefix: "İşletmeler ve ekipler için ",
+      headlineAccent: "özel web sistemleri, otomasyon ve yapay zeka araçları",
+      lead: "İstanbul’da bağımsız çalışan bir geliştirici olarak günlük manuel işleri güvenilir yazılımlara dönüştürüyorum — klinik ve yönetim panellerinden WhatsApp entegrasyonlarına ve pratik yapay zeka araçlarına kadar, doğrudan iletişim ve net kapsamla.",
+      primary: "Projeni başlat",
+      secondary: "Çalışmaları incele",
+      servicesKicker: "Hizmetler",
+      servicesTitle: "Sizin için neler geliştirebilirim",
+      servicesLead:
+        "Hazır kalıplar yerine ekibinizin gerçek iş akışına göre şekillenen dört net çalışma alanı.",
+      servicesAllCta: "Hizmet detayları ve SSS",
       workKicker: "Seçili çalışmalar",
       workTitle: "Günlük kullanım için geliştirilen gerçek projeler",
       workLead:
         "Gerçek ortamlarda çalışmak üzere geliştirilen sistemler ve uygulamalar — klinik yönetiminden etkileşimli eğitime ve WhatsApp otomasyonuna kadar.",
       workAllCta: "Tüm çalışmaları gör",
-      servicesKicker: "Neler sunuyorum",
-      servicesTitle: "Somut işler, yapay bir katalog değil",
-      contactBandTitle: "Çalıştırmak istediğiniz bir süreç varsa",
+      processKicker: "Çalışma süreci",
+      processTitle: "İlk görüşmeden çalışan sisteme",
+      processLead:
+        "Kapsamda ve teslimatta sürpriz bırakmayan, net adımlara dayalı şeffaf bir süreç.",
+      processSteps: [
+        {
+          num: "01",
+          title: "İhtiyacı anlama",
+          body: "Mevcut iş akışınızı, sizi yavaşlatan noktaları ve kurmak istediğiniz sistemi özetleyen kısa bir mesaj ya da görüşmeyle başlarız.",
+        },
+        {
+          num: "02",
+          title: "Net kapsamlı teklif",
+          body: "Geliştirmeye başlamadan önce nelerin yapılacağını, kapsam dışı kalanları ve aşamaları içeren yazılı bir kapsam paylaşırım.",
+        },
+        {
+          num: "03",
+          title: "Düzenli demolarla geliştirme",
+          body: "Projeyi aşamalar hâlinde ilerletir, çalışan ön izlemeler paylaşarak geri bildirimlerinizi erkenden sürece dâhil ederim.",
+        },
+        {
+          num: "04",
+          title: "Yayın ve takip",
+          body: "Sistemi kendi sunucunuza veya barındırma hesabınıza kurup teslim ederim; ihtiyaç hâlinde yayın sonrası destek de planlanabilir.",
+        },
+      ],
+      contactBandTitle:
+        "Hayata geçirmek istediğiniz bir sistem veya iş akışı mı var?",
       contactBandBody:
-        "Sorunu olduğu gibi anlatın. E-postayla dönüş yapar, bir tanıtımın uygun olup olmadığını belirtirim.",
-      contactBandCta: "syria4future@gmail.com",
+        "İhtiyacınızı kısaca anlatın; projenin uygunluğunu ve nasıl başlayabileceğimizi doğrudan yanıtlayayım.",
+      contactBandCta: "Projeni başlat",
     },
     work: {
       kicker: "Portföy",
@@ -520,48 +863,184 @@ export const dictionary = {
       },
     },
     services: {
+      kicker: "Neler sunuyorum",
       title: "Hizmetler",
-      lead: "Hazır paketler değil, çalışma kapsamları. Her iş, mevcut süreç netleştikten sonra belirlenir.",
+      lead: "Ekibinizin gerçek iş akışına göre geliştirilen özel yazılımlar. Kalıp paketler ya da ucu açık vaatler değil — her proje net ve yazılı bir kapsamla başlar.",
+      metaDescription:
+        "Muhammed Nasen hizmetleri: özel web sistemleri ve yönetim panelleri, kurumsal web siteleri ve açılış sayfaları, WhatsApp ve iş otomasyonu, yapay zeka destekli iş akışı araçları.",
+      forWhoLabel: "Kimler için",
+      deliverablesLabel: "Neler teslim edilir",
+      exampleLabel: "Portföyden örnek",
+      viewCaseStudy: "Vaka çalışmasını incele",
+      discussService: "Web sitenizi konuşalım",
       items: [
         {
+          id: "web-systems",
           num: "01",
-          title: "Özel otomasyon",
-          body: "Dağınık sistemleri birbirine bağlar, tekrarlayan manuel işi azaltır ve kırılgan tablolara dayanmadan her gün çalışabilecek bir akış kurar.",
+          title: "Özel web sistemleri ve yönetim panelleri",
+          summary:
+            "Klinikler, işletmeler ve ekipler için kayıtları, yetkileri ve raporları tek ekranda toplayan operasyonel sistemler.",
+          forWho:
+            "Günlük operasyonlarını dağınık tablolar veya kâğıt kayıtlarla yürüten ve kendi iş akışına uygun tek bir sistem arayan klinikler, sağlık merkezleri, işletmeler ve ekipler.",
+          deliverables: [
+            "İhtiyaca göre tam Arapça (RTL) ve çok dilli desteği olan duyarlı web arayüzü",
+            "Çok rollü yetkilendirme ve veritabanı düzeyinde sıkı veri yalıtımı",
+            "Düzenli kayıt yönetimi, günlük iş akışları ve dışa aktarılabilir raporlar",
+            "Kendi sunucunuza veya barındırma hesabınıza kurulum ve düzenli teslim",
+          ],
+          exampleSlug: "tabib",
+          exampleTitle: "Tabib — Klinik ve sağlık merkezi yönetim sistemi",
+        },
+        {
+          id: "websites",
+          num: "02",
+          title: "Web siteleri ve açılış sayfaları",
+          summary:
+            "Çalışmalarınızı net biçimde anlatan ve müşterilerin size ulaşmasını kolaylaştıran hızlı, çok dilli web siteleri.",
+          forWho:
+            "Hizmetlerini ve çalışmalarını gereksiz karmaşıklık olmadan, güven veren ve modern bir web arayüzüyle sunmak isteyen işletmeler, ofisler ve bağımsız uzmanlar.",
+          deliverables: [
+            "Mobil ve masaüstü ekranlarda sorunsuz çalışan duyarlı tasarım",
+            "Çok dilli yapı (Arapça, İngilizce, Türkçe) ile açık ve koyu tema desteği",
+            "Anlaşılır içerik hiyerarşisi, hızlı yükleme ve temel arama motoru (SEO) ayarları",
+            "Doğrudan iletişim kanalları ile kendi alan adınız ve sunucunuz üzerinde yayın",
+          ],
+          exampleSlug: null,
+          exampleTitle: null,
+        },
+        {
+          id: "whatsapp-automation",
+          num: "03",
+          title: "WhatsApp ve iş süreçleri otomasyonu",
+          summary:
+            "Tekrarlayan manuel işleri azaltan ve müşteri görüşmelerini düzene sokan WhatsApp Cloud ağ geçitleri ve entegrasyonlar.",
+          forWho:
+            "Her gün yoğun WhatsApp mesajları yöneten veya birden fazla araç arasında manuel veri taşıyan, bunun yerine kararlı ve düzenli bir akış kurmak isteyen ekipler ve işletmeler.",
+          deliverables: [
+            "Resmî WhatsApp Cloud API üzerinden mesaj alımı, yönlendirme ve tekilleştirme",
+            "Kanal ve gönderene göre yalıtılmış oturumlarla temiz konuşma bağlamı",
+            "WhatsApp’ı veritabanınıza veya mevcut iç sistemlerinize bağlayan özel entegrasyonlar",
+            "Kendi bilgisayarınızda veya sunucunuzda çalışan, gizli anahtarları koruyan yerel yönetim paneli",
+          ],
+          exampleSlug: "wa-platform",
+          exampleTitle: "wa-platform — Yerel WhatsApp Cloud ağ geçidi",
+        },
+        {
+          id: "ai-tools",
+          num: "04",
+          title: "İş akışları için yapay zeka araçları ve ajanları",
+          summary:
+            "Ön değerlendirme, yanıt hazırlama ve sonraki adımları hızlandıran; yetki sınırları açıkça tanımlanmış yapay zeka ajanları.",
+          forWho:
+            "Veri kontrolünden ödün vermeden ve sınırsız yetkiler açmadan günlük iş akışlarında yapay zekadan pratik biçimde yararlanmak isteyen işletmeler ve ekipler.",
+          deliverables: [
+            "Ajanın rolünün ve okuyabileceği ya da çalıştırabileceği işlemlerin açıkça tanımlanması",
+            "Varsayılan olarak reddeden yetki modeli ve yalıtılmış oturum bağlamı",
+            "Mevcut kanallarınıza veya araçlarınıza bağlanan değiştirilebilir mimari",
+            "Günlük kullanıma geçmeden önce gerçek senaryolarla uygulamalı doğrulama",
+          ],
+          exampleSlug: "wa-platform",
+          exampleTitle:
+            "wa-platform — Sıkı yetkili, değiştirilebilir yapay zeka ajanları",
+        },
+      ],
+      faqKicker: "Sıkça sorulan sorular",
+      faqTitle: "Başlamadan önce merak edilenler",
+      faqLead:
+        "Süreç, zamanlama, dil desteği, teslimat ve yayın sonrası takip hakkında net yanıtlar.",
+      faq: [
+        {
+          q: "Bir proje nasıl başlar?",
+          a: "İletişim sayfasından mevcut iş akışınızı ve kurmak istediğiniz sistemi kısaca yazın. Detayları inceleyip gerekirse açıklayıcı sorular sorarım; ardından geliştirmeye başlamadan önce net ve yazılı bir kapsam üzerinde anlaşırız.",
+        },
+        {
+          q: "Bir projenin tamamlanması ne kadar sürer?",
+          a: "Süre, projenin kapsamına ve detaylarına göre gereksinimler netleştikten sonra belirlenir. Önceden ezbere bir süre vermek yerine, başlamadan önce gerçekçi aşamalar ve düzenli demo takvimi üzerinde yazılı olarak anlaşırız.",
+        },
+        {
+          q: "Hangi dillerde iletişim ve arayüz desteği sunuyorsunuz?",
+          a: "Arapça, İngilizce ve Türkçe olarak doğrudan iletişim kuruyorum. Arayüzleri de kullanıcılarınıza göre tam Arapça (RTL), İngilizce, Türkçe veya çok dilli olarak geliştirebiliyorum.",
+        },
+        {
+          q: "Barındırma ve proje teslimi nasıl yapılır?",
+          a: "Sistem kendi barındırma hesabınıza veya sunucunuza kurulur — wa-platform gibi yerel araçlarda ise doğrudan kendi bilgisayarınızda çalıştırılır. Erişim bilgileri, kurulum ayarları ve özel projelerde kararlaştırılan şekilde kaynak kod düzenli biçimde teslim edilir.",
+        },
+        {
+          q: "Yayın sonrasında destek sağlanıyor mu?",
+          a: "Evet. Yayın sonrası düzenlemeler, hata giderme veya sonraki aşama eklemeleri ekibinizin ihtiyacına göre planlanabilir; kapsamı ve koşulları baştan açıkça belirlenir.",
+        },
+      ],
+      ctaTitle: "Projenizin kapsamını birlikte netleştirelim mi?",
+      ctaBody:
+        "Şu an nasıl çalıştığınızı ve neyi otomatikleştirmek ya da kurmak istediğinizi kısaca paylaşın; net bir ilk adımla dönüş yapayım.",
+      ctaButton: "Projeni başlat",
+      ctaSecondary: "Seçili çalışmaları gör",
+    },
+    about: {
+      kicker: "Muhammed Nasen",
+      title: "Hakkımda",
+      lead: "İstanbul’da bağımsız çalışan bir geliştiriciyim; gerçek günlük işlerde kullanılmak üzere özel web sistemleri, WhatsApp otomasyonu ve pratik yapay zeka araçları geliştiriyorum.",
+      metaDescription:
+        "Muhammed Nasen hakkında: İstanbul merkezli bağımsız geliştirici; Arapça, İngilizce ve Türkçe iletişimle özel web sistemleri, WhatsApp entegrasyonları ve yapay zeka araçları.",
+      bioTitle: "Ben kimim",
+      p1: "Ben Muhammed Nasen, İstanbul’da bağımsız çalışan Suriyeli bir yazılım geliştiricisiyim. Günlük iş akışlarına sorunsuz oturan özel web sistemleri, WhatsApp ve iş otomasyonu çözümleri ile pratik yapay zeka araçları geliştiriyorum.",
+      p2: "Gerçek bir operasyonel sorunu çözen, sınırları net yazılımlar kurmaya odaklanıyorum — Tabib gibi çok rollü bir klinik yönetim sistemi, Halid’in Dersleri gibi iki dilli etkileşimli bir öğrenme uygulaması ya da wa-platform gibi yerel çalışan bir WhatsApp Cloud ağ geçidi.",
+      p3: "Birlikte çalıştığımızda sistemi tasarlayan, geliştiren ve yayına alan kişiyle doğrudan iletişim kurarsınız — aracı katmanlar ya da abartılı vaatler olmadan; güvenlik, sadelik ve sürdürülebilirlik odağıyla.",
+      profileTitle: "Kısaca",
+      locationLabel: "Konum",
+      locationValue: "İstanbul · Suriye",
+      languagesLabel: "İletişim dilleri",
+      languagesValue: "Arapça · İngilizce · Türkçe",
+      modeLabel: "Çalışma biçimi",
+      modeValue: "Bağımsız ve doğrudan çalışma",
+      linksTitle: "Doğrudan bağlantılar",
+      emailLabel: "E-posta",
+      facebookLabel: "Facebook",
+      howKicker: "Çalışma yaklaşımı",
+      howTitle: "Nasıl çalışıyorum",
+      howLead:
+        "Her projeyi şeffaf, öngörülebilir ve gerçekten faydalı tutan dört temel ilke.",
+      principles: [
+        {
+          num: "01",
+          title: "Koddan önce netlik",
+          body: "Önce mevcut iş akışınızı ve kısıtlarınızı anlar, gereksiz özellikler eklemeden asıl sorunu çözen yapıyı öneririm.",
         },
         {
           num: "02",
-          title: "İş akışları için yapay zeka ajanları",
-          body: "Bağlamı okuyup bir sonraki adımı ya da yanıtı hazırlayan, sınırları tanımlı bir ajan. Dosyalarınıza sınırsız erişen bir kara kutu değil.",
+          title: "Yazılı ve net kapsam",
+          body: "Geliştirmeye geçmeden önce teslim edilecekleri, sınırları ve aşamaları yazılı olarak netleştiririz; beklentiler ilk günden aynı hizada olur.",
         },
         {
           num: "03",
-          title: "WhatsApp ve gelen kutusu sistemleri",
-          body: "wa-platform'da olduğu gibi alım, oturumlar, yönlendirme ve yerel panel — kendi numaralarınıza ve hesaplarınıza göre uyarlanır.",
+          title: "Düzenli çalışan demolar",
+          body: "Süreç boyunca çalışır durumdaki sürümleri düzenli olarak paylaşırım; böylece geri bildirim ve düzeltmeler en sona kalmaz.",
         },
         {
           num: "04",
-          title: "Genel teknik çözümler",
-          body: "Gerçekten ihtiyaç duyduğunuz aracı kurup çalıştırmak: bir arayüz, bir servis ya da sistemler arası bir köprü. Uydurma platform özellikleri olmadan.",
+          title: "Arapça, İngilizce ve Türkçe iletişim",
+          body: "Sizin ve ekibinizin rahat ettiği dilde doğrudan iletişim kurar, ihtiyaç hâlinde RTL ve çok dilli arayüzler geliştiririm.",
         },
       ],
-      howTitle: "Çalışma nasıl başlar",
-      how: [
-        "Mevcut sistemi ve ihtiyacı özetleyen kısa bir mesaj.",
-        "Uygunsa ucu açık vaatler yerine net bir kapsam.",
-        "Sizinle birlikte geliştirme ve kurulum; çalışır durumda teslim.",
+      techKicker: "Teknolojiler",
+      techTitle: "Kullandığım teknolojiler",
+      techLead:
+        "Portföyde yer alan projelerde aktif olarak kullanılan araçlar ve teknolojiler.",
+      techGroups: [
+        {
+          id: "interfaces",
+          title: "Arayüzler ve web uygulamaları",
+        },
+        {
+          id: "backend",
+          title: "Arka uç, veri ve entegrasyonlar",
+        },
       ],
-      cta: "Bana yazın",
-    },
-    about: {
-      title: "Hakkımda",
-      lead: "Kısa bir not. Sabit olanın ötesinde bir şey yok.",
-      p1: "Muhammed Nasen. Bağımsız çalışarak otomasyon araçları, yapay zeka ajanları ve pratik teknik sistemler geliştiriyorum.",
-      p2: "İstanbul ve Suriye bağlamında çalışıyorum. Bir sistemin yerel olarak, net sınırlarla çalışabilmesini ve var olmayan herkese açık bir platform iddiası taşımamasını önemsiyorum.",
-      p3: "Bugün geliştirdiğim ve tanıtımını yapabildiğim somut ürün wa-platform: yerel yönetim paneli ve değiştirilebilir ajanlara sahip bir WhatsApp Cloud ağ geçidi.",
-      linksTitle: "Sabit bağlantılar",
-      emailLabel: "E-posta",
-      githubLabel: "GitHub",
-      facebookLabel: "Facebook",
+      techWorkLink: "Bu teknolojileri gerçek projelerde incele",
+      ctaTitle: "Konuşmak istediğiniz bir proje mi var?",
+      ctaBody:
+        "İhtiyaç duyduğunuz sistem veya iş akışını kısaca anlatın; net bir ilk adımla size dönüş yapayım.",
+      ctaButton: "İletişime geç",
     },
     contact: {
       title: "İletişim",
