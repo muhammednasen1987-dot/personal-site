@@ -4,8 +4,8 @@ export const THEME_STORAGE_KEY = "theme";
 export const THEME_EVENT = "mn-theme-change";
 
 export const THEME_COLORS: Record<Theme, string> = {
-  light: "#faf6ed",
-  dark: "#0c0b08",
+  light: "#F6FAFC",
+  dark: "#07111F",
 };
 
 export const THEME_INIT_SCRIPT = `(function(){try{var k=${JSON.stringify(

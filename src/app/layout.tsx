@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Instrument_Serif } from "next/font/google";
+import {
+  Alexandria,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans_Arabic,
+  Inter,
+  Space_Grotesk,
+} from "next/font/google";
 import { defaultLocale, dictionary, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { THEME_COLORS, THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -9,31 +15,38 @@ import "./globals.css";
 // shortens HTML Cache-Control; Hostinger's CDN was pinning stale documents.
 export const revalidate = 60;
 
-const body = IBM_Plex_Sans_Arabic({
+const alexandria = Alexandria({
+  subsets: ["arabic", "latin", "latin-ext"],
+  weight: ["500", "600", "700"],
+  variable: "--font-alexandria",
+  display: "swap",
+});
+
+const ibmArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+  variable: "--font-ibm-arabic",
   display: "swap",
 });
 
-const latin = IBM_Plex_Sans({
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const display = Amiri({
-  subsets: ["arabic", "latin", "latin-ext"],
-  weight: ["400", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const serif = Instrument_Serif({
+const ibmMono = IBM_Plex_Mono({
   subsets: ["latin", "latin-ext"],
-  weight: "400",
-  variable: "--font-serif",
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-mono",
   display: "swap",
 });
 
@@ -70,13 +83,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ar"
       dir="rtl"
-      className={`${body.variable} ${latin.variable} ${display.variable} ${serif.variable} h-full antialiased`}
+      className={`${alexandria.variable} ${ibmArabic.variable} ${spaceGrotesk.variable} ${inter.variable} ${ibmMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="site-pattern min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col bg-background text-foreground">
+        {children}
+      </body>
     </html>
   );
 }

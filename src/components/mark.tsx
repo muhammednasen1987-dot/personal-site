@@ -1,35 +1,25 @@
-export function Mark({ className = "" }: { className?: string }) {
+import { cn } from "@/lib/utils";
+
+export function Mark({ className }: { className?: string }) {
   return (
-    <svg
-      width="36"
-      height="36"
-      viewBox="0 0 64 64"
-      className={className}
+    <span
+      className={cn("brand-mark size-[34px] shrink-0", className)}
       aria-hidden="true"
-      fill="none"
     >
-      <path
-        d="M32 4 L50 14 L60 32 L50 50 L32 60 L14 50 L4 32 L14 14 Z"
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
         stroke="currentColor"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M32 14 L44 22 L50 32 L44 42 L32 50 L20 42 L14 32 L20 22 Z"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        opacity="0.65"
-      />
-      <text
-        x="32"
-        y="38.5"
-        textAnchor="middle"
-        fill="currentColor"
-        fontFamily="Amiri, serif"
-        fontSize="22"
-        fontWeight="700"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-[53%]"
       >
-        ن
-      </text>
-    </svg>
+        <path d="M4 19V5l6.5 8L17 5v14" />
+        <path d="M20 15.5v3.5" />
+      </svg>
+    </span>
   );
 }
