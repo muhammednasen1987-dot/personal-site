@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
-  CheckCircle2,
   ChevronDown,
   Loader2,
   Mail,
   Send,
 } from "lucide-react";
+import {
+  EASE_OUT_EXPO,
+  Magnetic,
+  useMotionReduced,
+} from "@/components/motion";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,6 +39,9 @@ type ApiResponse = {
   fields?: Record<string, string>;
 };
 
+const GLOW_CONTROL_CLASSES =
+  "bg-surface-2/40 hover:border-border-strong hover:bg-background/85 focus-visible:border-primary focus-visible:bg-background focus-visible:ring-0 focus-visible:shadow-[0_0_0_3px_var(--focus-ring-halo),0_8px_22px_-12px_var(--primary)] aria-invalid:focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--destructive)_22%,transparent)] transition-[border-color,background-color,box-shadow] duration-200";
+
 export function ContactForm({
   copy,
   locale,
@@ -53,6 +61,7 @@ export function ContactForm({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fallbackHref, setFallbackHref] = useState<string | null>(null);
 
+  const reduced = useMotionReduced();
   const submitting = status === "submitting";
 
   function buildMailtoHref(): string {
@@ -226,7 +235,12 @@ export function ContactForm({
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label={copy.name} error={fieldErrors.name}>
+        <Field
+          id="name"
+          label={copy.name}
+          filled={name.trim().length > 0}
+          error={fieldErrors.name}
+        >
           <Input
             id="name"
             name="name"
@@ -243,9 +257,15 @@ export function ContactForm({
               clearFieldError("name");
             }}
             placeholder={copy.namePh}
+            className={cn("min-h-[44px]", GLOW_CONTROL_CLASSES)}
           />
         </Field>
-        <Field id="email" label={copy.email} error={fieldErrors.email}>
+        <Field
+          id="email"
+          label={copy.email}
+          filled={email.trim().length > 0}
+          error={fieldErrors.email}
+        >
           <Input
             id="email"
             name="email"
@@ -264,6 +284,7 @@ export function ContactForm({
             }}
             placeholder={copy.emailPh}
             dir="ltr"
+            className={cn("min-h-[44px]", GLOW_CONTROL_CLASSES)}
           />
         </Field>
       </div>
@@ -273,6 +294,7 @@ export function ContactForm({
           id="projectType"
           label={copy.projectType}
           optionalLabel={copy.projectTypeOptional}
+          filled={projectType.length > 0}
         >
           <div className="relative">
             <select
@@ -283,7 +305,10 @@ export function ContactForm({
               onChange={(e) =>
                 setProjectType(e.target.value as ProjectType | "")
               }
-              className="min-h-[42px] w-full cursor-pointer appearance-none rounded-[10px] border border-input bg-background py-2 ps-3 pe-9 text-[0.93rem] text-foreground transition-[border-color,box-shadow] duration-150 outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/25 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-50"
+              className={cn(
+                "min-h-[44px] w-full cursor-pointer appearance-none rounded-[10px] border border-input py-2 ps-3 pe-9 text-[0.93rem] text-foreground outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-surface-2 disabled:opacity-50",
+                GLOW_CONTROL_CLASSES
+              )}
             >
               <option value="">{copy.projectTypePh}</option>
               {PROJECT_TYPES.map((type) => (
@@ -293,7 +318,7 @@ export function ContactForm({
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute top-1/2 end-3 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 end-3 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within/field:text-accent-text"
               aria-hidden="true"
             />
           </div>
@@ -303,6 +328,7 @@ export function ContactForm({
           id="subject"
           label={copy.subject}
           optionalLabel={copy.subjectOptional}
+          filled={subject.trim().length > 0}
         >
           <Input
             id="subject"
@@ -312,6 +338,7 @@ export function ContactForm({
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder={copy.subjectPh}
+            className={cn("min-h-[44px]", GLOW_CONTROL_CLASSES)}
           />
         </Field>
       </div>
@@ -320,6 +347,8 @@ export function ContactForm({
         id="message"
         label={copy.message}
         hint={copy.messageHint}
+        counter={`${message.length} / ${CONTACT_LIMITS.messageMax}`}
+        filled={message.trim().length > 0}
         error={fieldErrors.message}
       >
         <Textarea
@@ -340,112 +369,200 @@ export function ContactForm({
             clearFieldError("message");
           }}
           placeholder={copy.messagePh}
-          className="min-h-36"
+          className={cn("min-h-36", GLOW_CONTROL_CLASSES)}
         />
       </Field>
 
       <div aria-live="assertive" aria-atomic="true">
-        {status === "error" && errorMessage ? (
-          <div
-            role="alert"
-            className="flex flex-col gap-3 rounded-[10px] border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
-          >
-            <div className="flex items-start gap-2.5">
-              <AlertCircle
-                className="mt-0.5 size-4 shrink-0"
+        <AnimatePresence mode="wait">
+          {status === "error" && errorMessage ? (
+            <motion.div
+              key="error-banner"
+              role="alert"
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { duration: 0.28, ease: EASE_OUT_EXPO }
+              }
+              className="flex flex-col gap-3 rounded-[11px] border border-destructive/35 bg-destructive/10 p-4 text-sm text-destructive"
+            >
+              <div className="flex items-start gap-2.5">
+                <AlertCircle
+                  className="mt-0.5 size-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <p className="font-medium leading-relaxed">{errorMessage}</p>
+              </div>
+              {fallbackHref ? (
+                <div>
+                  <a
+                    href={fallbackHref}
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      "w-full sm:w-auto"
+                    )}
+                  >
+                    <Mail className="size-3.5" aria-hidden="true" />
+                    <span>{copy.fallbackCta}</span>
+                  </a>
+                </div>
+              ) : null}
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </div>
+
+      <div aria-live="polite" aria-atomic="true">
+        <AnimatePresence mode="wait">
+          {status === "success" ? (
+            <motion.div
+              key="success-banner"
+              role="status"
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { duration: 0.36, ease: EASE_OUT_EXPO }
+              }
+              className="relative overflow-hidden rounded-[12px] border border-status-border bg-status-bg p-5 text-sm text-status-text shadow-[var(--shadow-card)]"
+            >
+              <div
                 aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-status-dot/70 to-transparent"
               />
-              <p className="font-medium leading-relaxed">{errorMessage}</p>
-            </div>
-            {fallbackHref ? (
+              <div className="flex items-start gap-3.5">
+                <AnimatedSuccessCheck reduced={reduced} />
+                <div className="space-y-1">
+                  <p className="font-heading text-[0.98rem] font-semibold">
+                    {copy.sentTitle}
+                  </p>
+                  <p className="leading-relaxed opacity-95">{copy.sentBody}</p>
+                </div>
+              </div>
+            </motion.div>
+          ) : null}
+
+          {status === "fallback" && fallbackHref ? (
+            <motion.div
+              key="fallback-banner"
+              role="status"
+              initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { duration: 0.32, ease: EASE_OUT_EXPO }
+              }
+              className="flex flex-col gap-3.5 rounded-[12px] border border-primary-border bg-primary-soft/85 p-5 text-sm text-foreground"
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary-border bg-card text-accent-text"
+                >
+                  <Mail className="size-4" />
+                </span>
+                <div className="space-y-1">
+                  <p className="font-heading font-semibold text-foreground">
+                    {copy.fallbackTitle}
+                  </p>
+                  <p className="leading-relaxed text-muted-foreground">
+                    {copy.fallbackBody}
+                  </p>
+                </div>
+              </div>
               <div>
                 <a
                   href={fallbackHref}
                   className={cn(
-                    buttonVariants({ variant: "outline", size: "sm" }),
-                    "w-full sm:w-auto"
+                    buttonVariants({ variant: "default", size: "sm" }),
+                    "btn-primary-surface btn-shine w-full sm:w-auto"
                   )}
                 >
                   <Mail className="size-3.5" aria-hidden="true" />
                   <span>{copy.fallbackCta}</span>
                 </a>
               </div>
-            ) : null}
-          </div>
-        ) : null}
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
 
-      <div aria-live="polite" aria-atomic="true">
-        {status === "success" ? (
-          <div
-            role="status"
-            className="flex items-start gap-3 rounded-[10px] border border-status-border bg-status-bg p-4 text-sm text-status-text"
+      <div className="pt-1">
+        <Magnetic
+          strength={0.18}
+          maxOffset={5}
+          disabled={submitting}
+          className="w-full sm:w-auto"
+        >
+          <Button
+            type="submit"
+            size="lg"
+            disabled={submitting}
+            className="btn-primary-surface btn-shine btn-interactive w-full sm:w-auto"
           >
-            <CheckCircle2
-              className="mt-0.5 size-5 shrink-0"
-              aria-hidden="true"
-            />
-            <div className="space-y-1">
-              <p className="font-semibold">{copy.sentTitle}</p>
-              <p className="leading-relaxed opacity-95">{copy.sentBody}</p>
-            </div>
-          </div>
-        ) : null}
-
-        {status === "fallback" && fallbackHref ? (
-          <div
-            role="status"
-            className="flex flex-col gap-3.5 rounded-[10px] border border-primary-border bg-primary-soft p-4 text-sm text-foreground"
-          >
-            <div className="flex items-start gap-3">
-              <Mail
-                className="mt-0.5 size-5 shrink-0 text-accent-text"
-                aria-hidden="true"
-              />
-              <div className="space-y-1">
-                <p className="font-semibold text-foreground">
-                  {copy.fallbackTitle}
-                </p>
-                <p className="leading-relaxed text-muted-foreground">
-                  {copy.fallbackBody}
-                </p>
-              </div>
-            </div>
-            <div>
-              <a
-                href={fallbackHref}
-                className={cn(
-                  buttonVariants({ variant: "default", size: "sm" }),
-                  "w-full sm:w-auto"
-                )}
-              >
-                <Mail className="size-3.5" aria-hidden="true" />
-                <span>{copy.fallbackCta}</span>
-              </a>
-            </div>
-          </div>
-        ) : null}
+            {submitting ? (
+              <>
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                <span>{copy.submitting}</span>
+              </>
+            ) : (
+              <>
+                <Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                <span>{copy.submit}</span>
+              </>
+            )}
+          </Button>
+        </Magnetic>
       </div>
-
-      <Button
-        type="submit"
-        size="lg"
-        disabled={submitting}
-        className="w-full sm:w-auto"
-      >
-        {submitting ? (
-          <>
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            <span>{copy.submitting}</span>
-          </>
-        ) : (
-          <>
-            <Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-            <span>{copy.submit}</span>
-          </>
-        )}
-      </Button>
     </form>
+  );
+}
+
+function AnimatedSuccessCheck({ reduced }: { reduced: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-status-border bg-background/60"
+    >
+      <svg viewBox="0 0 28 28" fill="none" className="size-6">
+        <motion.circle
+          cx="14"
+          cy="14"
+          r="11"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { duration: 0.48, ease: EASE_OUT_EXPO }
+          }
+        />
+        <motion.path
+          d="M9.2 14.4L12.6 17.8L19.1 10.7"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={
+            reduced
+              ? { duration: 0 }
+              : { duration: 0.36, delay: 0.24, ease: EASE_OUT_EXPO }
+          }
+        />
+      </svg>
+    </span>
   );
 }
 
@@ -454,6 +571,8 @@ function Field({
   label,
   optionalLabel,
   hint,
+  counter,
+  filled = false,
   error,
   children,
 }: {
@@ -461,29 +580,82 @@ function Field({
   label: string;
   optionalLabel?: string;
   hint?: string;
+  counter?: string;
+  filled?: boolean;
   error?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-2">
-      <div className="flex items-baseline justify-between gap-2">
-        <Label htmlFor={id}>{label}</Label>
+    <div className="group/field space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1.5 rounded-full transition-[background-color,transform] duration-200",
+              error
+                ? "scale-100 bg-destructive"
+                : filled
+                  ? "scale-100 bg-primary/70 group-focus-within/field:scale-125 group-focus-within/field:bg-primary"
+                  : "scale-75 bg-border-strong group-focus-within/field:scale-110 group-focus-within/field:bg-primary"
+            )}
+          />
+          <Label
+            htmlFor={id}
+            className={cn(
+              "transition-[color,transform] duration-200 motion-reduce:transform-none group-focus-within/field:-translate-y-px",
+              error
+                ? "text-destructive"
+                : "text-foreground/90 group-focus-within/field:text-accent-text"
+            )}
+          >
+            {label}
+          </Label>
+        </div>
         {optionalLabel ? (
-          <span className="text-xs font-normal text-muted-foreground">
+          <span className="rounded-md bg-surface-2/80 px-1.5 py-0.5 text-[0.7rem] font-medium text-muted-foreground">
             {optionalLabel}
           </span>
         ) : null}
       </div>
-      {children}
+
+      <div className="relative">
+        {children}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-x-3 bottom-0 h-[1.5px] origin-center scale-x-0 rounded-full transition-transform duration-300 motion-reduce:transition-none group-focus-within/field:scale-x-100",
+            error
+              ? "bg-gradient-to-r from-transparent via-destructive to-transparent"
+              : "bg-gradient-to-r from-transparent via-primary to-transparent"
+          )}
+        />
+      </div>
+
       {error ? (
         <p id={`${id}-error`} className="text-xs font-medium text-destructive">
           {error}
         </p>
       ) : null}
-      {hint ? (
-        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
-          {hint}
-        </p>
+
+      {hint || counter ? (
+        <div className="flex items-center justify-between gap-3">
+          {hint ? (
+            <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+              {hint}
+            </p>
+          ) : (
+            <span />
+          )}
+          {counter ? (
+            <span
+              dir="ltr"
+              className="shrink-0 font-mono text-[0.72rem] tabular-nums text-muted-foreground/80"
+            >
+              {counter}
+            </span>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

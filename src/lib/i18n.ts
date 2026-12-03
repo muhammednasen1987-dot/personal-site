@@ -430,9 +430,12 @@ export const dictionary = {
     footer: {
       rights: "محمد نعسان",
       note: "عمل مستقل — لا شهادات عملاء مخترعة.",
+      backToTop: "العودة للأعلى",
     },
     notFound: {
       title: "الصفحة غير موجودة",
+      description:
+        "الرابط الذي طلبته غير متاح أو ربما تم نقله. يمكنك العودة للرئيسية أو تصفّح الأعمال.",
       home: "الرئيسية",
     },
   },
@@ -827,9 +830,12 @@ export const dictionary = {
     footer: {
       rights: "Muhammed Nasen",
       note: "Independent work — no invented testimonials.",
+      backToTop: "Back to top",
     },
     notFound: {
       title: "Page not found",
+      description:
+        "The route you requested doesn’t exist or may have moved. Head back home or browse selected work.",
       home: "Home",
     },
   },
@@ -1227,9 +1233,12 @@ export const dictionary = {
     footer: {
       rights: "Muhammed Nasen",
       note: "Bağımsız çalışma — uydurma müşteri yorumları yok.",
+      backToTop: "Yukarı dön",
     },
     notFound: {
       title: "Sayfa bulunamadı",
+      description:
+        "Aradığınız bağlantı mevcut değil veya taşınmış olabilir. Ana sayfaya dönebilir ya da çalışmaları inceleyebilirsiniz.",
       home: "Ana Sayfa",
     },
   },
