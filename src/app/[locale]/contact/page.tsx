@@ -29,14 +29,16 @@ export default async function ContactPage({
 
         <div className="surface-card mt-8 p-6">
           <p className="section-kicker">{c.emailLabel}</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-3 inline-flex max-w-full items-center gap-2 break-all font-mono text-lg font-medium text-accent-text underline-offset-4 hover:underline sm:text-xl"
-            dir="ltr"
-          >
-            <Mail className="size-4 shrink-0" aria-hidden="true" />
-            <span>{site.email}</span>
-          </a>
+          <div className="mt-3">
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex max-w-full items-center gap-2 break-all font-mono text-lg font-medium text-accent-text underline-offset-4 hover:underline sm:text-xl"
+              dir="ltr"
+            >
+              <Mail className="size-4 shrink-0" aria-hidden="true" />
+              <span>{site.email}</span>
+            </a>
+          </div>
           <div className="mt-5">
             <CopyEmail copyLabel={c.copy} copiedLabel={c.copied} />
           </div>

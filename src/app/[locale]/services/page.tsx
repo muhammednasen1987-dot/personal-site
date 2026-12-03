@@ -56,10 +56,10 @@ export default async function ServicesPage({
         })}
       </ol>
 
-      <section className="mt-14 grid gap-6 lg:grid-cols-[1fr_21rem] lg:items-start">
-        <div>
-          <h2 className="heading-section text-foreground">{s.howTitle}</h2>
-          <ol className="mt-6 space-y-3.5">
+      <section className="mt-14">
+        <h2 className="heading-section text-foreground">{s.howTitle}</h2>
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_21rem] lg:items-stretch">
+          <ol className="space-y-3.5">
             {s.how.map((step, index) => (
               <li
                 key={step}
@@ -70,20 +70,20 @@ export default async function ServicesPage({
               </li>
             ))}
           </ol>
-        </div>
 
-        <aside className="cta-panel flex flex-col justify-between gap-6 p-6 sm:p-7">
-          <p className="text-[0.98rem] font-medium leading-relaxed text-foreground">
-            {s.lead}
-          </p>
-          <Link
-            href={localePath(raw, "/contact")}
-            className={cn(buttonVariants({ variant: "default" }), "w-full")}
-          >
-            <span>{s.cta}</span>
-            <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-          </Link>
-        </aside>
+          <aside className="cta-panel flex flex-col justify-between gap-6 p-6 sm:p-7">
+            <p className="text-[0.98rem] font-medium leading-relaxed text-foreground">
+              {s.lead}
+            </p>
+            <Link
+              href={localePath(raw, "/contact")}
+              className={cn(buttonVariants({ variant: "default" }), "w-full")}
+            >
+              <span>{s.cta}</span>
+              <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </aside>
+        </div>
       </section>
     </article>
   );
