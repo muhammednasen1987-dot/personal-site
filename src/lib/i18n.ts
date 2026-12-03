@@ -1,23 +1,31 @@
 export const locales = ["ar", "en"] as const;
 export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "ar";
+
+const localePrefixPattern = new RegExp(`^/(${locales.join("|")})(?=/|$)`);
 
 export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale);
 }
 
+export function currentPath(pathname: string): string {
+  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const stripped = normalized.replace(localePrefixPattern, "") || "/";
+  return stripped.length > 1 && stripped.endsWith("/")
+    ? stripped.slice(0, -1)
+    : stripped;
+}
+
 export function localePath(locale: Locale, path = "/"): string {
-  const normalized = path === "/" ? "" : path;
-  return locale === "ar" ? normalized || "/" : `/en${normalized || ""}`;
+  const stripped = currentPath(path);
+  const normalized = stripped === "/" ? "" : stripped;
+  return locale === defaultLocale ? normalized || "/" : `/${locale}${normalized}`;
 }
 
 export function switchLocale(locale: Locale, pathname: string): string {
-  const stripped = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
-  const next = locale === "ar" ? "en" : "ar";
+  const stripped = currentPath(pathname);
+  const next: Locale = locale === "ar" ? "en" : "ar";
   return localePath(next, stripped);
-}
-
-export function currentPath(pathname: string): string {
-  return pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 }
 
 export const dictionary = {

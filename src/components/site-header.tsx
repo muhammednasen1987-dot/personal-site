@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Mark } from "@/components/mark";
 import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
-import { navItems } from "@/lib/nav";
+import { isActivePath, navItems } from "@/lib/nav";
 import { displayName } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +46,7 @@ export function SiteHeader({
             <NavLink
               key={item.key}
               href={item.href}
-              home={item.href === localePath(locale, "/")}
+              path={item.path}
               pathname={pathname}
             >
               {copy.nav[item.key]}
@@ -80,17 +80,24 @@ export function SiteHeader({
           aria-label="mobile"
         >
           <ul className="mx-auto flex max-w-6xl flex-col">
-            {items.map((item) => (
-              <li key={item.key}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block border-b border-brass/10 py-3 text-lg text-paper"
-                >
-                  {copy.nav[item.key]}
-                </Link>
-              </li>
-            ))}
+            {items.map((item) => {
+              const active = isActivePath(pathname, item.path);
+              return (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "block border-b border-brass/10 py-3 text-lg transition-colors",
+                      active ? "text-brass" : "text-paper hover:text-brass"
+                    )}
+                  >
+                    {copy.nav[item.key]}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       ) : null}
@@ -100,22 +107,21 @@ export function SiteHeader({
 
 function NavLink({
   href,
-  home,
+  path,
   pathname,
   children,
 }: {
   href: string;
-  home: boolean;
+  path: string;
   pathname: string;
   children: React.ReactNode;
 }) {
-  const active = home
-    ? pathname === href
-    : pathname === href || pathname.startsWith(`${href}/`);
+  const active = isActivePath(pathname, path);
 
   return (
     <Link
       href={href}
+      aria-current={active ? "page" : undefined}
       className={cn(
         "px-3 py-2 text-[0.92rem] transition-colors",
         active ? "text-brass" : "text-paper/80 hover:text-paper"
