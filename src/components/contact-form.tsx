@@ -387,7 +387,7 @@ export function ContactForm({
                   ? { duration: 0 }
                   : { duration: 0.28, ease: EASE_OUT_EXPO }
               }
-              className="flex flex-col gap-3 rounded-[11px] border border-destructive/35 bg-destructive/10 p-4 text-sm text-destructive"
+              className="flex flex-col gap-3 rounded-[10px] border border-destructive/35 bg-destructive/10 p-4 text-sm text-destructive"
             >
               <div className="flex items-start gap-2.5">
                 <AlertCircle
@@ -482,7 +482,7 @@ export function ContactForm({
                   href={fallbackHref}
                   className={cn(
                     buttonVariants({ variant: "default", size: "sm" }),
-                    "btn-primary-surface btn-shine w-full sm:w-auto"
+                    "w-full sm:w-auto"
                   )}
                 >
                   <Mail className="size-3.5" aria-hidden="true" />
@@ -497,7 +497,7 @@ export function ContactForm({
       <div className="pt-1">
         <Magnetic
           strength={0.18}
-          maxOffset={5}
+          maxOffset={6}
           disabled={submitting}
           className="w-full sm:w-auto"
         >
@@ -505,7 +505,7 @@ export function ContactForm({
             type="submit"
             size="lg"
             disabled={submitting}
-            className="btn-primary-surface btn-shine btn-interactive w-full sm:w-auto"
+            className="w-full sm:w-auto"
           >
             {submitting ? (
               <>

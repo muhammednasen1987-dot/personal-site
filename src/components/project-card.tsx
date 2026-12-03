@@ -97,7 +97,7 @@ export function ProjectCard({
                 {indexLabel && (
                   <span
                     dir="ltr"
-                    className="inline-flex items-center rounded-full border border-primary-border bg-primary-soft px-2.5 py-0.5 font-mono text-[0.72rem] font-semibold text-accent-text"
+                    className="inline-flex items-center rounded-lg border border-primary-border bg-primary-soft px-2.5 py-0.5 font-mono text-[0.72rem] font-semibold text-accent-text"
                   >
                     {indexLabel}
                   </span>
@@ -112,7 +112,7 @@ export function ProjectCard({
               {project.tags.map((tag) => (
                 <span
                   key={tag.id}
-                  className="inline-flex items-center rounded-full border border-secondary-accent-border/85 bg-secondary-accent-soft/85 px-2.5 py-0.5 text-[0.74rem] font-semibold text-secondary-accent-text"
+                  className="inline-flex items-center rounded-lg border border-secondary-accent-border/85 bg-secondary-accent-soft/85 px-2.5 py-0.5 text-[0.74rem] font-semibold text-secondary-accent-text"
                 >
                   {tag.label[locale]}
                 </span>
@@ -161,7 +161,7 @@ export function ProjectCard({
                 href={caseStudyHref}
                 className={cn(
                   buttonVariants({ variant: "default", size: "sm" }),
-                  "btn-primary-surface btn-shine btn-interactive flex-1 sm:flex-none"
+                  "flex-1 sm:flex-none"
                 )}
               >
                 <span>{copy.work.caseStudy}</span>
@@ -178,7 +178,7 @@ export function ProjectCard({
                   rel="noopener noreferrer"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
-                    "btn-interactive flex-1 sm:flex-none"
+                    "flex-1 sm:flex-none"
                   )}
                 >
                   <span>{copy.work.liveDemo}</span>
@@ -192,7 +192,7 @@ export function ProjectCard({
                   href={localePath(locale, "/contact")}
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
-                    "btn-interactive flex-1 sm:flex-none"
+                    "flex-1 sm:flex-none"
                   )}
                 >
                   <span>{copy.work.requestWalkthrough}</span>
@@ -225,7 +225,7 @@ export function ProjectCard({
                 {project.tags.map((tag) => (
                   <span
                     key={tag.id}
-                    className="inline-flex items-center rounded-full border border-secondary-accent-border/85 bg-secondary-accent-soft/85 px-2.5 py-0.5 text-[0.73rem] font-semibold text-secondary-accent-text"
+                    className="inline-flex items-center rounded-lg border border-secondary-accent-border/85 bg-secondary-accent-soft/85 px-2.5 py-0.5 text-[0.73rem] font-semibold text-secondary-accent-text"
                   >
                     {tag.label[locale]}
                   </span>
@@ -273,7 +273,7 @@ export function ProjectCard({
               href={caseStudyHref}
               className={cn(
                 buttonVariants({ variant: "default", size: "sm" }),
-                "btn-primary-surface btn-shine btn-interactive flex-1 sm:flex-none"
+                "flex-1 sm:flex-none"
               )}
             >
               <span>{copy.work.caseStudy}</span>
@@ -290,7 +290,7 @@ export function ProjectCard({
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "btn-interactive flex-1 sm:flex-none"
+                  "flex-1 sm:flex-none"
                 )}
               >
                 <span>{copy.work.liveDemo}</span>
@@ -304,7 +304,7 @@ export function ProjectCard({
                 href={localePath(locale, "/contact")}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "btn-interactive flex-1 sm:flex-none"
+                  "flex-1 sm:flex-none"
                 )}
               >
                 <span>{copy.work.requestWalkthrough}</span>

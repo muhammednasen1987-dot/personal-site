@@ -40,12 +40,12 @@ export default async function ServicesPage({
   return (
     <div>
       {/* Atmospheric Hero Header */}
-      <section className="aurora-surface relative overflow-hidden border-b border-border/70">
+      <section className="aurora-surface relative -mt-[66px] overflow-hidden border-b border-border/75 pt-[66px] sm:-mt-[74px] sm:pt-[74px]">
         <div className="aurora-layer" aria-hidden="true">
           <div className="aurora-orb aurora-orb-primary" />
           <div className="aurora-orb aurora-orb-secondary" />
-          <div className="grain-layer" />
         </div>
+        <div className="grain-layer z-[1]" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
           <header className="max-w-3xl">
@@ -89,7 +89,7 @@ export default async function ServicesPage({
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="group flex items-start gap-3 rounded-[11px] border border-border/90 bg-card/85 px-3.5 py-3 text-sm backdrop-blur-xs transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:bg-card hover:shadow-[var(--shadow-card)]"
+                  className="group flex items-start gap-3 rounded-[10px] border border-border/90 bg-card/85 px-3.5 py-3 text-sm backdrop-blur-xs transition-[border-color,background-color,transform,box-shadow] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-primary-border hover:bg-card hover:shadow-[var(--shadow-card)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span
                     dir="ltr"
@@ -115,7 +115,7 @@ export default async function ServicesPage({
         {/* Asymmetric 7/5 -> 5/7 Bento Grid */}
         <Stagger
           as="ol"
-          stagger={0.08}
+          stagger={0.075}
           className="grid gap-6 lg:grid-cols-12"
         >
           {s.items.map((item, index) => {
@@ -127,7 +127,7 @@ export default async function ServicesPage({
               <StaggerItem
                 key={item.id}
                 as="li"
-                y={18}
+                y={16}
                 className={cn(
                   "flex",
                   isWide ? "lg:col-span-7" : "lg:col-span-5"
@@ -136,7 +136,7 @@ export default async function ServicesPage({
                 <SpotlightCard
                   as="article"
                   id={item.id}
-                  className="group/card relative flex h-full w-full scroll-mt-24 flex-col p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-border-strong sm:p-8"
+                  className="group/card relative flex h-full w-full scroll-mt-24 flex-col p-6 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8"
                 >
                   {/* Top specular hairline */}
                   <div
@@ -168,7 +168,7 @@ export default async function ServicesPage({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] border transition-transform duration-300 group-hover/card:scale-105",
+                          "inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] border transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/card:scale-105 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100",
                           useSecondaryAccent
                             ? "border-secondary-accent-border bg-secondary-accent-soft text-secondary-accent-text"
                             : "border-primary-border bg-primary-soft text-accent-text"
@@ -204,7 +204,7 @@ export default async function ServicesPage({
                         isWide && "md:grid-cols-[0.86fr_1.14fr] md:items-start md:gap-6"
                       )}
                     >
-                      <div className="relative overflow-hidden rounded-[11px] border border-border bg-surface-2/65 p-4 ps-5">
+                      <div className="relative overflow-hidden rounded-[10px] border border-border bg-surface-2/65 p-4 ps-5">
                         <span
                           aria-hidden="true"
                           className={cn(
@@ -298,12 +298,12 @@ export default async function ServicesPage({
 
         {/* FAQ Accordion + Sticky CTA */}
         <section>
-          <Reveal as="div" className="max-w-2xl">
+          <Reveal as="div" y={16} className="max-w-2xl">
             <p className="section-kicker">{s.faqKicker}</p>
-            <h2 className="heading-section mt-2 text-foreground">
+            <h2 className="heading-section mt-2.5 text-foreground">
               {s.faqTitle}
             </h2>
-            <p className="mt-3 text-[0.98rem] text-muted-foreground">
+            <p className="mt-3 text-[0.98rem] leading-relaxed text-muted-foreground">
               {s.faqLead}
             </p>
           </Reveal>
@@ -313,7 +313,7 @@ export default async function ServicesPage({
               <ServicesFaq items={s.faq} />
             </Reveal>
 
-            <Reveal y={18} delay={0.08} className="lg:sticky lg:top-24">
+            <Reveal y={16} delay={0.08} className="lg:sticky lg:top-24">
               <aside className="cta-panel grain-overlay flex flex-col gap-6 p-6 sm:p-7">
                 <div className="relative z-10">
                   <span className="status-pill mb-4 text-xs">
@@ -327,12 +327,12 @@ export default async function ServicesPage({
                 </div>
 
                 <div className="relative z-10 flex flex-col gap-2.5">
-                  <Magnetic strength={0.18} maxOffset={5} className="w-full">
+                  <Magnetic strength={0.18} maxOffset={6} className="w-full">
                     <Link
                       href={localePath(raw, "/contact")}
                       className={cn(
                         buttonVariants({ variant: "default" }),
-                        "btn-primary-surface btn-shine btn-interactive w-full"
+                        "w-full"
                       )}
                     >
                       <span>{s.ctaButton}</span>
@@ -346,7 +346,7 @@ export default async function ServicesPage({
                     href={localePath(raw, "/work")}
                     className={cn(
                       buttonVariants({ variant: "outline" }),
-                      "btn-interactive w-full"
+                      "w-full"
                     )}
                   >
                     <span>{s.ctaSecondary}</span>

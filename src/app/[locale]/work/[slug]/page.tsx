@@ -271,15 +271,15 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
     >
       <article>
         {/* Cinematic Atmospheric Hero + Perspective Cover Showcase */}
-        <section className="aurora-surface relative overflow-x-clip border-b border-border/75">
+        <section className="aurora-surface relative -mt-[66px] overflow-x-clip border-b border-border/75 pt-[66px] sm:-mt-[74px] sm:pt-[74px]">
           <div className="aurora-layer" aria-hidden="true">
             <div className="aurora-orb aurora-orb-primary" />
             <div className="aurora-orb aurora-orb-secondary" />
           </div>
-          <div className="grain-layer" aria-hidden="true" />
+          <div className="grain-layer z-[1]" aria-hidden="true" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 bg-gradient-to-t from-background to-transparent"
           />
 
           <div className="relative z-10 mx-auto max-w-[1160px] px-4 pt-8 pb-14 sm:px-6 sm:pt-11 sm:pb-20">
@@ -373,7 +373,7 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
                   <>
                     <Magnetic
                       strength={0.18}
-                      maxOffset={5}
+                      maxOffset={6}
                       className="w-full sm:w-auto"
                     >
                       <a
@@ -382,7 +382,7 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
                         rel="noopener noreferrer"
                         className={cn(
                           buttonVariants({ variant: "default" }),
-                          "btn-primary-surface btn-shine btn-interactive w-full sm:w-auto"
+                          "w-full sm:w-auto"
                         )}
                       >
                         <span>{project.liveLabel[raw]}</span>
@@ -396,7 +396,7 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
                       href={localePath(raw, "/contact")}
                       className={cn(
                         buttonVariants({ variant: "outline" }),
-                        "btn-interactive w-full sm:w-auto"
+                        "w-full sm:w-auto"
                       )}
                     >
                       <span>{copy.work.contactCtaButton}</span>
@@ -409,14 +409,14 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
                 ) : (
                   <Magnetic
                     strength={0.18}
-                    maxOffset={5}
+                    maxOffset={6}
                     className="w-full sm:w-auto"
                   >
                     <Link
                       href={localePath(raw, "/contact")}
                       className={cn(
                         buttonVariants({ variant: "default" }),
-                        "btn-primary-surface btn-shine btn-interactive w-full sm:w-auto"
+                        "w-full sm:w-auto"
                       )}
                     >
                       <span>{project.liveLabel[raw]}</span>
@@ -493,8 +493,8 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
               {/* Optional Honest Scope Limits (e.g. wa-platform) */}
               {project.scopeLimits && scopeNum && (
                 <section id="scope" className="scroll-mt-24">
-                  <Reveal y={18}>
-                    <div className="relative overflow-hidden rounded-2xl border border-border-strong/75 bg-surface-2/45 p-6 sm:p-8">
+                  <Reveal y={16}>
+                    <div className="relative overflow-hidden rounded-xl border border-border-strong/75 bg-surface-2/45 p-6 sm:p-8">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-border-strong to-transparent"
@@ -589,7 +589,7 @@ export default async function ProjectCaseStudyPage({ params }: PageParams) {
         <div className="section-divider" aria-hidden="true" />
 
         {/* Next Project Hover Image Reveal + Contact CTA Band */}
-        <div className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-6 sm:pb-24">
+        <div className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-6 sm:pb-20">
           <NextProjectBand
             nextProject={{
               slug: nextProject.slug,

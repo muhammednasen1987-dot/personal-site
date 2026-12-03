@@ -81,7 +81,7 @@ export function FeaturesBento({
   return (
     <Stagger
       as="ol"
-      stagger={0.07}
+      stagger={0.075}
       amount={0.08}
       className="mt-7 grid gap-4 sm:gap-5 md:grid-cols-12"
     >
@@ -93,13 +93,13 @@ export function FeaturesBento({
           <StaggerItem
             key={feature.key}
             as="li"
-            y={18}
+            y={16}
             className={cn("flex", layout.spanClass)}
           >
             <SpotlightCard
               as="div"
               className={cn(
-                "group relative flex w-full flex-col justify-between p-6 transition-[transform,border-color] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong motion-reduce:hover:translate-y-0 sm:p-7",
+                "group relative flex w-full flex-col justify-between p-6 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7",
                 layout.featured && "border-primary-border/55 bg-card"
               )}
             >

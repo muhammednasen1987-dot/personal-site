@@ -45,10 +45,10 @@ export function NextProjectBand({
   return (
     <section className="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-[1.18fr_0.82fr] lg:items-stretch">
       {/* Next Project card with large hover image reveal */}
-      <Reveal y={20} className="flex">
+      <Reveal y={16} className="flex">
         <SpotlightCard
           as="div"
-          className="group relative flex w-full flex-col transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-primary-border motion-reduce:hover:translate-y-0"
+          className="group relative flex w-full flex-col transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
           <Link
             href={nextProject.href}
@@ -143,14 +143,8 @@ export function NextProjectBand({
       </Reveal>
 
       {/* Contact CTA panel */}
-      <Reveal y={20} delay={0.1} className="flex">
-        <div className="cta-panel relative flex w-full flex-col justify-center gap-7 p-6 sm:p-8 lg:p-10">
-          <div className="aurora-layer" aria-hidden="true">
-            <div className="aurora-orb aurora-orb-secondary opacity-70" />
-            <div className="aurora-orb aurora-orb-tertiary opacity-50" />
-          </div>
-          <div className="grain-layer" aria-hidden="true" />
-
+      <Reveal y={16} delay={0.08} className="flex">
+        <div className="cta-panel grain-overlay relative flex w-full flex-col justify-center gap-7 p-6 sm:p-8 lg:p-10">
           <div className="relative z-10 space-y-3.5">
             <span
               aria-hidden="true"
@@ -165,12 +159,12 @@ export function NextProjectBand({
           </div>
 
           <div className="relative z-10 border-t border-border/70 pt-6">
-            <Magnetic strength={0.18} maxOffset={5} className="w-full sm:w-auto">
+            <Magnetic strength={0.18} maxOffset={6} className="w-full sm:w-auto">
               <Link
                 href={contactHref}
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "btn-primary-surface btn-shine btn-interactive w-full sm:w-auto"
+                  "w-full sm:w-auto"
                 )}
               >
                 <span>{labels.contactCtaButton}</span>

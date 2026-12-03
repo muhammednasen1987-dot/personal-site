@@ -123,14 +123,28 @@ export function useRevealPhase(
 
     setPhase("hidden");
 
-    const threshold = Math.min(Math.max(amount, 0.01), 0.99);
+    const clampedAmount = Math.min(Math.max(amount, 0.01), 0.99);
+    const maxVisibleNeeded = Math.min(
+      rect.height * clampedAmount,
+      viewportHeight * 0.15,
+      80
+    );
+    const threshold =
+      rect.height > 0
+        ? Math.min(clampedAmount, Math.max(0.01, maxVisibleNeeded / rect.height))
+        : clampedAmount;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (
+            entry.isIntersecting ||
+            (once && entry.boundingClientRect.bottom <= viewportHeight * 0.5)
+          ) {
             setPhase("visible");
             if (once) {
               observer.disconnect();
+              window.removeEventListener("scroll", onScroll);
             }
           } else if (!once && entry.boundingClientRect.top > viewportHeight) {
             setPhase("hidden");
@@ -143,8 +157,25 @@ export function useRevealPhase(
       }
     );
 
+    const onScroll = () => {
+      if (!once) return;
+      const currentRect = node.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      if (currentRect.top < vh - 24) {
+        setPhase("visible");
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
     observer.observe(node);
-    return () => observer.disconnect();
+    if (once) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [ref, once, amount, reduced, immediate]);
 
   return reduced ? "visible" : phase;

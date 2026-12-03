@@ -62,26 +62,17 @@ export default async function HomePage({
       {/* Hero */}
       <HomeHero locale={raw} copy={copy} />
 
-      <div
-        className="mx-auto h-px max-w-[1160px] bg-gradient-to-r from-transparent via-border-strong/70 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="section-divider" aria-hidden="true" />
 
       {/* What I can build for you */}
-      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-24">
+      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
         <Reveal
           as="div"
           y={16}
           className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <p className="section-kicker">
-              <span
-                className="size-1.5 rounded-full bg-primary"
-                aria-hidden="true"
-              />
-              <span>{copy.home.servicesKicker}</span>
-            </p>
+            <p className="section-kicker">{copy.home.servicesKicker}</p>
             <h2 className="heading-section mt-2.5 text-foreground">
               {copy.home.servicesTitle}
             </h2>
@@ -158,7 +149,7 @@ export default async function HomePage({
                         <Icon className="size-[18px] transition-transform duration-300 ease-[var(--ease-spring)] group-hover/service:scale-105 motion-reduce:transition-none motion-reduce:group-hover/service:scale-100" />
                       </span>
 
-                      <span className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface-2/75 px-2.5 py-1 font-mono text-[0.74rem] font-medium text-muted-foreground transition-colors duration-200 group-hover/service:border-primary-border group-hover/service:text-accent-text">
+                      <span className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-surface-2/75 px-2.5 py-1 font-mono text-[0.74rem] font-medium text-muted-foreground transition-colors duration-200 group-hover/service:border-primary-border group-hover/service:text-accent-text">
                         <span dir="ltr">{item.num}</span>
                         <ArrowRight
                           className="size-3.5 text-accent-text transition-transform duration-200 ease-[var(--ease-out-expo)] group-hover/service:translate-x-0.5 rtl:rotate-180 rtl:group-hover/service:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/service:translate-x-0"
@@ -198,7 +189,7 @@ export default async function HomePage({
                           ))}
                         </ul>
                       ) : item.exampleTitle ? (
-                        <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/80 bg-surface-2/75 px-3 py-1 text-[0.8rem] leading-snug">
+                        <div className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border/80 bg-surface-2/75 px-3 py-1 text-[0.8rem] leading-snug">
                           <span
                             className="size-1.5 shrink-0 rounded-full bg-status-dot"
                             aria-hidden="true"
@@ -225,26 +216,17 @@ export default async function HomePage({
         </Stagger>
       </section>
 
-      <div
-        className="mx-auto h-px max-w-[1160px] bg-gradient-to-r from-transparent via-border-strong/70 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="section-divider" aria-hidden="true" />
 
       {/* Selected work */}
-      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-24">
+      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
         <Reveal
           as="div"
           y={16}
           className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <p className="section-kicker">
-              <span
-                className="size-1.5 rounded-full bg-primary"
-                aria-hidden="true"
-              />
-              <span>{copy.home.workKicker}</span>
-            </p>
+            <p className="section-kicker">{copy.home.workKicker}</p>
             <h2 className="heading-section mt-2.5 text-foreground">
               {copy.home.workTitle}
             </h2>
@@ -265,7 +247,7 @@ export default async function HomePage({
         </Reveal>
 
         {featuredProjects.length > 0 && (
-          <Reveal y={20} delay={0.04} className="mt-10">
+          <Reveal y={16} delay={0.04} className="mt-10">
             <ProjectCard
               project={featuredProjects[0]}
               locale={raw}
@@ -279,12 +261,12 @@ export default async function HomePage({
 
         {featuredProjects.length > 1 && (
           <Stagger
-            stagger={0.09}
+            stagger={0.075}
             delay={0.04}
             className="mt-6 grid gap-6 md:grid-cols-2"
           >
             {featuredProjects.slice(1).map((project) => (
-              <StaggerItem key={project.slug} y={18} className="min-w-0">
+              <StaggerItem key={project.slug} y={16} className="min-w-0">
                 <ProjectCard
                   project={project}
                   locale={raw}
@@ -299,21 +281,12 @@ export default async function HomePage({
         )}
       </section>
 
-      <div
-        className="mx-auto h-px max-w-[1160px] bg-gradient-to-r from-transparent via-border-strong/70 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="section-divider" aria-hidden="true" />
 
       {/* How we work */}
-      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-24">
+      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 sm:py-20">
         <Reveal as="div" y={16} className="max-w-2xl">
-          <p className="section-kicker">
-            <span
-              className="size-1.5 rounded-full bg-primary"
-              aria-hidden="true"
-            />
-            <span>{copy.home.processKicker}</span>
-          </p>
+          <p className="section-kicker">{copy.home.processKicker}</p>
           <h2 className="heading-section mt-2.5 text-foreground">
             {copy.home.processTitle}
           </h2>
@@ -326,14 +299,9 @@ export default async function HomePage({
       </section>
 
       {/* Final CTA panel */}
-      <section className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-6 sm:pb-24">
-        <Reveal as="div" y={18}>
-          <div className="cta-panel aurora-surface overflow-hidden">
-            <div className="aurora-layer" aria-hidden="true">
-              <div className="aurora-orb aurora-orb-primary" />
-              <div className="aurora-orb aurora-orb-secondary" />
-            </div>
-            <div className="grain-layer" aria-hidden="true" />
+      <section className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-6 sm:pb-20">
+        <Reveal as="div" y={16}>
+          <div className="cta-panel grain-overlay overflow-hidden">
             <div className="relative z-10 flex flex-col gap-7 p-7 sm:p-10 md:flex-row md:items-center md:justify-between md:gap-10 md:p-12">
               <div className="max-w-xl">
                 <span className="status-pill mb-4">
@@ -348,16 +316,15 @@ export default async function HomePage({
                 </p>
               </div>
               <Magnetic
-                strength={0.22}
-                maxOffset={7}
-                tilt={4}
+                strength={0.18}
+                maxOffset={6}
                 className="w-full shrink-0 md:w-auto"
               >
                 <Link
                   href={localePath(raw, "/contact")}
                   className={cn(
                     buttonVariants({ variant: "default", size: "lg" }),
-                    "btn-primary-surface btn-shine btn-interactive w-full md:w-auto"
+                    "w-full md:w-auto"
                   )}
                 >
                   <span>{copy.home.contactBandCta}</span>

@@ -13,7 +13,6 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { defaultLocale, isLocale, localePath, t } from "@/lib/i18n";
 import { displayName } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 export function LocaleNotFound() {
   const params = useParams<{ locale?: string }>();
@@ -30,12 +29,12 @@ export function LocaleNotFound() {
   }, [pageTitle]);
 
   return (
-    <section className="aurora-surface relative flex min-h-[74vh] items-center overflow-hidden">
+    <section className="aurora-surface relative -mt-[66px] flex min-h-[74vh] items-center overflow-hidden pt-[66px] sm:-mt-[74px] sm:pt-[74px]">
       <div className="aurora-layer" aria-hidden="true">
         <div className="aurora-orb aurora-orb-primary" />
         <div className="aurora-orb aurora-orb-secondary" />
-        <div className="grain-layer" />
       </div>
+      <div className="grain-layer z-[1]" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-24">
         {/* Tasteful Animated Signal-Break Illustration */}
@@ -72,13 +71,10 @@ export function LocaleNotFound() {
           className="motion-enter mt-8 flex flex-wrap items-center justify-center gap-3"
           style={{ "--enter-delay": "250ms" } as CSSProperties}
         >
-          <Magnetic strength={0.2} maxOffset={6}>
+          <Magnetic strength={0.18} maxOffset={6}>
             <Link
               href={localePath(locale, "/")}
-              className={cn(
-                buttonVariants({ variant: "default" }),
-                "btn-primary-surface btn-shine btn-interactive"
-              )}
+              className={buttonVariants({ variant: "default" })}
             >
               <Home className="size-4" aria-hidden="true" />
               <span>{copy.notFound.home}</span>
@@ -87,10 +83,7 @@ export function LocaleNotFound() {
 
           <Link
             href={localePath(locale, "/work")}
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "btn-interactive"
-            )}
+            className={buttonVariants({ variant: "outline" })}
           >
             <span>{copy.nav.work}</span>
             <ArrowRight
@@ -101,10 +94,7 @@ export function LocaleNotFound() {
 
           <Link
             href={localePath(locale, "/contact")}
-            className={cn(
-              buttonVariants({ variant: "ghost" }),
-              "btn-interactive"
-            )}
+            className={buttonVariants({ variant: "ghost" })}
           >
             <span>{copy.nav.contact}</span>
           </Link>

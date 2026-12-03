@@ -29,12 +29,12 @@ export default async function ContactPage({
   return (
     <div>
       {/* Atmospheric Contact Hero */}
-      <section className="aurora-surface relative overflow-hidden border-b border-border/70">
+      <section className="aurora-surface relative -mt-[66px] overflow-hidden border-b border-border/75 pt-[66px] sm:-mt-[74px] sm:pt-[74px]">
         <div className="aurora-layer" aria-hidden="true">
           <div className="aurora-orb aurora-orb-primary" />
           <div className="aurora-orb aurora-orb-secondary" />
-          <div className="grain-layer" />
         </div>
+        <div className="grain-layer z-[1]" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-[1160px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
           <div className="max-w-3xl">
@@ -43,9 +43,9 @@ export default async function ContactPage({
               style={{ "--enter-delay": "0ms" } as CSSProperties}
             >
               <span className="status-pill">
-                <span className="relative flex size-2 items-center justify-center" aria-hidden="true">
+                <span className="relative flex size-2 shrink-0 items-center justify-center" aria-hidden="true">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-dot opacity-55 motion-reduce:hidden" />
-                  <span className="status-dot" />
+                  <span className="relative inline-flex size-2 rounded-full bg-status-dot" />
                 </span>
                 <span>{c.status}</span>
               </span>
@@ -67,7 +67,7 @@ export default async function ContactPage({
             </p>
 
             <div
-              className="motion-enter relative mt-6 inline-flex max-w-2xl items-start gap-3 overflow-hidden rounded-[11px] border border-primary-border/85 bg-primary-soft/75 py-3 pe-4 ps-5 text-sm font-medium text-foreground shadow-xs backdrop-blur-xs"
+              className="motion-enter relative mt-6 inline-flex max-w-2xl items-start gap-3 overflow-hidden rounded-[10px] border border-primary-border/85 bg-primary-soft/75 py-3 pe-4 ps-5 text-sm font-medium text-foreground shadow-xs backdrop-blur-xs"
               style={{ "--enter-delay": "200ms" } as CSSProperties}
             >
               <span
@@ -85,7 +85,7 @@ export default async function ContactPage({
       </section>
 
       {/* Channels + Form */}
-      <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-10">
+      <div className="mx-auto grid max-w-[1160px] gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[0.84fr_1.16fr] lg:items-start lg:gap-10">
         <aside aria-labelledby="contact-channels-heading" className="space-y-5">
           <Reveal as="div" y={12} className="flex items-center gap-3">
             <h2
@@ -97,12 +97,12 @@ export default async function ContactPage({
             <span aria-hidden="true" className="h-px flex-1 bg-border/80" />
           </Reveal>
 
-          <Stagger as="div" stagger={0.08} className="space-y-5">
+          <Stagger as="div" stagger={0.075} className="space-y-5">
             {/* Direct Email Spotlight Card */}
             <StaggerItem y={16}>
               <SpotlightCard
                 as="div"
-                className="group/ch relative p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-border-strong"
+                className="group/ch relative p-6 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div
                   aria-hidden="true"
@@ -112,7 +112,7 @@ export default async function ContactPage({
                 <div className="relative z-10">
                   <div className="flex items-start gap-3.5">
                     <span
-                      className="service-icon transition-transform duration-300 group-hover/ch:scale-105"
+                      className="service-icon transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/ch:scale-105 motion-reduce:transition-none motion-reduce:group-hover/ch:scale-100"
                       aria-hidden="true"
                     >
                       <Mail className="size-[18px]" />
@@ -141,10 +141,7 @@ export default async function ContactPage({
                     <CopyEmail copyLabel={c.copy} copiedLabel={c.copied} />
                     <a
                       href={`mailto:${site.email}`}
-                      className={cn(
-                        buttonVariants({ variant: "ghost", size: "sm" }),
-                        "btn-interactive"
-                      )}
+                      className={buttonVariants({ variant: "ghost", size: "sm" })}
                     >
                       <span>{c.emailAction}</span>
                       <ArrowUpRight
@@ -162,7 +159,7 @@ export default async function ContactPage({
               <StaggerItem y={16}>
                 <SpotlightCard
                   as="div"
-                  className="group/wa relative p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-border-strong"
+                  className="group/wa relative p-6 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <div
                     aria-hidden="true"
@@ -172,7 +169,7 @@ export default async function ContactPage({
                   <div className="relative z-10">
                     <div className="flex items-start gap-3.5">
                       <span
-                        className="service-icon transition-transform duration-300 group-hover/wa:scale-105"
+                        className="service-icon transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/wa:scale-105 motion-reduce:transition-none motion-reduce:group-hover/wa:scale-100"
                         aria-hidden="true"
                       >
                         <MessageCircle className="size-[18px]" />
@@ -190,7 +187,7 @@ export default async function ContactPage({
                     <div className="mt-5">
                       <Magnetic
                         strength={0.18}
-                        maxOffset={5}
+                        maxOffset={6}
                         className="w-full sm:w-auto"
                       >
                         <a
@@ -203,7 +200,7 @@ export default async function ContactPage({
                               variant: "default",
                               size: "default",
                             }),
-                            "btn-primary-surface btn-shine btn-interactive w-full sm:w-auto"
+                            "w-full sm:w-auto"
                           )}
                         >
                           <MessageCircle className="size-4" aria-hidden="true" />
@@ -258,7 +255,7 @@ export default async function ContactPage({
         </aside>
 
         {/* Contact Form Card */}
-        <Reveal as="div" y={18} delay={0.06}>
+        <Reveal as="div" y={16} delay={0.06}>
           <section
             aria-labelledby="contact-form-heading"
             className="surface-card relative overflow-hidden p-6 transition-[border-color] duration-300 focus-within:border-primary-border/85 sm:p-8 lg:p-9"

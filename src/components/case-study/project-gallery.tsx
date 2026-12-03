@@ -39,7 +39,7 @@ export function ProjectGallery({
     const mobile = mobileShots[0];
     return (
       <div className="mt-7 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-stretch">
-        <Reveal y={18} className="flex">
+        <Reveal y={16} className="flex">
           <DesktopShotCard
             shot={desktop}
             browserLabel={browserLabel}
@@ -52,7 +52,7 @@ export function ProjectGallery({
           />
         </Reveal>
 
-        <Reveal y={18} delay={0.1} className="flex">
+        <Reveal y={16} delay={0.08} className="flex">
           <FloatingPhoneShowcase
             shots={[mobile]}
             compact
@@ -71,7 +71,7 @@ export function ProjectGallery({
       {desktopShots.length > 0 && (
         <Stagger
           as="div"
-          stagger={0.08}
+          stagger={0.075}
           amount={0.08}
           className={cn(
             "grid gap-5 sm:gap-6",
@@ -79,7 +79,7 @@ export function ProjectGallery({
           )}
         >
           {desktopShots.map((shot, idx) => (
-            <StaggerItem key={shot.src} as="div" y={18} className="flex">
+            <StaggerItem key={shot.src} as="div" y={16} className="flex">
               <DesktopShotCard
                 shot={shot}
                 browserLabel={browserLabel}
@@ -100,7 +100,7 @@ export function ProjectGallery({
       )}
 
       {mobileShots.length > 0 && (
-        <Reveal y={20}>
+        <Reveal y={16}>
           <FloatingPhoneShowcase
             shots={mobileShots}
             compact={false}
@@ -137,7 +137,7 @@ function DesktopShotCard({
   return (
     <SpotlightCard
       as="div"
-      className="group flex w-full flex-col p-3.5 transition-[transform,border-color] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong motion-reduce:hover:translate-y-0 sm:p-4"
+      className="group flex w-full flex-col p-3.5 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4"
     >
       <figure className="relative z-10 flex h-full flex-col gap-3">
         <div className="flex items-center justify-between gap-2 px-0.5">

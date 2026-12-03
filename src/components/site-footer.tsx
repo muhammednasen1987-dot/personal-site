@@ -40,7 +40,7 @@ export function SiteFooter({
       />
 
       <div className="relative z-10 mx-auto max-w-[1160px] px-4 pt-12 pb-8 sm:px-6 sm:pt-16">
-        <Reveal as="div" y={14}>
+        <Reveal as="div" y={14} amount={0.05}>
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             {/* Brand Column */}
             <div className="flex flex-col gap-4 md:col-span-5">
@@ -48,7 +48,7 @@ export function SiteFooter({
                 href={localePath(locale, "/")}
                 className="group inline-flex w-fit items-center gap-2.5 transition-opacity hover:opacity-90"
               >
-                <Mark className="size-8 transition-transform duration-300 group-hover:scale-105" />
+                <Mark className="size-8 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                 <span className="font-heading text-[1.04rem] font-bold tracking-[var(--heading-tracking)] text-foreground">
                   {brandName}
                 </span>
@@ -166,7 +166,7 @@ export function SiteFooter({
                   type="button"
                   onClick={handleBackToTop}
                   aria-label={copy.footer.backToTop}
-                  className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-border bg-card/85 px-3.5 py-2 text-xs font-semibold text-foreground shadow-xs transition-[border-color,background-color,color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:bg-primary-soft/65 hover:text-accent-text"
+                  className="group inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-border bg-card/85 px-3.5 py-2 text-xs font-semibold text-foreground shadow-xs transition-[border-color,background-color,color,transform,box-shadow] duration-200 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-primary-border hover:bg-primary-soft/65 hover:text-accent-text motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span>{copy.footer.backToTop}</span>
                   <ArrowUp

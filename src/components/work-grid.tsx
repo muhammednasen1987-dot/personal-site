@@ -176,7 +176,7 @@ function FilterPill({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "relative inline-flex min-h-9 cursor-pointer items-center rounded-[11px] px-3.5 py-1.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative inline-flex min-h-9 cursor-pointer items-center rounded-[10px] px-3.5 py-1.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active
           ? "text-primary-foreground"
           : "text-muted-foreground hover:text-foreground"
@@ -187,7 +187,7 @@ function FilterPill({
           layoutId="work-filter-active-indicator"
           transition={reduced ? { duration: 0 } : SPRING_SNAPPY}
           aria-hidden="true"
-          className="absolute inset-0 rounded-[11px] border border-primary bg-primary shadow-[0_4px_14px_-4px_var(--focus-ring-halo)]"
+          className="absolute inset-0 rounded-[10px] border border-primary bg-primary shadow-[0_4px_14px_-4px_var(--focus-ring-halo)]"
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-2">
