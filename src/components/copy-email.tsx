@@ -28,7 +28,7 @@ export function CopyEmail({
       type="button"
       variant="outline"
       onClick={copy}
-      className="h-10 rounded-sm border-brass/30 bg-transparent text-paper hover:text-brass"
+      className="h-10 rounded-sm border-brass/30 bg-transparent text-paper hover:border-brass hover:bg-brass/10 hover:text-brass dark:border-brass/30 dark:bg-transparent dark:hover:bg-brass/10"
     >
       {copied ? copiedLabel : copyLabel}
     </Button>

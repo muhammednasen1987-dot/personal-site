@@ -54,7 +54,7 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={copy.namePh}
-            className="h-11 rounded-sm bg-ink border-brass/25"
+            className="h-11 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
           />
         </Field>
         <Field id="email" label={copy.email}>
@@ -68,7 +68,7 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={copy.emailPh}
-            className="h-11 rounded-sm bg-ink border-brass/25"
+            className="h-11 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
             dir="ltr"
           />
         </Field>
@@ -80,7 +80,7 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder={copy.subjectPh}
-          className="h-11 rounded-sm bg-ink border-brass/25"
+          className="h-11 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
         />
       </Field>
       <Field id="message" label={copy.message}>
@@ -93,11 +93,11 @@ export function ContactForm({ copy }: { copy: Dictionary["contact"] }) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={copy.messagePh}
-          className="rounded-sm bg-ink border-brass/25 min-h-40"
+          className="min-h-40 rounded-sm border-brass/30 bg-ink text-paper dark:bg-ink"
         />
       </Field>
       {error ? (
-        <p role="alert" className="text-sm text-red-300">
+        <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       ) : null}

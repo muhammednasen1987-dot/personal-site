@@ -9,7 +9,6 @@ export function DocumentAttrs({ locale }: { locale: Locale }) {
     const root = document.documentElement;
     root.lang = copy.htmlLang;
     root.dir = copy.dir;
-    root.classList.add("dark");
   }, [locale]);
 
   return null;

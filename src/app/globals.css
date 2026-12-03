@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -56,10 +56,58 @@
   --radius-4xl: 12px;
 }
 
-:root,
+:root {
+  color-scheme: light;
+  --ink: #faf6ed;
+  --ink-raised: #f1e9d8;
+  --surface-frame: #f3ecdc;
+  --paper: #1c1810;
+  --paper-dim: #574e3d;
+  --brass: #7d5a12;
+  --brass-dim: #9e792a;
+  --olive: #46562e;
+  --background: #faf6ed;
+  --foreground: #1c1810;
+  --card: #f3ecdc;
+  --card-foreground: #1c1810;
+  --popover: #faf6ed;
+  --popover-foreground: #1c1810;
+  --primary: #7d5a12;
+  --primary-foreground: #faf6ed;
+  --primary-hover: #67490d;
+  --secondary: #ece3cf;
+  --secondary-foreground: #1c1810;
+  --muted: #ebe2ce;
+  --muted-foreground: #574e3d;
+  --accent: #e8dec8;
+  --accent-foreground: #1c1810;
+  --destructive: #a82418;
+  --border: color-mix(in oklab, #7d5a12 24%, transparent);
+  --input: color-mix(in oklab, #1c1810 18%, transparent);
+  --ring: #7d5a12;
+  --selection-bg: color-mix(in oklab, #7d5a12 22%, #faf6ed);
+  --selection-fg: #1c1810;
+  --chart-1: #7d5a12;
+  --chart-2: #46562e;
+  --chart-3: #574e3d;
+  --chart-4: #9e792a;
+  --chart-5: #1c1810;
+  --radius: 0.15rem;
+  --sidebar: #f3ecdc;
+  --sidebar-foreground: #1c1810;
+  --sidebar-primary: #7d5a12;
+  --sidebar-primary-foreground: #faf6ed;
+  --sidebar-accent: #e8dec8;
+  --sidebar-accent-foreground: #1c1810;
+  --sidebar-border: color-mix(in oklab, #7d5a12 24%, transparent);
+  --sidebar-ring: #7d5a12;
+}
+
 .dark {
+  color-scheme: dark;
   --ink: #0c0b08;
   --ink-raised: #14120d;
+  --surface-frame: color-mix(in oklab, #14120d 88%, black);
   --paper: #efe6d2;
   --paper-dim: #b9ad93;
   --brass: #c9a24a;
@@ -73,16 +121,19 @@
   --popover-foreground: #efe6d2;
   --primary: #c9a24a;
   --primary-foreground: #1a1406;
+  --primary-hover: color-mix(in oklab, #c9a24a 82%, white);
   --secondary: #1c1a14;
   --secondary-foreground: #efe6d2;
   --muted: #1a1812;
   --muted-foreground: #b9ad93;
   --accent: #1e1b14;
   --accent-foreground: #efe6d2;
-  --destructive: oklch(0.65 0.18 25);
+  --destructive: #f08074;
   --border: color-mix(in oklab, #c9a24a 22%, transparent);
   --input: color-mix(in oklab, #efe6d2 12%, transparent);
   --ring: #c9a24a;
+  --selection-bg: color-mix(in oklab, #c9a24a 55%, black);
+  --selection-fg: #efe6d2;
   --chart-1: #c9a24a;
   --chart-2: #7d8a62;
   --chart-3: #b9ad93;
@@ -135,12 +186,16 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--brass) 55%, black);
-    color: var(--paper);
+    background: var(--selection-bg);
+    color: var(--selection-fg);
   }
 }
 
 .site-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath fill='none' stroke='%237d5a12' stroke-opacity='0.06' stroke-width='0.7' d='M36 6l8 8-8 8-8-8 8-8zm0 44l8 8-8 8-8-8 8-8zM14 28l8 8-8 8-8-8 8-8zm44 0l8 8-8 8-8-8 8-8zM36 22l14 14-14 14-14-14 14-14z'/%3E%3C/svg%3E");
+}
+
+.dark .site-pattern {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath fill='none' stroke='%23c9a24a' stroke-opacity='0.07' stroke-width='0.7' d='M36 6l8 8-8 8-8-8 8-8zm0 44l8 8-8 8-8-8 8-8zM14 28l8 8-8 8-8-8 8-8zm44 0l8 8-8 8-8-8 8-8zM36 22l14 14-14 14-14-14 14-14z'/%3E%3C/svg%3E");
 }
 
@@ -190,7 +245,7 @@ html[lang="ar"] .kicker {
 
 .frame {
   border: 1px solid color-mix(in oklab, var(--brass) 24%, transparent);
-  background: color-mix(in oklab, var(--ink-raised) 88%, black);
+  background: var(--surface-frame);
 }
 
 .cta {
@@ -206,12 +261,12 @@ html[lang="ar"] .kicker {
 }
 
 .cta-primary {
-  background: var(--brass);
-  color: #1a1406;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .cta-primary:hover {
-  background: color-mix(in oklab, var(--brass) 82%, white);
+  background: var(--primary-hover);
 }
 
 .cta-ghost {

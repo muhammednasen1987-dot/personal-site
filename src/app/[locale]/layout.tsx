@@ -46,7 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang="${copy.htmlLang}";document.documentElement.dir="${copy.dir}";document.documentElement.classList.add("dark");`,
+          __html: `document.documentElement.lang="${copy.htmlLang}";document.documentElement.dir="${copy.dir}";`,
         }}
       />
       <DocumentAttrs locale={locale} />

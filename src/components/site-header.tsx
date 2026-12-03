@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Mark } from "@/components/mark";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Sheet,
   SheetContent,
@@ -70,6 +71,7 @@ export function SiteHeader({
             copy={copy.nav}
             className="hidden sm:inline-flex"
           />
+          <ThemeToggle copy={copy.nav} />
           <Sheet open={open} onOpenChange={(nextOpen) => setOpen(nextOpen)}>
             <SheetTrigger
               className="inline-flex size-10 items-center justify-center text-paper transition-colors hover:text-brass lg:hidden"
@@ -113,7 +115,7 @@ export function SiteHeader({
                   })}
                 </ul>
               </nav>
-              <div className="border-t border-brass/15 px-5 py-4">
+              <div className="space-y-3 border-t border-brass/15 px-5 py-4">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xs tracking-wide text-paper-dim">
                     {copy.nav.languageLabel}
@@ -123,6 +125,12 @@ export function SiteHeader({
                     copy={copy.nav}
                     onSelect={() => setOpen(false)}
                   />
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs tracking-wide text-paper-dim">
+                    {copy.nav.themeLabel}
+                  </span>
+                  <ThemeToggle copy={copy.nav} showLabel />
                 </div>
               </div>
             </SheetContent>
