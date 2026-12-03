@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import { Mark } from "@/components/mark";
 import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
 import { navItems } from "@/lib/nav";
-import { displayName, site } from "@/lib/site";
+import { displayName, site, whatsappHref } from "@/lib/site";
 
 export function SiteFooter({
   locale,
@@ -11,6 +12,8 @@ export function SiteFooter({
   locale: Locale;
   copy: Dictionary;
 }) {
+  const waUrl = whatsappHref(copy.contact.whatsappGreeting);
+
   return (
     <footer className="mt-auto border-t border-border bg-background py-8 text-sm text-muted-foreground">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
@@ -46,6 +49,21 @@ export function SiteFooter({
             >
               {site.email}
             </a>
+            {waUrl ? (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={copy.contact.whatsappAriaLabel}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-text underline-offset-4 hover:underline"
+              >
+                <MessageCircle
+                  className="size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{copy.contact.whatsappLabel}</span>
+              </a>
+            ) : null}
           </nav>
         </div>
 
