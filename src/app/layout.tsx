@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Instrument_Serif } from "next/font/google";
+import { defaultLocale, dictionary, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { THEME_COLORS, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -36,24 +37,19 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+const defaultCopy = dictionary[defaultLocale];
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
-  title: {
-    default: `${site.nameAr} — حلول تقنية، أتمتة، وذكاء اصطناعي`,
-    template: `%s · ${site.nameAr}`,
-  },
-  description:
-    "أعمل بشكل مستقل على بناء أنظمة عملية: بوابات واتساب، أتمتة سير العمل، ووكلاء ذكاء اصطناعي قابلة للنشر.",
+  title: defaultCopy.meta.title,
+  description: defaultCopy.meta.description,
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: `${site.nameAr} — حلول تقنية، أتمتة، وذكاء اصطناعي`,
-    description:
-      "أعمل بشكل مستقل على بناء أنظمة عملية: بوابات واتساب، أتمتة سير العمل، ووكلاء ذكاء اصطناعي قابلة للنشر.",
-    locale: "ar",
-    alternateLocale: ["en", "tr"],
+    locale: defaultCopy.htmlLang,
+    alternateLocale: locales.filter((l) => l !== defaultLocale),
     type: "website",
   },
   icons: {

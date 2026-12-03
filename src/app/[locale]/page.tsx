@@ -1,8 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Mark } from "@/components/mark";
-import { isLocale, localePath, t } from "@/lib/i18n";
+import { isLocale, localeAlternates, localePath, t } from "@/lib/i18n";
 import { site } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) return {};
+  return {
+    title: { absolute: t(raw).meta.title },
+    alternates: localeAlternates(raw, "/"),
+  };
+}
 
 export default async function HomePage({
   params,
