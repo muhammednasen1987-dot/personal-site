@@ -225,7 +225,7 @@ export const projects: readonly Project[] = [
       },
     ],
     techStack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Row-Level Security"],
-    liveUrl: "https://playful-lavender-octopus-00.hostingersite.com/",
+    liveUrl: "https://tabib.muhammednasen.com/",
     liveLabel: {
       ar: "جرّب النسخة التجريبية",
       en: "Try live demo",
