@@ -117,7 +117,7 @@ export const dictionary = {
       workKicker: "أعمال مختارة",
       workTitle: "مشاريع حقيقية تعمل على أرض الواقع",
       workLead:
-        "نماذج من أنظمة وتطبيقات بُنيت لاستخدام فعلي — من إدارة العيادات إلى التعليم التفاعلي وأتمتة واتساب.",
+        "نماذج من أنظمة وتطبيقات بُنيت لاستخدام فعلي — من إدارة العيادات إلى المتاجر الإلكترونية وأتمتة واتساب.",
       workAllCta: "عرض كل الأعمال",
       processKicker: "طريقة العمل",
       processTitle: "من الفكرة إلى نظام يعمل لدى فريقك",
@@ -155,7 +155,7 @@ export const dictionary = {
       title: "أعمالي",
       lead: "مشاريع حقيقية بُنيت لتعمل في بيئات فعلية — كل دراسة حالة توضّح المشكلة، الحل، والتقنيات المستخدمة دون مبالغة.",
       metaDescription:
-        "معرض أعمال محمد نعسان: نظام إدارة العيادات «طبيب»، وتطبيق «دروس خالد» التعليمي، وبوابة واتساب المحلية wa-platform.",
+        "معرض أعمال محمد نعسان: نظام إدارة العيادات «طبيب»، ومتجر «فيترين» متعدد اللغات، وبوابة واتساب المحلية wa-platform، وتطبيق «دروس خالد» التعليمي.",
       filterLabel: "تصفية المشاريع حسب التصنيف",
       filterAll: "الكل",
       caseStudy: "دراسة الحالة",
@@ -532,7 +532,7 @@ export const dictionary = {
       workKicker: "Selected work",
       workTitle: "Real projects built for daily use",
       workLead:
-        "Systems and apps built to run in real settings — from clinic operations to interactive learning and WhatsApp automation.",
+        "Systems and apps built to run in real settings — from clinic operations to online storefronts and WhatsApp automation.",
       workAllCta: "View all work",
       processKicker: "How we work",
       processTitle: "From first conversation to a running system",
@@ -570,7 +570,7 @@ export const dictionary = {
       title: "Work",
       lead: "Real projects built to run in practical settings — each case study outlines the problem, the solution, and the stack without hype.",
       metaDescription:
-        "Selected work by Muhammed Nasen: Tabib clinic management system, Khaled's Lessons interactive reading app, and wa-platform local WhatsApp Cloud gateway.",
+        "Selected work by Muhammed Nasen: Tabib clinic management system, Vitrin multilingual storefront, wa-platform local WhatsApp Cloud gateway, and Khaled's Lessons interactive reading app.",
       filterLabel: "Filter projects by category",
       filterAll: "All",
       caseStudy: "Case study",
@@ -953,7 +953,7 @@ export const dictionary = {
       workKicker: "Seçili çalışmalar",
       workTitle: "Günlük kullanım için geliştirilen gerçek projeler",
       workLead:
-        "Gerçek ortamlarda çalışmak üzere geliştirilen sistemler ve uygulamalar — klinik yönetiminden etkileşimli eğitime ve WhatsApp otomasyonuna kadar.",
+        "Gerçek ortamlarda çalışmak üzere geliştirilen sistemler ve uygulamalar — klinik yönetiminden çevrimiçi mağazalara ve WhatsApp otomasyonuna kadar.",
       workAllCta: "Tüm çalışmaları gör",
       processKicker: "Çalışma süreci",
       processTitle: "İlk görüşmeden çalışan sisteme",
@@ -992,7 +992,7 @@ export const dictionary = {
       title: "Çalışmalar",
       lead: "Pratik ortamlarda çalışmak üzere geliştirilen gerçek projeler — her vaka çalışması sorunu, çözümü ve teknoloji yığınını abartısız şekilde aktarır.",
       metaDescription:
-        "Muhammed Nasen'in seçili çalışmaları: Tabib klinik yönetim sistemi, Halid'in Dersleri etkileşimli okuma uygulaması ve yerel WhatsApp Cloud ağ geçidi wa-platform.",
+        "Muhammed Nasen'in seçili çalışmaları: Tabib klinik yönetim sistemi, çok dilli Vitrin e-ticaret mağazası, yerel WhatsApp Cloud ağ geçidi wa-platform ve Halid'in Dersleri.",
       filterLabel: "Projeleri kategoriye göre filtrele",
       filterAll: "Tümü",
       caseStudy: "Vaka çalışması",

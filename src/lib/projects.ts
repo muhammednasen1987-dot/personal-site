@@ -4,6 +4,7 @@ export type Localized<T = string> = Record<Locale, T>;
 
 export type ProjectTagId =
   | "web-app"
+  | "ecommerce"
   | "healthcare"
   | "education"
   | "automation"
@@ -74,6 +75,14 @@ const TAGS: Record<ProjectTagId, ProjectTag> = {
       ar: "تطبيق ويب",
       en: "Web app",
       tr: "Web uygulaması",
+    },
+  },
+  ecommerce: {
+    id: "ecommerce",
+    label: {
+      ar: "تجارة إلكترونية",
+      en: "E-commerce",
+      tr: "E-ticaret",
     },
   },
   healthcare: {
@@ -336,9 +345,257 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: "khaled-lessons",
+    slug: "vitrin",
     order: 2,
     featured: true,
+    title: {
+      ar: "فيترين",
+      en: "Vitrin",
+      tr: "Vitrin",
+    },
+    summary: {
+      ar: "متجر إلكتروني تجريبي بثلاث لغات (عربي RTL، إنجليزي، تركي) مع بحث فوري، فلاتر سلسة، ومعرض ألوان مرتبط بالصور.",
+      en: "A trilingual (Arabic RTL, English, Turkish) online storefront demo with instant search, smooth filtering, and photo-linked color galleries.",
+      tr: "Arapça (RTL), İngilizce ve Türkçe destekli; anlık arama, akıcı filtreleme ve fotoğrafla eşleşen renk galerisine sahip çok dilli e-ticaret mağaza demosu.",
+    },
+    tags: [TAGS.ecommerce, TAGS["web-app"]],
+    clientType: {
+      ar: "متجر إلكتروني تجريبي متعدد اللغات",
+      en: "Multilingual e-commerce storefront demo",
+      tr: "Çok dilli e-ticaret mağaza demosu",
+    },
+    year: "2026",
+    problem: {
+      ar: "كثير من المتاجر المبنية على قوالب جاهزة تُربك المشتري بصور ثقيلة التحميل، وواجهة عربية مكسورة الاتجاه، وبحث لا يفهم اختلاف اللغات، وخيارات ألوان منفصلة عن صور المنتج، مع سلة وإتمام طلب مزدحم ومشتّت.",
+      en: "Many template-built online stores frustrate shoppers with heavy unoptimized images, awkward Arabic RTL layouts, search that breaks across languages, color swatches disconnected from product photos, and cluttered checkout flows.",
+      tr: "Hazır şablonlarla kurulan pek çok mağaza; yavaş yüklenen ağır görseller, yönü bozuk Arapça RTL arayüzler, diller arasında yetersiz kalan arama, ürün fotoğrafıyla eşleşmeyen renk seçenekleri ve dikkat dağıtan ödeme adımlarıyla alıcıyı yorar.",
+    },
+    solution: {
+      ar: "واجهة متجر سريعة مبنية بـ Flutter Web على لوحة ألوان دافئة بمظهرين فاتح وداكن ودعم كامل للعربية (RTL) والإنجليزية والتركية؛ تجمع بين البحث الفوري ثلاثي اللغات، والتصفية حسب التوفر والتخفيضات والترتيب بالسعر، ومعرض صور يربط كل لون بصورته، وسلة منزلقة تقود إلى مسار طلب هادئ من ثلاث خطوات — مع خط تجهيز خلفي يلتقط منشورات المورّدين عبر تلجرام ويستخرج حقولها بالذكاء الاصطناعي إلى Supabase.",
+      en: "A fast Flutter Web storefront dressed in warm light and dark themes with native Arabic RTL, English, and Turkish support—pairing instant trilingual search, availability and discount filters, price sorting, photo-linked color galleries, a responsive cart drawer, and a calm three-step checkout, fed behind the scenes by a Telegram capture and AI extraction pipeline into Supabase.",
+      tr: "Açık ve koyu sıcak temalara sahip, Arapça (RTL), İngilizce ve Türkçe'yi tam destekleyen hızlı bir Flutter Web mağazası: üç dilli anlık arama, stok ve indirim filtreleri, fiyata göre sıralama, fotoğrafla eşleşen renk galerisi, kayan sepet çekmecesi ve sakin üç adımlı sipariş akışı sunar; arka planda ise Telegram ve yapay zekâ destekli ürün aktarım hattıyla Supabase üzerinden beslenir.",
+    },
+    features: [
+      {
+        title: {
+          ar: "تصفّح سريع وفرز وتصفية واضحة",
+          en: "Fast catalog browsing, filters & sorting",
+          tr: "Hızlı katalog gezintisi, filtre ve sıralama",
+        },
+        body: {
+          ar: "شريط أقسام منزلق، وتصفية فورية للمتوفر فقط والتخفيضات، وترتيب حسب الأحدث والمميزة والسعر صعوداً وهبوطاً، مع معاينة الصورة الثانية وزر الإضافة السريعة وتحميل صور WebP خفيفة (480px) لفتح الشبكة بسرعة.",
+          en: "Sliding category tabs, instant in-stock and discount toggles, and sorting by newest, featured, or price—paired with hover secondary-photo previews, quick-add buttons, and lightweight 480px WebP thumbnails for fast grid loading.",
+          tr: "Kayan kategori sekmeleri, stokta olanlar ve indirimdekiler filtreleri, en yeni, öne çıkan ve fiyata göre sıralama; kart üzerinde ikinci fotoğraf ön izlemesi, hızlı ekleme düğmesi ve hızlı yüklenen 480px WebP görselleri.",
+        },
+      },
+      {
+        title: {
+          ar: "بحث فوري باللغات الثلاث",
+          en: "Instant search in three languages",
+          tr: "Üç dilde anlık arama",
+        },
+        body: {
+          ar: "يبحث مباشرة في عناوين المنتجات وأوصافها بالعربية والإنجليزية والتركية إلى جانب القسم ورمز الموديل، ويعرض قائمة اقتراحات فورية بالصور والأسعار قبل الانتقال للمنتج أو تطبيق النتيجة على المتجر.",
+          en: "Searches across Arabic, English, and Turkish product titles and descriptions as well as model codes and categories, showing live suggestions with thumbnails and prices directly below the search bar.",
+          tr: "Arapça, İngilizce ve Türkçe ürün adları ile açıklamalarının yanı sıra model kodları ve kategorilerde arama yapar; arama çubuğunun altında küçük görseller ve fiyatlarla anlık öneriler gösterir.",
+        },
+      },
+      {
+        title: {
+          ar: "صفحة منتج بألوان مرتبطة بالصور ومقاسات",
+          en: "Product gallery with photo-linked colors & sizes",
+          tr: "Fotoğrafla eşleşen renkler ve bedenlerle ürün sayfası",
+        },
+        body: {
+          ar: "معرض صور بتكبير عند التمرير على سطح المكتب وسحب وتكبير بملء الشاشة على الجوال، مع خيارات المقاسات والعمر المتوفرة وأزرار ألوان مصغّرة تنقلك مباشرة إلى صورة اللون المختار وتعرض المواصفات الحقيقية.",
+          en: "Hover-zoom gallery on desktop and swipeable lightbox on mobile, paired with size or age selectors where applicable, thumbnail color chips that jump directly to the matching product photo, and real specifications.",
+          tr: "Masaüstünde üzerine gelince yakınlaştırma, mobilde kaydırmalı tam ekran galeri; ürüne göre beden veya yaş seçicileri, seçildiğinde doğrudan ilgili fotoğrafa geçen küçük görselli renk seçenekleri ve gerçek teknik detaylar.",
+        },
+      },
+      {
+        title: {
+          ar: "ثلاث لغات واتجاه RTL ومظهر فاتح وداكن",
+          en: "Trilingual UI, native RTL & light/dark themes",
+          tr: "Üç dil, yerel RTL ve açık/koyu tema",
+        },
+        body: {
+          ar: "تبديل فوري بين العربية (RTL) والتركية والإنجليزية مع خطوط مخصّصة لكل خط (Alexandria وIBM Plex Sans Arabic مقابل Space Grotesk وInter)، ومظهر رملي فاتح أو إسبرسو داكن بتباين مريح وعرض مرن للعملة.",
+          en: "One-tap switching between Arabic (RTL), Turkish, and English with script-tailored typography (Alexandria & IBM Plex Sans Arabic alongside Space Grotesk & Inter), plus Warm Sand light and Warm Espresso dark themes.",
+          tr: "Arapça (RTL), Türkçe ve İngilizce arasında anında geçiş, yazı sistemine uygun tipografi (Alexandria ve IBM Plex Sans Arabic ile Space Grotesk ve Inter) ve sıcak açık/koyu tema desteği.",
+        },
+      },
+      {
+        title: {
+          ar: "سلة منزلقة وتجربة جوال ومسار طلب هادئ",
+          en: "Slide-over cart, mobile sticky bar & calm checkout",
+          tr: "Kayan sepet, mobil yapışkan çubuk ve sakin sipariş",
+        },
+        body: {
+          ar: "إضافة سلسة تنبض على أيقونة السلة وتفتح درجاً جانبياً محفوظاً محلياً في المتصفح، وشريط شراء ثابت أسفل شاشة الجوال، ثم صفحة إتمام طلب هادئة من ثلاث خطوات تدعم الطلب عبر واتساب أو عند الاستلام أو التحويل البنكي.",
+          en: "Adding an item pulses the header badge and opens a browser-persisted slide-over cart drawer, paired with a sticky mobile bottom buy bar and a calm three-step checkout supporting WhatsApp, cash on delivery, and bank transfer.",
+          tr: "Sepete eklemede simge animasyonuyla açılan ve tarayıcıda saklanan yan sepet çekmecesi, mobilde alt kısımda sabit satın alma çubuğu ve WhatsApp, kapıda ödeme veya havale destekleyen sakin üç adımlı ödeme akışı.",
+        },
+      },
+      {
+        title: {
+          ar: "خط تجهيز المنتجات من تلجرام إلى Supabase",
+          en: "Behind-the-scenes Telegram & AI catalog pipeline",
+          tr: "Arka planda Telegram ve yapay zekâ destekli katalog hattı",
+        },
+        body: {
+          ar: "في الخلفية، يلتقط بوت تلجرام منشورات المورّدين الحقيقية، ويستخرج الاسم والوصف والألوان والمقاسات بثلاث لغات عبر الذكاء الاصطناعي، ويحوّل الصور إلى WebP بمقاسات متعددة ويرفعها إلى Supabase مع فصل التكاليف عن واجهة المشتري.",
+          en: "Behind the storefront, a Telegram capture bot ingests real supplier posts, extracts trilingual titles, descriptions, colors, and sizes via AI, converts photos into sized WebP assets, and syncs published catalog data to Supabase while keeping wholesale costs isolated.",
+          tr: "Arka planda çalışan bir Telegram botu, gerçek tedarikçi paylaşımlarını yakalayıp yapay zekâ ile üç dilde başlık, açıklama, renk ve beden çıkarır; fotoğrafları çok boyutlu WebP olarak Supabase'e aktarırken maliyet verilerini mağaza arayüzünden ayrı tutar.",
+        },
+      },
+    ],
+    techStack: [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "Riverpod",
+      "PostgreSQL",
+      "Python",
+    ],
+    liveUrl: "https://store.muhammednasen.com/shop",
+    liveLabel: {
+      ar: "جرّب المتجر التجريبي",
+      en: "Explore live demo",
+      tr: "Canlı demoyu aç",
+    },
+    demoNote: {
+      ar: "متجر تجريبي عام لاستعراض قدرات بناء المتاجر الإلكترونية، يضم منتجات وصوراً حقيقية من مورّدين فعليين مع حفظ السلة محلياً في المتصفح ودون أي تقييمات مصطنعة.",
+      en: "Public demo store built to showcase e-commerce storefront capabilities, featuring real supplier products and photography, local browser cart state, and zero fabricated reviews.",
+      tr: "E-ticaret mağazası geliştirme yeteneklerini sergileyen herkese açık demo sürümü; gerçek tedarikçi ürünleri ve fotoğrafları, tarayıcıda yerel sepet kaydı ve sıfır uydurma değerlendirme içerir.",
+    },
+    browserLabel: "vitrin · demo",
+    images: {
+      cover: {
+        src: "/work/vitrin/shop.webp",
+        width: 1440,
+        height: 900,
+        device: "desktop",
+        alt: {
+          ar: "شبكة المنتجات في متجر فيترين وتعرض شريط البحث والفلاتر ومعاينة الصورة الثانية وزر الإضافة السريعة",
+          en: "Vitrin shop grid displaying the search and filter bar, hover secondary photo preview, quick-add button, and product cards",
+          tr: "Arama ve filtre çubuğu, ikinci fotoğraf ön izlemesi, hızlı ekleme düğmesi ve ürün kartlarıyla Vitrin mağaza ızgarası",
+        },
+        caption: {
+          ar: "شبكة المتجر — شريط البحث والفلاتر والترتيب بالسعر، وبطاقات منتجات بصور WebP خفيفة مع معاينة الصورة الثانية وزر الإضافة السريعة.",
+          en: "Shop catalog grid — search, availability/discount filters, price sorting, hover secondary image swap, and quick-add controls.",
+          tr: "Mağaza kataloğu — arama, stok/indirim filtreleri, fiyat sıralaması, ikinci fotoğraf ön izlemesi ve hızlı ekleme düğmesi.",
+        },
+      },
+      ogImage: "/work/vitrin/shop.webp",
+      coverAlt: {
+        ar: "واجهة متجر فيترين الإلكتروني متعدد اللغات مع شبكة المنتجات والبحث والفلاتر",
+        en: "Vitrin multilingual online storefront showing the product catalog grid, search, and filters",
+        tr: "Ürün kataloğu, arama ve filtreleri gösteren çok dilli Vitrin e-ticaret mağazası",
+      },
+      gallery: [
+        {
+          src: "/work/vitrin/shop.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "شبكة المنتجات في متجر فيترين باللغة العربية مع أزرار التصفية وبطاقات الأسعار والإضافة السريعة",
+            en: "Vitrin storefront catalog grid in Arabic RTL showing filter bar, pricing, and hover quick-add button",
+            tr: "Filtre çubuğu, fiyatlandırma ve hızlı ekleme düğmesiyle Arapça RTL görünümde Vitrin katalog ızgarası",
+          },
+          caption: {
+            ar: "تصفّح الكتالوج — بطاقات واضحة بأسعار متباينة وخلفية محايدة للصور، مع تبديل الصورة عند التمرير وزر إضافة سريعة.",
+            en: "Catalog browsing — clean product cards on neutral image wells with hover image swap and quick-add to cart.",
+            tr: "Katalog görünümü — nötr görsel arka planı, üzerine gelince değişen ikinci fotoğraf ve hızlı sepete ekleme düğmesi.",
+          },
+        },
+        {
+          src: "/work/vitrin/search.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "البحث الفوري في متجر فيترين مع قائمة اقتراحات بالصور المصغّرة والأسعار والأقسام",
+            en: "Instant search in Vitrin showing live product suggestions with thumbnails, categories, and prices",
+            tr: "Küçük görseller, kategoriler ve fiyatlarla canlı ürün önerileri sunan Vitrin anlık arama ekranı",
+          },
+          caption: {
+            ar: "البحث الفوري ثلاثي اللغات — اقتراحات مباشرة مع الصورة المصغّرة والقسم والسعر فور الكتابة وتصفية فورية للشبكة.",
+            en: "Instant trilingual search — live suggestions with thumbnails, category labels, and prices as you type.",
+            tr: "Üç dilde anlık arama — yazarken küçük görseller, kategori etiketleri ve fiyatlarla canlı öneriler.",
+          },
+        },
+        {
+          src: "/work/vitrin/product.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "صفحة المنتج في متجر فيترين وتعرض معرض الصور وخيارات الألوان المصغّرة المرتبطة بكل صورة والمقاس والمواصفات",
+            en: "Vitrin product detail page showing the zoomable gallery, photo-linked color chips, size selector, and specifications",
+            tr: "Yakınlaştırmalı galeri, fotoğrafla eşleşen renk seçenekleri, beden seçici ve teknik detaylarıyla Vitrin ürün sayfası",
+          },
+          caption: {
+            ar: "صفحة المنتج — اختيار اللون ينقل المعرض مباشرة لصورته المطابقة (4 / 5)، مع تكبير عند التمرير والمقاسات والمواصفات.",
+            en: "Product detail page — selecting a color jumps directly to its matching photo (4 / 5), alongside hover zoom, sizes, and specs.",
+            tr: "Ürün sayfası — renk seçildiğinde galeri doğrudan eşleşen fotoğrafa (4 / 5) geçer; yakınlaştırma, beden ve detaylar yer alır.",
+          },
+        },
+        {
+          src: "/work/vitrin/cart.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "درج السلة الجانبي المنزلق في متجر فيترين مع شارات المقاس واللون والتحكم بالكمية والمجموع الفرعي",
+            en: "RTL slide-over cart drawer in Vitrin showing selected size and color chips, quantity controls, subtotal, and checkout action",
+            tr: "Seçili beden ve renk etiketleri, adet kontrolü, ara toplam ve ödeme düğmesiyle Vitrin yan sepet çekmecesi",
+          },
+          caption: {
+            ar: "درج السلة الجانبي — ينزلق من طرف الشاشة متوافقاً مع RTL ويعرض الخيارات المختارة وتعديل الكمية والمجموع وزر إتمام الطلب.",
+            en: "Slide-over cart drawer — RTL-aware side drawer displaying chosen variants, quantity controls, subtotal, and checkout CTA.",
+            tr: "Yan sepet çekmecesi — seçili varyantları, adet kontrolünü, ara toplamı ve ödeme düğmesini gösteren RTL uyumlu çekmece.",
+          },
+        },
+        {
+          src: "/work/vitrin/mobile-product.webp",
+          width: 780,
+          height: 1688,
+          device: "mobile",
+          alt: {
+            ar: "صفحة المنتج في متجر فيترين على الهاتف المحمول مع معرض السحب وشريط الشراء الثابت في الأسفل",
+            en: "Vitrin product page on mobile displaying the swipeable image gallery, thumbnails, status pill, and sticky bottom buy bar",
+            tr: "Kaydırmalı galeri, küçük görseller, stok etiketi ve alt sabit satın alma çubuğuyla mobilde Vitrin ürün sayfası",
+          },
+          caption: {
+            ar: "صفحة المنتج على الجوال — معرض قابل للسحب والضغط للمعاينة، مع شريط شراء ثابت في الأسفل يعرض السعر والخيار المختار.",
+            en: "Product page on mobile — swipeable gallery with tap-to-inspect and a sticky bottom buy bar showing live price and variant.",
+            tr: "Mobilde ürün sayfası — kaydırılabilir galeri, yakınlaştırma ve altta fiyat ile seçili varyantı gösteren sabit satın alma çubuğu.",
+          },
+        },
+        {
+          src: "/work/vitrin/mobile-cart.webp",
+          width: 780,
+          height: 1688,
+          device: "mobile",
+          alt: {
+            ar: "صفحة سلة المشتريات في متجر فيترين على الهاتف المحمول مع ملخص السلة والتحكم بالكمية وشارة العدد",
+            en: "Vitrin shopping cart page on mobile showing line item controls, variant chips, header count badge, and calm order summary",
+            tr: "Ürün adet kontrolleri, varyant etiketleri, üst sepet sayacı ve sakin sipariş özetiyle mobilde Vitrin sepet sayfası",
+          },
+          caption: {
+            ar: "سلة المشتريات على الجوال — مراجعة هادئة وواضحة للقطع والمجموع مع أزرار تعديل الكمية والانتقال لإتمام الطلب.",
+            en: "Shopping cart on mobile — calm review of line items, variant chips, quantity controls, and total summary before checkout.",
+            tr: "Mobilde alışveriş sepeti — ödeme öncesi sakin ürün inceleme, varyant etiketleri, adet kontrolü ve toplam özeti.",
+          },
+        },
+      ],
+    },
+  },
+  {
+    slug: "khaled-lessons",
+    order: 4,
+    featured: false,
     title: {
       ar: "دروس خالد",
       en: "Khaled's Lessons",
