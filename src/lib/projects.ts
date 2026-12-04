@@ -354,9 +354,9 @@ export const projects: readonly Project[] = [
       tr: "Vitrin",
     },
     summary: {
-      ar: "متجر إلكتروني تجريبي بثلاث لغات (عربي RTL، إنجليزي، تركي) مع بحث فوري، فلاتر سلسة، ومعرض ألوان مرتبط بالصور.",
-      en: "A trilingual (Arabic RTL, English, Turkish) online storefront demo with instant search, smooth filtering, and photo-linked color galleries.",
-      tr: "Arapça (RTL), İngilizce ve Türkçe destekli; anlık arama, akıcı filtreleme ve fotoğrafla eşleşen renk galerisine sahip çok dilli e-ticaret mağaza demosu.",
+      ar: "متجر إلكتروني تجريبي بثلاث لغات (عربي RTL، إنجليزي، تركي) مع بحث فوري، معرض ألوان مرتبط بالصور، ومساعد متجر يجيب على استفسارات الزوار.",
+      en: "A trilingual (Arabic RTL, English, Turkish) online storefront demo with instant search, photo-linked color galleries, and an integrated store assistant for visitor questions.",
+      tr: "Arapça (RTL), İngilizce ve Türkçe destekli; anlık arama, fotoğrafla eşleşen renk galerisi ve ziyaretçi sorularını yanıtlayan mağaza asistanına sahip çok dilli e-ticaret mağaza demosu.",
     },
     tags: [TAGS.ecommerce, TAGS["web-app"]],
     clientType: {
@@ -371,9 +371,9 @@ export const projects: readonly Project[] = [
       tr: "Hazır şablonlarla kurulan pek çok mağaza; yavaş yüklenen ağır görseller, yönü bozuk Arapça RTL arayüzler, diller arasında yetersiz kalan arama, ürün fotoğrafıyla eşleşmeyen renk seçenekleri ve dikkat dağıtan ödeme adımlarıyla alıcıyı yorar.",
     },
     solution: {
-      ar: "واجهة متجر سريعة مبنية بـ Flutter Web على لوحة ألوان دافئة بمظهرين فاتح وداكن ودعم كامل للعربية (RTL) والإنجليزية والتركية؛ تجمع بين البحث الفوري ثلاثي اللغات، والتصفية حسب التوفر والتخفيضات والترتيب بالسعر، ومعرض صور يربط كل لون بصورته، وسلة منزلقة تقود إلى مسار طلب هادئ من ثلاث خطوات — مع خط تجهيز خلفي يلتقط منشورات المورّدين عبر تلجرام ويستخرج حقولها بالذكاء الاصطناعي إلى Supabase.",
-      en: "A fast Flutter Web storefront dressed in warm light and dark themes with native Arabic RTL, English, and Turkish support—pairing instant trilingual search, availability and discount filters, price sorting, photo-linked color galleries, a responsive cart drawer, and a calm three-step checkout, fed behind the scenes by a Telegram capture and AI extraction pipeline into Supabase.",
-      tr: "Açık ve koyu sıcak temalara sahip, Arapça (RTL), İngilizce ve Türkçe'yi tam destekleyen hızlı bir Flutter Web mağazası: üç dilli anlık arama, stok ve indirim filtreleri, fiyata göre sıralama, fotoğrafla eşleşen renk galerisi, kayan sepet çekmecesi ve sakin üç adımlı sipariş akışı sunar; arka planda ise Telegram ve yapay zekâ destekli ürün aktarım hattıyla Supabase üzerinden beslenir.",
+      ar: "واجهة متجر سريعة مبنية بـ Flutter Web فوق Supabase على لوحة ألوان دافئة بمظهرين فاتح وداكن ودعم كامل للعربية (RTL) والإنجليزية والتركية؛ تجمع بين البحث الفوري ثلاثي اللغات، والتصفية حسب التوفر والتخفيضات والترتيب بالسعر، ومعرض صور يربط كل لون بصورته، وسلة منزلقة تقود إلى مسار طلب هادئ من ثلاث خطوات، إلى جانب مساعد متجر مدمج يجيب على أسئلة الزوار باللغة نفسها من الكتالوج والأسعار الحقيقية والسياسات المعتمدة.",
+      en: "A fast Flutter Web storefront backed by Supabase in warm light and dark themes with native Arabic RTL, English, and Turkish support—pairing instant trilingual search, availability and discount filters, price sorting, photo-linked color galleries, a responsive cart drawer, a calm three-step checkout, and a built-in store assistant that answers visitor questions in their language using live catalog data and store policies.",
+      tr: "Supabase destekli, açık ve koyu sıcak temalara sahip, Arapça (RTL), İngilizce ve Türkçe'yi tam destekleyen hızlı bir Flutter Web mağazası: üç dilli anlık arama, stok ve indirim filtreleri, fiyata göre sıralama, fotoğrafla eşleşen renk galerisi, kayan sepet çekmecesi ve sakin üç adımlı sipariş akışının yanında, canlı katalog verileri ve mağaza politikalarına dayanarak ziyaretçilerin sorularını kendi dillerinde yanıtlayan yerleşik bir mağaza asistanı sunar.",
     },
     features: [
       {
@@ -438,14 +438,14 @@ export const projects: readonly Project[] = [
       },
       {
         title: {
-          ar: "خط تجهيز المنتجات من تلجرام إلى Supabase",
-          en: "Behind-the-scenes Telegram & AI catalog pipeline",
-          tr: "Arka planda Telegram ve yapay zekâ destekli katalog hattı",
+          ar: "مساعد المتجر للرد على الزوار والعملاء",
+          en: "Built-in store assistant for shoppers",
+          tr: "Ziyaretçiler ve müşteriler için mağaza asistanı",
         },
         body: {
-          ar: "في الخلفية، يلتقط بوت تلجرام منشورات المورّدين الحقيقية، ويستخرج الاسم والوصف والألوان والمقاسات بثلاث لغات عبر الذكاء الاصطناعي، ويحوّل الصور إلى WebP بمقاسات متعددة ويرفعها إلى Supabase مع فصل التكاليف عن واجهة المشتري.",
-          en: "Behind the storefront, a Telegram capture bot ingests real supplier posts, extracts trilingual titles, descriptions, colors, and sizes via AI, converts photos into sized WebP assets, and syncs published catalog data to Supabase while keeping wholesale costs isolated.",
-          tr: "Arka planda çalışan bir Telegram botu, gerçek tedarikçi paylaşımlarını yakalayıp yapay zekâ ile üç dilde başlık, açıklama, renk ve beden çıkarır; fotoğrafları çok boyutlu WebP olarak Supabase'e aktarırken maliyet verilerini mağaza arayüzünden ayrı tutar.",
+          ar: "مساعد آلي مدمج في لوحة جانبية متوافقة مع RTL (يُخفى تلقائياً في السلة وإتمام الطلب) يجيب بلغة الزائر من الكتالوج المنشور والأسعار وحالة التوفر والسياسات المكتوبة فقط، ويقترح بطاقات منتجات قابلة للفتح أو الإضافة للسلة عند التأكيد، ويتابع حالة الطلب برقم الطلب والهاتف معاً مع تحويل مباشر إلى واتساب عند الحاجة وإدارة كاملة من لوحة التحكم.",
+          en: "An embedded automated assistant in an RTL-aware side sheet (automatically hidden on cart and checkout) that replies in the visitor's language strictly from the live published catalog, real prices, availability, and owner-written policies—surfacing clickable product cards, opt-in add-to-cart suggestions, verified order-status lookup (order number + phone), WhatsApp handoff, and admin-only controls and logs.",
+          tr: "Sepet ve ödeme ekranlarında otomatik gizlenen, RTL uyumlu yan panelde çalışan yerleşik asistan; yalnızca yayındaki katalog, gerçek fiyatlar, stok durumu ve mağaza politikalarına dayanarak ziyaretçinin dilinde yanıt verir. Tıklanabilir ürün kartları, onaylı sepete ekleme önerileri, sipariş numarası ve telefon doğrulamalı sipariş sorgulama, WhatsApp yönlendirmesi ve yönetici kontrolleri sunar.",
         },
       },
     ],
@@ -453,9 +453,9 @@ export const projects: readonly Project[] = [
       "Flutter",
       "Dart",
       "Supabase",
+      "Edge Functions",
       "Riverpod",
       "PostgreSQL",
-      "Python",
     ],
     liveUrl: "https://store.muhammednasen.com/shop",
     liveLabel: {
@@ -464,9 +464,9 @@ export const projects: readonly Project[] = [
       tr: "Canlı demoyu aç",
     },
     demoNote: {
-      ar: "متجر تجريبي عام لاستعراض قدرات بناء المتاجر الإلكترونية، يضم منتجات وصوراً حقيقية من مورّدين فعليين مع حفظ السلة محلياً في المتصفح ودون أي تقييمات مصطنعة.",
-      en: "Public demo store built to showcase e-commerce storefront capabilities, featuring real supplier products and photography, local browser cart state, and zero fabricated reviews.",
-      tr: "E-ticaret mağazası geliştirme yeteneklerini sergileyen herkese açık demo sürümü; gerçek tedarikçi ürünleri ve fotoğrafları, tarayıcıda yerel sepet kaydı ve sıfır uydurma değerlendirme içerir.",
+      ar: "متجر تجريبي عام لاستعراض قدرات بناء المتاجر الإلكترونية، يضم منتجات وصوراً حقيقية مع حفظ السلة محلياً في المتصفح ودون أي تقييمات مصطنعة.",
+      en: "Public demo store built to showcase e-commerce storefront capabilities, featuring real products and photography, local browser cart state, and zero fabricated reviews.",
+      tr: "E-ticaret mağazası geliştirme yeteneklerini sergileyen herkese açık demo sürümü; gerçek ürünler ve fotoğraflar, tarayıcıda yerel sepet kaydı ve sıfır uydurma değerlendirme içerir.",
     },
     browserLabel: "vitrin · demo",
     images: {
@@ -555,6 +555,22 @@ export const projects: readonly Project[] = [
             ar: "درج السلة الجانبي — ينزلق من طرف الشاشة متوافقاً مع RTL ويعرض الخيارات المختارة وتعديل الكمية والمجموع وزر إتمام الطلب.",
             en: "Slide-over cart drawer — RTL-aware side drawer displaying chosen variants, quantity controls, subtotal, and checkout CTA.",
             tr: "Yan sepet çekmecesi — seçili varyantları, adet kontrolünü, ara toplamı ve ödeme düğmesini gösteren RTL uyumlu çekmece.",
+          },
+        },
+        {
+          src: "/work/vitrin/assistant.webp",
+          width: 1440,
+          height: 900,
+          device: "desktop",
+          alt: {
+            ar: "لوحة مساعد المتجر الآلي «سارة» في متجر فيترين على سطح المكتب مع رسالة الترحيب وأزرار الأسئلة السريعة وحقل كتابة الاستفسار",
+            en: "Vitrin store assistant side sheet ('Sara · automated assistant') in Arabic RTL showing the welcome card, quick-prompt chips, and message composer",
+            tr: "Arapça RTL görünümde karşılama kartı, hızlı soru kısayolları ve mesaj alanıyla Vitrin mağaza asistanı yan paneli",
+          },
+          caption: {
+            ar: "مساعد المتجر الآلي — لوحة جانبية متوافقة مع RTL تعرض تعريفاً واضحاً بالمساعد الآلي وأزرار بداية سريعة (ما الجديد، هدية لطفل، حالة طلبي) مع إمكانية بدء محادثة جديدة.",
+            en: "Store assistant side sheet — RTL-aware panel with clear automated-assistant disclosure, quick-start prompts (what's new, kids' gift, order status), and a new-chat reset control.",
+            tr: "Mağaza asistanı yan paneli — açık otomatik asistan bildirimi, hızlı başlangıç önerileri (yeniler, çocuk hediyesi, sipariş durumu) ve yeni sohbet seçeneği sunan RTL uyumlu panel.",
           },
         },
         {
