@@ -173,7 +173,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const output = parseAssistantOutput(groqResult.content);
+  const output = parseAssistantOutput(groqResult.content, parsedRequest.locale);
   if (!output) {
     console.error("[assistant] empty output after parsing");
     return jsonResponse(

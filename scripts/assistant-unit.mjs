@@ -147,7 +147,8 @@ test("knowledge block meets token budget (<= 1000 est. tokens) and keeps essenti
 // 2. Marker parsing
 test("parseAssistantOutput extracts valid projects, contact flag, and strips markers/dangling brackets", () => {
   const parsed = promptMod.parseAssistantOutput(
-    "يمكنني بناء متجر إلكتروني متعدد اللغات مثل فيترين، ونظام عيادة مثل طبيب.\n[[projects: vitrin, unknown-slug, tabib, vitrin, wa-platform, khaled-lessons]]\n[[contact]]"
+    "يمكنني بناء متجر إلكتروني متعدد اللغات مثل فيترين، ونظام عيادة مثل طبيب.\n[[projects: vitrin, unknown-slug, tabib, vitrin, wa-platform, khaled-lessons]]\n[[contact]]",
+    "ar"
   );
   assert.ok(parsed);
   assert.deepEqual(parsed.projects, ["vitrin", "tabib", "wa-platform"]);
@@ -157,14 +158,16 @@ test("parseAssistantOutput extracts valid projects, contact flag, and strips mar
   assert.ok(parsed.reply.includes("طبيب"));
 
   const noContact = promptMod.parseAssistantOutput(
-    "Here is an overview.\n[[projects: khaled-lessons]]\n[[contact: false]]"
+    "Here is an overview.\n[[projects: khaled-lessons]]\n[[contact: false]]",
+    "en"
   );
   assert.ok(noContact);
   assert.deepEqual(noContact.projects, ["khaled-lessons"]);
   assert.equal(noContact.suggestContact, false);
 
   const dangling = promptMod.parseAssistantOutput(
-    "Tabib is a clinic management platform.\n[[projects: tab"
+    "Tabib is a clinic management platform.\n[[projects: tab",
+    "en"
   );
   assert.ok(dangling);
   assert.deepEqual(dangling.projects, []);
@@ -172,14 +175,213 @@ test("parseAssistantOutput extracts valid projects, contact flag, and strips mar
   assert.ok(!dangling.reply.includes("[["));
 
   const headingAndFence = promptMod.parseAssistantOutput(
-    "### Services\n```txt\nWeb systems\n```\n[[projects: tabib]]"
+    "### Services\n```txt\nWeb systems\n```\n[[projects: tabib]]",
+    "en"
   );
   assert.ok(headingAndFence);
   assert.equal(headingAndFence.reply, "Services\n\nWeb systems");
   assert.ok(!headingAndFence.reply.includes("###"));
   assert.ok(!headingAndFence.reply.includes("```"));
 
-  assert.equal(promptMod.parseAssistantOutput("[[projects: tabib]] [[contact]]"), null);
+  assert.equal(
+    promptMod.parseAssistantOutput("[[projects: tabib]] [[contact]]", "en"),
+    null
+  );
+});
+
+// 2b. Reply cleanup: live defects, slugs in prose, URLs, wa-platform, empty bullets
+test("parseAssistantOutput cleans the exact two live reply defects while preserving markers and URLs", () => {
+  // Live example 1: Arabic clinic answer with parenthesised raw slug + subdomain URL
+  const liveArabicRaw =
+    "• نظام إدارة عيادات (tabib) متاح للتجربة على https://tabib.muhammednasen.com/\n[[projects: tabib]]";
+  const liveArabic = promptMod.parseAssistantOutput(liveArabicRaw, "ar");
+  assert.ok(liveArabic);
+  assert.equal(
+    liveArabic.reply,
+    "• نظام إدارة عيادات متاح للتجربة على https://tabib.muhammednasen.com/"
+  );
+  assert.deepEqual(liveArabic.projects, ["tabib"]);
+  assert.equal(liveArabic.suggestContact, false);
+
+  // Live example 2: Turkish answer ending with trailing empty bullets
+  const liveTurkishRaw =
+    "... lütfen iletişim sayfasından bilgi alın. •  •";
+  const liveTurkish = promptMod.parseAssistantOutput(liveTurkishRaw, "tr");
+  assert.ok(liveTurkish);
+  assert.equal(liveTurkish.reply, "... lütfen iletişim sayfasından bilgi alın.");
+  assert.deepEqual(liveTurkish.projects, []);
+  assert.equal(liveTurkish.suggestContact, false);
+
+  // Live example 2 variant where stripped markers left trailing empty bullets
+  const liveTurkishWithMarkers = promptMod.parseAssistantOutput(
+    "... lütfen iletişim sayfasından bilgi alın. • [[projects: tabib]] • [[contact]]",
+    "tr"
+  );
+  assert.ok(liveTurkishWithMarkers);
+  assert.equal(
+    liveTurkishWithMarkers.reply,
+    "... lütfen iletişim sayfasından bilgi alın."
+  );
+  assert.deepEqual(liveTurkishWithMarkers.projects, ["tabib"]);
+  assert.equal(liveTurkishWithMarkers.suggestContact, true);
+});
+
+test("parseAssistantOutput localizes project slugs per locale, keeps wa-platform verbatim, and protects URLs/domains/markers", () => {
+  // Parenthesised slugs removed cleanly next to other text (ASCII, fullwidth, punctuation, slug: prefix)
+  const arParens = promptMod.parseAssistantOutput(
+    "طبيب (tabib)، وفيترين（vitrin）ودروس خالد (slug: khaled-lessons).",
+    "ar"
+  );
+  assert.ok(arParens);
+  assert.equal(arParens.reply, "طبيب، وفيترين ودروس خالد.");
+
+  // Simple parenthesised example
+  assert.equal(
+    promptMod.parseAssistantOutput("طبيب (tabib)", "ar")?.reply,
+    "طبيب"
+  );
+
+  // Standalone parenthesised slug with no surrounding text stays non-empty and localizes
+  assert.equal(
+    promptMod.parseAssistantOutput("(tabib)", "ar")?.reply,
+    "(طبيب)"
+  );
+
+  // Bare standalone slugs replaced with localized titles per locale (case-insensitive)
+  assert.equal(
+    promptMod.parseAssistantOutput(
+      "جرّب tabib أو VITRIN أو khaled-lessons مباشرة.",
+      "ar"
+    )?.reply,
+    "جرّب طبيب أو فيترين أو دروس خالد مباشرة."
+  );
+
+  assert.equal(
+    promptMod.parseAssistantOutput(
+      "Explore tabib, VITRIN, and khaled-lessons today.\n[[projects: tabib, vitrin, khaled-lessons]]",
+      "en"
+    )?.reply,
+    "Explore Tabib, Vitrin, and Khaled's Lessons today."
+  );
+
+  const trLocalized = promptMod.parseAssistantOutput(
+    "tabib, vitrin ve khaled-lessons projelerini inceleyebilirsiniz. Ayrıca vitrinde yeni ürünler var.\n[[projects: khaled-lessons]]",
+    "tr"
+  );
+  assert.ok(trLocalized);
+  assert.equal(
+    trLocalized.reply,
+    "Tabib, Vitrin ve Halid'in Dersleri projelerini inceleyebilirsiniz. Ayrıca vitrinde yeni ürünler var."
+  );
+  assert.deepEqual(trLocalized.projects, ["khaled-lessons"]);
+
+  // English/Turkish parenthesised raw slug removed, while valid localized title in parens is kept
+  assert.equal(
+    promptMod.parseAssistantOutput(
+      "Khaled's Lessons (khaled-lessons) and a clinic system (Tabib) plus Tabib (tabib).",
+      "en"
+    )?.reply,
+    "Khaled's Lessons and a clinic system (Tabib) plus Tabib."
+  );
+  assert.equal(
+    promptMod.parseAssistantOutput(
+      "Halid'in Dersleri (khaled-lessons) ve Tabib (tabib).",
+      "tr"
+    )?.reply,
+    "Halid'in Dersleri ve Tabib."
+  );
+
+  // wa-platform stays verbatim across all locales
+  for (const locale of ["ar", "en", "tr"]) {
+    const wa = promptMod.parseAssistantOutput(
+      "wa-platform (wa-platform)\n[[projects: wa-platform]]",
+      locale
+    );
+    assert.ok(wa);
+    assert.equal(wa.reply, "wa-platform (wa-platform)");
+    assert.deepEqual(wa.projects, ["wa-platform"]);
+  }
+
+  // URLs, bare domains, and site paths containing slugs stay untouched
+  const urlCheck = promptMod.parseAssistantOutput(
+    "جرّب tabib على https://tabib.muhammednasen.com/ أو tabib.muhammednasen.com أو /work/tabib.",
+    "ar"
+  );
+  assert.ok(urlCheck);
+  assert.equal(
+    urlCheck.reply,
+    "جرّب طبيب على https://tabib.muhammednasen.com/ أو tabib.muhammednasen.com أو /work/tabib."
+  );
+
+  // Direct cleanAssistantReply call must not alter slugs inside [[...]] markers
+  assert.equal(
+    promptMod.cleanAssistantReply("جرّب tabib [[projects: tabib]]", "ar"),
+    "جرّب طبيب [[projects: tabib]]"
+  );
+
+  // Hyphenated non-slug identifiers are not broken by word boundaries
+  assert.equal(
+    promptMod.parseAssistantOutput("Custom tabib-demo setup.", "ar")?.reply,
+    "Custom tabib-demo setup."
+  );
+});
+
+test("parseAssistantOutput removes empty bullets while keeping normal bullets and hyphens intact", () => {
+  // Empty-bullet-only lines of all bullet types removed; normal bullets preserved
+  const mixedBullets = promptMod.parseAssistantOutput(
+    [
+      "الخدمات:",
+      "• أنظمة ويب مخصصة   ",
+      "•",
+      "·  ·",
+      "- ",
+      "*",
+      "–",
+      "• أتمتة واتساب عبر wa-platform •  •",
+      "- خطة عمل end-to-end لعام 2025-2026 -",
+      "* متابعة لـ 10-20 مستخدماً *",
+      "· واجهة سريعة ·",
+      "– عرض تجريبي –",
+      "",
+      "",
+      "",
+      "تواصل معنا للمزيد. •  ",
+    ].join("\n"),
+    "ar"
+  );
+  assert.ok(mixedBullets);
+  assert.equal(
+    mixedBullets.reply,
+    [
+      "الخدمات:",
+      "• أنظمة ويب مخصصة",
+      "• أتمتة واتساب عبر wa-platform",
+      "- خطة عمل end-to-end لعام 2025-2026",
+      "* متابعة لـ 10-20 مستخدماً",
+      "· واجهة سريعة",
+      "– عرض تجريبي",
+      "",
+      "تواصل معنا للمزيد.",
+    ].join("\n")
+  );
+
+  // Inline normal bullets kept; trailing empty bullets dropped
+  assert.equal(
+    promptMod.parseAssistantOutput("• Item 1 • Item 2 •", "en")?.reply,
+    "• Item 1 • Item 2"
+  );
+
+  // Duplicate empty symbol bullets collapsed cleanly
+  assert.equal(
+    promptMod.parseAssistantOutput("•  • Item 1\nItem A •  • Item B", "en")?.reply,
+    "• Item 1\nItem A • Item B"
+  );
+
+  // Bullet-only remainder after stripping markers returns null
+  assert.equal(
+    promptMod.parseAssistantOutput("• [[projects: tabib]]\n• [[contact]]", "en"),
+    null
+  );
 });
 
 // 3. History budget
