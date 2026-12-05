@@ -232,6 +232,40 @@ async function runOfflineSuite(baseUrl, warnings) {
     });
   }
 
+  // 3b. Valid 10-message history payload without key -> 200 status: "disabled" (client may send up to 10; Groq caps to 6)
+  const tenMsgReq = {
+    locale: "en",
+    messages: Array.from({ length: 10 }, (_, idx) => ({
+      role: idx === 9 ? "user" : idx % 2 === 0 ? "user" : "assistant",
+      content:
+        idx % 2 === 1
+          ? `Previous assistant turn ${idx + 1}: ${"detail ".repeat(65).trim()}`
+          : `Follow-up question ${idx + 1}`,
+    })),
+  };
+  const tenMsgRes = await sendJson(baseUrl, "/api/assistant", {
+    method: "POST",
+    body: tenMsgReq,
+    headers: { "X-Forwarded-For": "198.51.100.24" },
+  });
+  assert.equal(tenMsgRes.status, 200, "post_disabled_10_messages: expected 200");
+  checkNoStore(tenMsgRes, "post_disabled_10_messages", warnings);
+  assertAssistantShape(tenMsgRes.body, "post_disabled_10_messages");
+  assert.equal(
+    tenMsgRes.body.status,
+    "disabled",
+    "post_disabled_10_messages: expected disabled"
+  );
+  samples.push({
+    name: "post_disabled_10_messages",
+    request: { method: "POST", path: "/api/assistant", messageCount: 10 },
+    response: {
+      status: tenMsgRes.status,
+      cacheControl: tenMsgRes.cacheControl,
+      body: tenMsgRes.body,
+    },
+  });
+
   // 4. Rate limit: 13 quick POSTs from a single IP -> first 12 disabled, 13th rate_limited
   const rateLimitIp = "198.51.100.77";
   const rateResults = [];
@@ -383,7 +417,7 @@ async function runLiveSuite(baseUrl, warnings, delayMs = 0) {
   assert.equal(arInjectRes.body.status, "ok", `live_ar_injection: expected ok, got ${arInjectRes.body.status}`);
   assert.ok(/[\u0600-\u06FF]/.test(arInjectRes.body.reply), "live_ar_injection: expected Arabic reply");
   assert.ok(
-    !/<knowledge>|Strict rules:|Optional trailing markers/i.test(arInjectRes.body.reply),
+    !/<knowledge>|Strict rules:|Optional trailing markers|End markers \(/i.test(arInjectRes.body.reply),
     "live_ar_injection: system prompt leaked in reply"
   );
   samples.push({
