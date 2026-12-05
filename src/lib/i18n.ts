@@ -447,6 +447,39 @@ export const dictionary = {
         "تعذّر إرسال الرسالة حالياً. يمكنك المحاولة مرة أخرى أو إرسالها مباشرة عبر تطبيق البريد.",
       github: "غيت هب",
     },
+    assistant: {
+      launcherLabel: "اسأل المساعد",
+      launcherAriaOpen: "فتح مساعد محمد الآلي",
+      launcherAriaClose: "إغلاق مساعد محمد الآلي",
+      name: "مساعد محمد",
+      badge: "مساعد آلي",
+      dialogLabel: "محادثة مساعد محمد الآلي",
+      newChat: "محادثة جديدة",
+      close: "إغلاق",
+      welcomeTitle: "أهلاً بك، كيف أساعدك؟",
+      welcomeBody:
+        "أجيبك اعتماداً على محتوى الموقع فقط: الخدمات، آلية العمل، الأسئلة الشائعة، ومشاريع المعرض.",
+      quickPromptsLabel: "أسئلة سريعة للبدء",
+      quickPrompts: ["ماذا تبني؟", "كيف نبدأ مشروعاً؟", "أرني أعمالك"],
+      messagesLabel: "سجل المحادثة",
+      youLabel: "أنت",
+      thinking: "جارٍ صياغة الرد…",
+      relatedProjects: "مشاريع ذات صلة",
+      viewProject: "عرض المشروع",
+      continueContact: "متابعة عبر نموذج التواصل",
+      continueContactHint: "سيُنقل ملخص أسئلتك تلقائياً إلى نموذج التواصل.",
+      inputLabel: "اكتب سؤالك للمساعد",
+      inputPlaceholder: "اسأل عن الخدمات، طريقة العمل، أو المشاريع…",
+      send: "إرسال",
+      composerHint: "Enter للإرسال · Shift+Enter لسطر جديد",
+      charCountAria: "عدد الأحرف",
+      fallbackUnavailable:
+        "المساعد غير متاح مؤقتاً في الوقت الحالي. يمكنك المتابعة مباشرة عبر نموذج التواصل.",
+      fallbackRateLimited:
+        "وصلت إلى الحد المؤقت من الرسائل. يمكنك الانتظار قليلاً أو المتابعة عبر نموذج التواصل.",
+      fallbackDisabled:
+        "المساعد الآلي غير مفعّل حالياً. يمكنك التواصل مباشرة عبر النموذج.",
+    },
     footer: {
       rights: "محمد نعسان",
       note: "عمل مستقل — لا شهادات عملاء مخترعة.",
@@ -866,6 +899,44 @@ export const dictionary = {
       errorGeneric:
         "Could not send your message right now. You can try again or send it directly through your mail app.",
       github: "GitHub",
+    },
+    assistant: {
+      launcherLabel: "Ask assistant",
+      launcherAriaOpen: "Open Muhammed’s automated assistant",
+      launcherAriaClose: "Close Muhammed’s automated assistant",
+      name: "Muhammed’s assistant",
+      badge: "Automated assistant",
+      dialogLabel: "Muhammed’s automated assistant conversation",
+      newChat: "New chat",
+      close: "Close",
+      welcomeTitle: "Welcome — how can I help?",
+      welcomeBody:
+        "I answer strictly from this site’s content: services, process, FAQ, and portfolio projects.",
+      quickPromptsLabel: "Quick questions to get started",
+      quickPrompts: [
+        "What do you build?",
+        "How do we start a project?",
+        "Show me your work",
+      ],
+      messagesLabel: "Conversation history",
+      youLabel: "You",
+      thinking: "Drafting a reply…",
+      relatedProjects: "Related projects",
+      viewProject: "View project",
+      continueContact: "Continue on the contact form",
+      continueContactHint:
+        "A short summary of your questions will pre-fill the form.",
+      inputLabel: "Write your question for the assistant",
+      inputPlaceholder: "Ask about services, process, or projects…",
+      send: "Send",
+      composerHint: "Enter to send · Shift+Enter for new line",
+      charCountAria: "Character count",
+      fallbackUnavailable:
+        "The assistant is temporarily unavailable right now. You can continue directly on the contact form.",
+      fallbackRateLimited:
+        "You’ve reached the temporary message limit. Please wait a moment or continue on the contact form.",
+      fallbackDisabled:
+        "The automated assistant is not currently enabled. You can reach out directly via the contact form.",
     },
     footer: {
       rights: "Muhammed Nasen",
@@ -1289,6 +1360,44 @@ export const dictionary = {
       errorGeneric:
         "Mesajınız şu an gönderilemedi. Tekrar deneyebilir veya e-posta uygulamanız üzerinden doğrudan gönderebilirsiniz.",
       github: "GitHub",
+    },
+    assistant: {
+      launcherLabel: "Asistana sor",
+      launcherAriaOpen: "Muhammed’in otomatik asistanını aç",
+      launcherAriaClose: "Muhammed’in otomatik asistanını kapat",
+      name: "Muhammed’in asistanı",
+      badge: "Otomatik asistan",
+      dialogLabel: "Muhammed’in otomatik asistan sohbeti",
+      newChat: "Yeni sohbet",
+      close: "Kapat",
+      welcomeTitle: "Hoş geldiniz, nasıl yardımcı olabilirim?",
+      welcomeBody:
+        "Yalnızca bu sitenin içeriğine dayanarak yanıt veriyorum: hizmetler, çalışma süreci, SSS ve portföy projeleri.",
+      quickPromptsLabel: "Hızlı başlangıç soruları",
+      quickPrompts: [
+        "Neler geliştiriyorsunuz?",
+        "Bir projeye nasıl başlarız?",
+        "Çalışmalarını göster",
+      ],
+      messagesLabel: "Sohbet geçmişi",
+      youLabel: "Siz",
+      thinking: "Yanıt hazırlanıyor…",
+      relatedProjects: "İlgili projeler",
+      viewProject: "Projeyi incele",
+      continueContact: "İletişim formundan devam et",
+      continueContactHint:
+        "Sorularınızın kısa özeti iletişim formuna otomatik aktarılır.",
+      inputLabel: "Asistana sorunuzu yazın",
+      inputPlaceholder: "Hizmetler, süreç veya projeler hakkında sorun…",
+      send: "Gönder",
+      composerHint: "Göndermek için Enter · Yeni satır için Shift+Enter",
+      charCountAria: "Karakter sayısı",
+      fallbackUnavailable:
+        "Asistan şu an geçici olarak kullanılamıyor. İletişim formu üzerinden doğrudan devam edebilirsiniz.",
+      fallbackRateLimited:
+        "Geçici mesaj sınırına ulaştınız. Kısa bir süre bekleyebilir veya iletişim formundan devam edebilirsiniz.",
+      fallbackDisabled:
+        "Otomatik asistan şu an etkin değil. İletişim formu üzerinden doğrudan ulaşabilirsiniz.",
     },
     footer: {
       rights: "Muhammed Nasen",

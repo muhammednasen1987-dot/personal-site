@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
@@ -9,6 +9,10 @@ import {
   Mail,
   Send,
 } from "lucide-react";
+import {
+  ASSISTANT_HANDOFF_EVENT,
+  ASSISTANT_HANDOFF_KEY,
+} from "@/components/assistant/types";
 import {
   EASE_OUT_EXPO,
   Magnetic,
@@ -20,6 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   CONTACT_LIMITS,
+  isProjectType,
   isValidEmail,
   PROJECT_TYPE_I18N_KEYS,
   PROJECT_TYPES,
@@ -63,6 +68,40 @@ export function ContactForm({
 
   const reduced = useMotionReduced();
   const submitting = status === "submitting";
+
+  useEffect(() => {
+    const consumeHandoff = () => {
+      try {
+        const raw = window.sessionStorage.getItem(ASSISTANT_HANDOFF_KEY);
+        if (!raw) return;
+        window.sessionStorage.removeItem(ASSISTANT_HANDOFF_KEY);
+        const parsed = JSON.parse(raw) as {
+          projectType?: unknown;
+          message?: unknown;
+        };
+        if (
+          typeof parsed?.message === "string" &&
+          parsed.message.trim().length > 0
+        ) {
+          setMessage(parsed.message.slice(0, CONTACT_LIMITS.messageMax));
+        }
+        if (
+          typeof parsed?.projectType === "string" &&
+          isProjectType(parsed.projectType)
+        ) {
+          setProjectType(parsed.projectType);
+        }
+      } catch {
+        // Ignore malformed or blocked sessionStorage
+      }
+    };
+
+    consumeHandoff();
+    window.addEventListener(ASSISTANT_HANDOFF_EVENT, consumeHandoff);
+    return () => {
+      window.removeEventListener(ASSISTANT_HANDOFF_EVENT, consumeHandoff);
+    };
+  }, []);
 
   function buildMailtoHref(): string {
     const typeLabel = projectType
