@@ -1,3 +1,7 @@
+import {
+  extractAssistantMarkers,
+  formatCanonicalMarkers,
+} from "@/lib/assistant/markers";
 import type { AssistantMessage } from "@/lib/assistant/types";
 
 export const DEFAULT_ASSISTANT_MODEL = "openai/gpt-oss-20b";
@@ -202,25 +206,11 @@ export function parseRateLimitWaitMs(
   return null;
 }
 
-const COMPLETE_MARKER_RE =
-  /\[\[\s*(?:projects?\s*:[^\]]*|contact(?:\s*:[^\]]*)?)\]\]/gi;
-const DANGLING_MARKER_RE = /\[\[[^\]]*$/;
 const SENTENCE_END_RE = /([.!?؟]["'”’»)\]]*)(?=\s|$)/g;
 
 export function trimToLastFullSentence(rawText: string): string | null {
-  const withoutDangling = rawText.replace(DANGLING_MARKER_RE, "").trim();
-  if (!withoutDangling) {
-    return null;
-  }
-
-  const markers: string[] = [];
-  const prose = withoutDangling
-    .replace(COMPLETE_MARKER_RE, (match) => {
-      markers.push(match.trim());
-      return "";
-    })
-    .replace(/[ \t]+\n/g, "\n")
-    .trim();
+  const extracted = extractAssistantMarkers(rawText);
+  const prose = extracted.text.replace(/[ \t]+\n/g, "\n").trim();
 
   if (!prose) {
     return null;
@@ -260,6 +250,11 @@ export function trimToLastFullSentence(rawText: string): string | null {
   if (!trimmedProse) {
     return null;
   }
+
+  const markers = formatCanonicalMarkers(
+    extracted.projects,
+    extracted.suggestContact
+  );
 
   return markers.length > 0
     ? `${trimmedProse}\n${markers.join("\n")}`

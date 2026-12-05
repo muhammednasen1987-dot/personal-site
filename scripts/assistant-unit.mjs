@@ -190,6 +190,161 @@ test("parseAssistantOutput extracts valid projects, contact flag, and strips mar
   );
 });
 
+// 2a. Tolerant, bounded marker parsing (malformed, unclosed, single-bracket, debris)
+test("parseAssistantOutput recovers malformed, unclosed, and single-bracket markers without swallowing prose", () => {
+  // Exact live Turkish repro: unclosed [[projects: wa-platform mid-sentence followed by prose and [[contact]]
+  const reproRaw =
+    "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi ve proje kapsamı için [[projects: wa-platform lütfen iletişime geçin.\n[[contact]]";
+  const repro = promptMod.parseAssistantOutput(reproRaw, "tr");
+  assert.ok(repro);
+  assert.equal(
+    repro.reply,
+    "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi ve proje kapsamı için lütfen iletişime geçin."
+  );
+  assert.deepEqual(repro.projects, ["wa-platform"]);
+  assert.equal(repro.suggestContact, true);
+
+  // Unclosed [[projects: mid-sentence with no subsequent ]] marker at all
+  const unclosedMidOnly = promptMod.parseAssistantOutput(
+    "Detaylı bilgi için [[projects: wa-platform lütfen iletişime geçin.",
+    "tr"
+  );
+  assert.ok(unclosedMidOnly);
+  assert.equal(
+    unclosedMidOnly.reply,
+    "Detaylı bilgi için lütfen iletişime geçin."
+  );
+  assert.deepEqual(unclosedMidOnly.projects, ["wa-platform"]);
+  assert.equal(unclosedMidOnly.suggestContact, false);
+
+  // Single closing bracket "]" and ")]" variants (case-insensitive slugs)
+  const singleClose = promptMod.parseAssistantOutput(
+    "Tabib ve Vitrin örneklerini inceleyebilirsiniz.\n[[projects: tabib, vitrin]",
+    "tr"
+  );
+  assert.ok(singleClose);
+  assert.equal(
+    singleClose.reply,
+    "Tabib ve Vitrin örneklerini inceleyebilirsiniz."
+  );
+  assert.deepEqual(singleClose.projects, ["tabib", "vitrin"]);
+  assert.equal(singleClose.suggestContact, false);
+
+  const parenBracketClose = promptMod.parseAssistantOutput(
+    "Explore both demos.\n[[PROJECTS: WA-PLATFORM, Tabib)]",
+    "en"
+  );
+  assert.ok(parenBracketClose);
+  assert.equal(parenBracketClose.reply, "Explore both demos.");
+  assert.deepEqual(parenBracketClose.projects, ["wa-platform", "tabib"]);
+  assert.equal(parenBracketClose.suggestContact, false);
+
+  // Unclosed [[projects: tabib at end of text extracts the valid slug cleanly
+  const unclosedAtEnd = promptMod.parseAssistantOutput(
+    "Tabib is a clinic management platform.\n[[projects: tabib",
+    "en"
+  );
+  assert.ok(unclosedAtEnd);
+  assert.equal(unclosedAtEnd.reply, "Tabib is a clinic management platform.");
+  assert.deepEqual(unclosedAtEnd.projects, ["tabib"]);
+  assert.equal(unclosedAtEnd.suggestContact, false);
+
+  // Mid-sentence [[contact]] and unclosed [[contact join surrounding prose with a single space
+  const midSentenceContact = promptMod.parseAssistantOutput(
+    "Detaylı bilgi için [[contact]] iletişime geçin.",
+    "tr"
+  );
+  assert.ok(midSentenceContact);
+  assert.equal(
+    midSentenceContact.reply,
+    "Detaylı bilgi için iletişime geçin."
+  );
+  assert.deepEqual(midSentenceContact.projects, []);
+  assert.equal(midSentenceContact.suggestContact, true);
+
+  const unclosedContactMid = promptMod.parseAssistantOutput(
+    "Detaylı bilgi için [[contact iletişime geçin.\n[[projects: tabib]]",
+    "tr"
+  );
+  assert.ok(unclosedContactMid);
+  assert.equal(
+    unclosedContactMid.reply,
+    "Detaylı bilgi için iletişime geçin."
+  );
+  assert.deepEqual(unclosedContactMid.projects, ["tabib"]);
+  assert.equal(unclosedContactMid.suggestContact, true);
+
+  // Single-bracket marker variants: [projects: tabib] and [contact]
+  const singleBracket = promptMod.parseAssistantOutput(
+    "Tabib klinik yönetimi için hazırlanmıştır.\n[projects: tabib]\n[contact]",
+    "tr"
+  );
+  assert.ok(singleBracket);
+  assert.equal(
+    singleBracket.reply,
+    "Tabib klinik yönetimi için hazırlanmıştır."
+  );
+  assert.deepEqual(singleBracket.projects, ["tabib"]);
+  assert.equal(singleBracket.suggestContact, true);
+
+  const singleBracketFalse = promptMod.parseAssistantOutput(
+    "Check wa-platform.\n[project: wa-platform]\n[contact: false]",
+    "en"
+  );
+  assert.ok(singleBracketFalse);
+  assert.equal(singleBracketFalse.reply, "Check wa-platform.");
+  assert.deepEqual(singleBracketFalse.projects, ["wa-platform"]);
+  assert.equal(singleBracketFalse.suggestContact, false);
+
+  // Two complete markers on separate lines (existing behaviour)
+  const twoComplete = promptMod.parseAssistantOutput(
+    "Tabib is a clinic demo.\n[[projects: tabib, vitrin]]\n[[contact]]",
+    "en"
+  );
+  assert.ok(twoComplete);
+  assert.equal(twoComplete.reply, "Tabib is a clinic demo.");
+  assert.deepEqual(twoComplete.projects, ["tabib", "vitrin"]);
+  assert.equal(twoComplete.suggestContact, true);
+
+  // Normal prose with single brackets stays untouched; Markdown [Contact](/contact) still works
+  const proseBrackets = promptMod.parseAssistantOutput(
+    "Detaylı bilgi için [iletişim sayfası] üzerinden ulaşabilir veya [contact sayfası] ile [projects listesi] bölümlerini inceleyebilirsiniz.\n[[contact]]",
+    "tr"
+  );
+  assert.ok(proseBrackets);
+  assert.equal(
+    proseBrackets.reply,
+    "Detaylı bilgi için [iletişim sayfası] üzerinden ulaşabilir veya [contact sayfası] ile [projects listesi] bölümlerini inceleyebilirsiniz."
+  );
+  assert.deepEqual(proseBrackets.projects, []);
+  assert.equal(proseBrackets.suggestContact, true);
+
+  const markdownContactLink = promptMod.parseAssistantOutput(
+    "Use [Contact](/contact) to send your project scope.\n[[contact]]",
+    "en"
+  );
+  assert.ok(markdownContactLink);
+  assert.equal(
+    markdownContactLink.reply,
+    "Use Contact: /contact to send your project scope."
+  );
+  assert.equal(markdownContactLink.suggestContact, true);
+
+  // Leftover [[ / ]] debris removed while keeping prose, and maxProjects cap drops extra slugs without leaking them
+  const debrisAndCap = promptMod.parseAssistantOutput(
+    "Detaylı bilgi için [[lütfen iletişime geçin.]] [[projects: tabib, vitrin]] [[projects: wa-platform, khaled-lessons teşekkürler.",
+    "tr"
+  );
+  assert.ok(debrisAndCap);
+  assert.equal(
+    debrisAndCap.reply,
+    "Detaylı bilgi için lütfen iletişime geçin. teşekkürler."
+  );
+  assert.deepEqual(debrisAndCap.projects, ["tabib", "vitrin", "wa-platform"]);
+  assert.ok(!debrisAndCap.reply.includes("[["));
+  assert.ok(!debrisAndCap.reply.includes("]]"));
+});
+
 // 2b. Reply cleanup: live defects, slugs in prose, URLs, wa-platform, empty bullets
 test("parseAssistantOutput cleans the exact two live reply defects while preserving markers and URLs", () => {
   // Live example 1: Arabic clinic answer with parenthesised raw slug + subdomain URL
@@ -592,6 +747,31 @@ test("trimToLastFullSentence trims truncated prose cleanly across EN/AR/URLs/mar
 
   // Dangling-only content returns null (treated as retryable length_empty)
   assert.equal(groqMod.trimToLastFullSentence("[[projects: tab"), null);
+
+  // Unclosed marker in the middle of prose must not swallow following sentences
+  const midUnclosedRepro =
+    "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi ve proje kapsamı için [[projects: wa-platform lütfen iletişime geçin.\n[[contact]]";
+  const trimmedRepro = groqMod.trimToLastFullSentence(midUnclosedRepro);
+  assert.equal(
+    trimmedRepro,
+    "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi ve proje kapsamı için lütfen iletişime geçin.\n[[projects: wa-platform]]\n[[contact]]"
+  );
+  const parsedAfterTrim = promptMod.parseAssistantOutput(trimmedRepro, "tr");
+  assert.ok(parsedAfterTrim);
+  assert.equal(
+    parsedAfterTrim.reply,
+    "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi ve proje kapsamı için lütfen iletişime geçin."
+  );
+  assert.deepEqual(parsedAfterTrim.projects, ["wa-platform"]);
+  assert.equal(parsedAfterTrim.suggestContact, true);
+
+  // Unclosed marker in the middle followed by a truncated trailing fragment
+  assert.equal(
+    groqMod.trimToLastFullSentence(
+      "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi için [[projects: wa-platform lütfen iletişime geçin. Ayrıca ekstra"
+    ),
+    "WhatsApp otomasyonu için wa-platform çözümümüz mevcut. Detaylı bilgi için lütfen iletişime geçin.\n[[projects: wa-platform]]"
+  );
 });
 
 // 5. Duration & 429 wait parsing

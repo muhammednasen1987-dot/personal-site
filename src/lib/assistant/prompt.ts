@@ -3,8 +3,11 @@ import { getProjects, type Project } from "@/lib/projects";
 import {
   getKnowledgeBlock,
   getValidProjectSlugList,
-  VALID_PROJECT_SLUGS,
 } from "@/lib/assistant/knowledge";
+import {
+  BOUNDED_DOUBLE_BRACKET_PATTERN,
+  extractAssistantMarkers,
+} from "@/lib/assistant/markers";
 import { ASSISTANT_LIMITS, type AssistantStatus } from "@/lib/assistant/types";
 
 type FallbackStatus = Exclude<AssistantStatus, "ok">;
@@ -71,11 +74,6 @@ export type ParsedAssistantOutput = {
   suggestContact: boolean;
 };
 
-const PROJECTS_MARKER_RE = /\[\[\s*projects?\s*:\s*([^\]]*)\]\]/gi;
-const CONTACT_MARKER_RE = /\[\[\s*contact(?:\s*:\s*([^\]]*))?\s*\]\]/gi;
-const ANY_MARKER_RE = /\[\[[^\]]*\]\]/g;
-const DANGLING_MARKER_RE = /\[\[[^\]]*$/;
-
 const VERBATIM_PROJECT_SLUGS = new Set<string>(["wa-platform"]);
 
 type ProjectSlugRule = {
@@ -121,8 +119,8 @@ const LETTER_OR_DIGIT_RE = new RegExp("[\\p{L}\\p{N}]", "u");
 
 const PROTECTED_SPAN_RE = new RegExp(
   [
-    // Assistant markers like [[projects: tabib]] or [[contact]]
-    "\\[\\[[^\\]]*\\]\\]",
+    // Assistant markers like [[projects: tabib]] or [[contact]] (bounded)
+    BOUNDED_DOUBLE_BRACKET_PATTERN,
     // Full HTTP(S) URLs
     "[Hh][Tt][Tt][Pp][Ss]?:\\/\\/[^\\s<>\\])）•·`]+",
     // mailto: URIs
@@ -483,49 +481,8 @@ export function parseAssistantOutput(
   rawText: string,
   locale: Locale
 ): ParsedAssistantOutput | null {
-  const projects: string[] = [];
-  const seenSlugs = new Set<string>();
-  let suggestContact = false;
-
-  for (const match of rawText.matchAll(PROJECTS_MARKER_RE)) {
-    const rawList = match[1] ?? "";
-    const candidates = rawList.split(/[,\s;|]+/);
-    for (const candidate of candidates) {
-      const cleaned = candidate
-        .trim()
-        .toLowerCase()
-        .replace(/^['"`(]+|['"`).]+$/g, "");
-      if (
-        cleaned &&
-        VALID_PROJECT_SLUGS.has(cleaned) &&
-        !seenSlugs.has(cleaned)
-      ) {
-        seenSlugs.add(cleaned);
-        projects.push(cleaned);
-        if (projects.length >= ASSISTANT_LIMITS.maxProjects) {
-          break;
-        }
-      }
-    }
-    if (projects.length >= ASSISTANT_LIMITS.maxProjects) {
-      break;
-    }
-  }
-
-  for (const match of rawText.matchAll(CONTACT_MARKER_RE)) {
-    const value = (match[1] ?? "").trim().toLowerCase();
-    if (!value || value === "true" || value === "yes" || value === "1") {
-      suggestContact = true;
-    }
-  }
-
-  const stripped = rawText
-    .replace(PROJECTS_MARKER_RE, "")
-    .replace(CONTACT_MARKER_RE, "")
-    .replace(ANY_MARKER_RE, "")
-    .replace(DANGLING_MARKER_RE, "");
-
-  const reply = cleanAssistantReply(stripped, locale);
+  const { text, projects, suggestContact } = extractAssistantMarkers(rawText);
+  const reply = cleanAssistantReply(text, locale);
 
   if (!reply) {
     return null;
