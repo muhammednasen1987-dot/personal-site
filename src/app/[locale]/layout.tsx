@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
 import { DocumentAttrs } from "@/components/document-attrs";
 import { MotionProvider, ScrollProgress } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <SiteHeader locale={locale} copy={copy} />
       <main className="flex-1">{children}</main>
       <SiteFooter locale={locale} copy={copy} />
+      <AssistantLauncher locale={locale} copy={copy.assistant} />
     </MotionProvider>
   );
 }
