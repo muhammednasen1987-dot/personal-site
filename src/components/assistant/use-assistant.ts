@@ -269,23 +269,7 @@ export function useAssistant({
     };
   }, []);
 
-  // Restore session conversation after hydration
-  useEffect(() => {
-    try {
-      const stored = parseStoredMessages(
-        window.sessionStorage.getItem(ASSISTANT_HISTORY_KEY)
-      );
-      if (stored.length > 0) {
-        setMessages(stored);
-      }
-    } catch {
-      // Ignore blocked sessionStorage
-    } finally {
-      hydratedRef.current = true;
-    }
-  }, []);
-
-  // Persist conversation for this browser tab
+  // Persist conversation for this browser tab (declared before restore so mount doesn't clear stored history)
   useEffect(() => {
     if (!hydratedRef.current) return;
     try {
@@ -301,6 +285,26 @@ export function useAssistant({
       // Ignore quota or privacy-mode storage errors
     }
   }, [messages]);
+
+  // Restore session conversation after hydration
+  useEffect(() => {
+    try {
+      const stored = parseStoredMessages(
+        window.sessionStorage.getItem(ASSISTANT_HISTORY_KEY)
+      );
+      if (stored.length > 0) {
+        setMessages(stored);
+      }
+    } catch {
+      // Ignore blocked sessionStorage
+    } finally {
+      hydratedRef.current = true;
+    }
+
+    return () => {
+      hydratedRef.current = false;
+    };
+  }, []);
 
   // Abort any pending POST on unmount
   useEffect(() => {

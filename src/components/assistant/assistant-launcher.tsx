@@ -5,7 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { EASE_OUT_EXPO, useMotionReduced } from "@/components/motion";
-import { localePath, type Dictionary, type Locale } from "@/lib/i18n";
+import {
+  currentPath,
+  localePath,
+  type Dictionary,
+  type Locale,
+} from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { AssistantPanel } from "./assistant-panel";
 import {
@@ -134,7 +139,7 @@ export function AssistantLauncher({
       saveContactHandoff(payload);
       setOpen(false);
       const contactHref = localePath(locale, "/contact");
-      if (pathname !== contactHref) {
+      if (currentPath(pathname) !== "/contact") {
         router.push(contactHref);
       }
     },

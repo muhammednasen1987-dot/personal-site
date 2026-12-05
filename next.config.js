@@ -44,7 +44,7 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: STATIC_CACHE_CONTROL }],
       },
       {
-        source: "/((?!_next/static).*)",
+        source: "/((?!_next/static|api/).*)",
         headers: [{ key: "Cache-Control", value: HTML_CACHE_CONTROL }],
       },
     ];
