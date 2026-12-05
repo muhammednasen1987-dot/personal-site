@@ -1,11 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Alexandria,
-  IBM_Plex_Mono,
-  IBM_Plex_Sans_Arabic,
-  Inter,
-  Space_Grotesk,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { defaultLocale, dictionary, locales } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { THEME_COLORS, THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -15,39 +9,175 @@ import "./globals.css";
 // shortens HTML Cache-Control; Hostinger's CDN was pinning stale documents.
 export const revalidate = 60;
 
-const alexandria = Alexandria({
-  subsets: ["arabic", "latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+// Self-hosted WOFF2 fonts (originally from Google Fonts, SIL OFL 1.1) so builds
+// never depend on build-time network fetches to Google Fonts.
+// Subset ordering matches Google Fonts CSS (arabic -> latin-ext -> latin): CSS
+// font matching searches matching @font-face rules in reverse declaration order,
+// so placing `latin` last guarantees `latin` glyphs win on shared base codepoints
+// and `latin-ext` / `arabic` resolve whenever needed.
+const alexandria = localFont({
+  src: [
+    {
+      path: "./fonts/alexandria/alexandria-arabic.woff2",
+      weight: "500 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/alexandria/alexandria-latin-ext.woff2",
+      weight: "500 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/alexandria/alexandria-latin.woff2",
+      weight: "500 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-alexandria",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const ibmArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+const ibmArabic = localFont({
+  src: [
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-arabic.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-ext.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-500-arabic.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-500-latin-ext.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-500-latin.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-600-arabic.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-600-latin-ext.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-600-latin.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-700-arabic.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-700-latin-ext.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-700-latin.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-ibm-arabic",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+const spaceGrotesk = localFont({
+  src: [
+    {
+      path: "./fonts/space-grotesk/space-grotesk-latin-ext.woff2",
+      weight: "500 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/space-grotesk/space-grotesk-latin.woff2",
+      weight: "500 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-space-grotesk",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: [
+    {
+      path: "./fonts/inter/inter-latin-ext.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/inter/inter-latin.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-inter",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const ibmMono = IBM_Plex_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+const ibmMono = localFont({
+  src: [
+    {
+      path: "./fonts/ibm-plex-mono/ibm-plex-mono-400-latin-ext.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-mono/ibm-plex-mono-400-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-mono/ibm-plex-mono-500-latin-ext.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-mono/ibm-plex-mono-500-latin.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-mono/ibm-plex-mono-600-latin-ext.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-mono/ibm-plex-mono-600-latin.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   variable: "--font-ibm-mono",
   display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
 const defaultCopy = dictionary[defaultLocale];
