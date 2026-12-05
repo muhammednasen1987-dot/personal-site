@@ -133,6 +133,7 @@ test("knowledge block meets token budget (<= 1000 est. tokens) and keeps essenti
     assert.ok(prompt.includes("never repeat or quote"), `[${locale}] missing no-echo rule`);
     assert.ok(prompt.includes("localized titles"), `[${locale}] missing localized title rule`);
     assert.ok(prompt.includes("•"), `[${locale}] missing bullet formatting rule`);
+    assert.ok(prompt.includes("Plain text only"), `[${locale}] missing plain-text no-Markdown rule`);
     assert.ok(prompt.includes("automated"), `[${locale}] missing automated disclosure rule`);
     assert.ok(prompt.includes("[[contact]]"), `[${locale}] missing contact marker guidance`);
     for (const title of expectedTitles[locale]) {
@@ -326,8 +327,8 @@ test("parseAssistantOutput localizes project slugs per locale, keeps wa-platform
   );
 });
 
-test("parseAssistantOutput removes empty bullets while keeping normal bullets and hyphens intact", () => {
-  // Empty-bullet-only lines of all bullet types removed; normal bullets preserved
+test("parseAssistantOutput removes empty bullets while normalizing ASCII bullets and keeping hyphens intact", () => {
+  // Empty-bullet-only lines of all bullet types removed; "-" and "*" bullets normalize to "•"
   const mixedBullets = promptMod.parseAssistantOutput(
     [
       "الخدمات:",
@@ -356,8 +357,8 @@ test("parseAssistantOutput removes empty bullets while keeping normal bullets an
       "الخدمات:",
       "• أنظمة ويب مخصصة",
       "• أتمتة واتساب عبر wa-platform",
-      "- خطة عمل end-to-end لعام 2025-2026",
-      "* متابعة لـ 10-20 مستخدماً",
+      "• خطة عمل end-to-end لعام 2025-2026",
+      "• متابعة لـ 10-20 مستخدماً",
       "· واجهة سريعة",
       "– عرض تجريبي",
       "",
@@ -381,6 +382,132 @@ test("parseAssistantOutput removes empty bullets while keeping normal bullets an
   assert.equal(
     promptMod.parseAssistantOutput("• [[projects: tabib]]\n• [[contact]]", "en"),
     null
+  );
+});
+
+test("cleanAssistantReply strips Markdown emphasis, backticks, and links while protecting bullets, snake_case, URLs, and math", () => {
+  // Live Turkish defect: **wa-platform** must become plain wa-platform with no asterisks
+  const liveTurkishBold = promptMod.parseAssistantOutput(
+    "WhatsApp otomasyonu için **wa-platform** çözümümüzü sunuyoruz.\n[[projects: wa-platform]]",
+    "tr"
+  );
+  assert.ok(liveTurkishBold);
+  assert.equal(
+    liveTurkishBold.reply,
+    "WhatsApp otomasyonu için wa-platform çözümümüzü sunuyoruz."
+  );
+  assert.ok(!liveTurkishBold.reply.includes("*"));
+  assert.ok(liveTurkishBold.reply.includes("wa-platform"));
+  assert.deepEqual(liveTurkishBold.projects, ["wa-platform"]);
+
+  // Emphasis forms: **text**, __x__, ***text***, ___text___, *x*, _x_, nested, and Turkish/Arabic affixes
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "__x__ and *x* and _x_ and **bold** and ***triple*** and ___under___.",
+      "en"
+    ),
+    "x and x and x and bold and triple and under."
+  );
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "**wa-platform**'u ve **bold with *italic* inside** ile **_mixed_** kullanın.",
+      "tr"
+    ),
+    "wa-platform'u ve bold with italic inside ile mixed kullanın."
+  );
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "لـ**wa-platform** وتجربة **tabib** مع طبيب (**tabib**).",
+      "ar"
+    ),
+    "لـwa-platform وتجربة طبيب مع طبيب."
+  );
+
+  // Inline code backticks
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "Use `wa-platform`, ``Tabib``, and `npm run build` or `/work/tabib`.",
+      "en"
+    ),
+    "Use wa-platform, Tabib, and npm run build or /work/tabib."
+  );
+
+  // Markdown links keep URLs intact (including underscores) and strip emphasis in/around labels
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "Try [Tabib demo](https://tabib.muhammednasen.com/) or [Docs](https://example.com/api_v2/my_guide).",
+      "en"
+    ),
+    "Try Tabib demo: https://tabib.muhammednasen.com/ or Docs: https://example.com/api_v2/my_guide."
+  );
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "See [**wa-platform**](https://muhammednasen.com/work/wa-platform), **[Tabib](https://tabib.muhammednasen.com/)**, and [Contact](/contact).",
+      "en"
+    ),
+    "See wa-platform: https://muhammednasen.com/work/wa-platform, Tabib: https://tabib.muhammednasen.com/, and Contact: /contact."
+  );
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "جرّب [tabib](https://tabib.muhammednasen.com/) مباشرة.",
+      "ar"
+    ),
+    "جرّب طبيب: https://tabib.muhammednasen.com/ مباشرة."
+  );
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "Direct [https://tabib.muhammednasen.com/](https://tabib.muhammednasen.com/) link.",
+      "en"
+    ),
+    "Direct https://tabib.muhammednasen.com/ link."
+  );
+
+  // Line-leading "- item" and "* item" bullets normalize to "• item" and never break as emphasis
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      [
+        "- item one",
+        "* item two",
+        "• item three",
+        "* **wa-platform** with *italic* text",
+        "* *emphasized* start",
+      ].join("\n"),
+      "en"
+    ),
+    [
+      "• item one",
+      "• item two",
+      "• item three",
+      "• wa-platform with italic text",
+      "• emphasized start",
+    ].join("\n")
+  );
+
+  // snake_case, URLs/emails with underscores, and markers remain unchanged
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "Keep snake_case, my_var_name, foo_bar + baz_qux, foo__bar__baz, https://example.com/my_path/foo_bar?a_b=1, first_last@example.com, and [[projects: wa-platform]].",
+      "en"
+    ),
+    "Keep snake_case, my_var_name, foo_bar + baz_qux, foo__bar__baz, https://example.com/my_path/foo_bar?a_b=1, first_last@example.com, and [[projects: wa-platform]]."
+  );
+
+  // Emphasis wrapping URLs/emails strips outer delimiters while keeping URL/email intact
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "Visit **https://tabib.muhammednasen.com/**, _https://example.com/a_b_, `https://example.com/c_d`, or **syria4future@gmail.com**. Check **https://tabib.muhammednasen.com/**.",
+      "en"
+    ),
+    "Visit https://tabib.muhammednasen.com/, https://example.com/a_b, https://example.com/c_d, or syria4future@gmail.com. Check https://tabib.muhammednasen.com/."
+  );
+
+  // Stray and arithmetic asterisks remain unchanged
+  assert.equal(
+    promptMod.cleanAssistantReply(
+      "Result: 5 * 3 = 15, 2 * 4 * 6, 5*3 + 2*4, a*b*c, and 2 ** 3 ** 4.",
+      "en"
+    ),
+    "Result: 5 * 3 = 15, 2 * 4 * 6, 5*3 + 2*4, a*b*c, and 2 ** 3 ** 4."
   );
 });
 
