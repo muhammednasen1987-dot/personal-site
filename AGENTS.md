@@ -40,7 +40,7 @@ Hostinger builds and serves this Next.js app on Linux images with older glibc (`
 
 ## 5. Design System (Direction B — Tech / Product)
 
-- **Typography** (`next/font/google` in `src/app/layout.tsx`, mapped by `html[lang]` in `src/app/globals.css`):
+- **Typography** (self-hosted WOFF2 fonts under `src/app/fonts/` loaded via `next/font/local` in `src/app/layout.tsx`, mapped by `html[lang]` in `src/app/globals.css`):
   - **Arabic**: headings `Alexandria`, body `IBM Plex Sans Arabic` (`arabic`, `latin`, `latin-ext`).
   - **English / Turkish**: headings `Space Grotesk`, body `Inter` (`latin`, `latin-ext`).
   - **Monospace**: `IBM Plex Mono` (`latin`, `latin-ext`) for product names, indices, and technical metadata.
