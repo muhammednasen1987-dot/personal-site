@@ -558,7 +558,7 @@ export const projects: readonly Project[] = [
     browserLabel: "vitrin · demo",
     images: {
       cover: {
-        src: "/work/vitrin/shop.webp",
+        src: "/work/vitrin/shop-dark.webp",
         width: 1440,
         height: 900,
         device: "desktop",
@@ -573,7 +573,7 @@ export const projects: readonly Project[] = [
           tr: "Mağaza kataloğu — arama, stok/indirim filtreleri, fiyat sıralaması, ikinci fotoğraf ön izlemesi ve hızlı ekleme düğmesi.",
         },
       },
-      ogImage: "/work/vitrin/shop.webp",
+      ogImage: "/work/vitrin/shop-dark.webp",
       coverAlt: {
         ar: "واجهة متجر فيترين الإلكتروني متعدد اللغات مع شبكة المنتجات والبحث والفلاتر",
         en: "Vitrin multilingual online storefront showing the product catalog grid, search, and filters",
@@ -581,7 +581,7 @@ export const projects: readonly Project[] = [
       },
       gallery: [
         {
-          src: "/work/vitrin/shop.webp",
+          src: "/work/vitrin/shop-dark.webp",
           width: 1440,
           height: 900,
           device: "desktop",
@@ -597,7 +597,7 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          src: "/work/vitrin/search.webp",
+          src: "/work/vitrin/search-dark.webp",
           width: 1440,
           height: 900,
           device: "desktop",
@@ -613,7 +613,7 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          src: "/work/vitrin/product.webp",
+          src: "/work/vitrin/product-dark.webp",
           width: 1440,
           height: 900,
           device: "desktop",
@@ -629,7 +629,7 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          src: "/work/vitrin/cart.webp",
+          src: "/work/vitrin/cart-dark.webp",
           width: 1440,
           height: 900,
           device: "desktop",
@@ -645,7 +645,7 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          src: "/work/vitrin/assistant.webp",
+          src: "/work/vitrin/assistant-dark.webp",
           width: 1440,
           height: 900,
           device: "desktop",
@@ -661,7 +661,7 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          src: "/work/vitrin/mobile-product.webp",
+          src: "/work/vitrin/mobile-product-dark.webp",
           width: 780,
           height: 1688,
           device: "mobile",
@@ -677,7 +677,7 @@ export const projects: readonly Project[] = [
           },
         },
         {
-          src: "/work/vitrin/mobile-cart.webp",
+          src: "/work/vitrin/mobile-cart-dark.webp",
           width: 780,
           height: 1688,
           device: "mobile",
