@@ -105,7 +105,7 @@ export const dictionary = {
       headlineStaticAfter: "للشركات والفرق",
       techMarqueeLabel: "التقنيات المستخدمة في المشاريع",
       showcaseAriaLabel:
-        "معاينة مرئية لمشاريع حقيقية: نظام طبيب، بوابة wa-platform، وتطبيق دروس خالد",
+        "معاينة مرئية للمشاريع: نظام طبيب، متجر فيترين، وقائمة طعام QR التجريبية",
       lead: "مطوّر مستقل أعمل من إسطنبول على تحويل العمليات اليدوية إلى برمجيات واضحة يعتمد عليها فريقك كل يوم — من لوحات الإدارة المخصّصة إلى تكاملات واتساب وأدوات الذكاء الاصطناعي، بتواصل مباشر ونطاق عمل واضح.",
       primary: "ابدأ مشروعك",
       secondary: "تصفّح الأعمال",
@@ -553,7 +553,7 @@ export const dictionary = {
       headlineStaticAfter: "for businesses and teams",
       techMarqueeLabel: "Technologies used across projects",
       showcaseAriaLabel:
-        "Visual preview of real projects: Tabib clinic platform, wa-platform gateway, and Khaled's Lessons",
+        "Visual preview of projects: Tabib clinic platform, Vitrin store, and the QR restaurant menu demo",
       lead: "I’m an independent developer in Istanbul turning manual daily operations into reliable software — from custom dashboards and clinic platforms to WhatsApp integrations and practical AI tools, with direct communication and clear scope.",
       primary: "Start a project",
       secondary: "View work",
@@ -1012,7 +1012,7 @@ export const dictionary = {
       headlineStaticAfter: "",
       techMarqueeLabel: "Projelerde kullanılan teknolojiler",
       showcaseAriaLabel:
-        "Gerçek projelerden görsel ön izleme: Tabib klinik sistemi, wa-platform ağ geçidi ve Halid'in Dersleri",
+        "Projelerden görsel ön izleme: Tabib klinik sistemi, Vitrin mağazası ve QR restoran menüsü demosu",
       lead: "İstanbul’da bağımsız çalışan bir geliştirici olarak günlük manuel işleri güvenilir yazılımlara dönüştürüyorum — klinik ve yönetim panellerinden WhatsApp entegrasyonlarına ve pratik yapay zeka araçlarına kadar, doğrudan iletişim ve net kapsamla.",
       primary: "Projeni başlat",
       secondary: "Çalışmaları incele",

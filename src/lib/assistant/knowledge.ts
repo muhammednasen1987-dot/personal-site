@@ -57,6 +57,16 @@ const CONDENSED_FAQ: Record<Locale, readonly string[]> = {
 };
 
 const SHORT_DEMO_NOTES: Record<string, Record<Locale, string>> = {
+  "qr-menu": {
+    ar: "قائمة ومطاعم وطلبات تجريبية؛ بيانات محلية وصور مولّدة بالذكاء الاصطناعي، بلا خادم",
+    en: "Fictional restaurant and order data, browser storage, AI-generated images, no backend",
+    tr: "Kurgusal restoran ve sipariş verileri, tarayıcı kaydı, yapay zekâ görselleri, sunucu yok",
+  },
+  "dar-syria": {
+    ar: "عقارات تجريبية غير حقيقية وصور مولّدة بالذكاء الاصطناعي؛ بلا خادم",
+    en: "Fictional property listings, AI-generated images, no backend",
+    tr: "Kurgusal emlak ilanları, yapay zekâ görselleri, sunucu yok",
+  },
   tabib: {
     ar: "تجريبي عام ببيانات وهمية وحسابات جاهزة، يُصفَّر يومياً",
     en: "Public demo, fake data & shared login, resets daily",

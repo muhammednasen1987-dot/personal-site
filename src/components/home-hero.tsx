@@ -50,15 +50,14 @@ export function HomeHero({
   copy: Dictionary;
 }) {
   const tabib = getProjectBySlug("tabib");
-  const khaled = getProjectBySlug("khaled-lessons");
-  const waPlatform = getProjectBySlug("wa-platform");
+  const restaurant = getProjectBySlug("qr-menu");
+  const vitrin = getProjectBySlug("vitrin");
 
-  const khaledMobile =
-    khaled?.images.gallery.find((img) => img.device === "mobile") ??
-    khaled?.images.cover;
+  const restaurantMobile =
+    restaurant?.images.gallery.find((img) => img.src.endsWith("mobile-menu.webp"));
 
   const hasShowcase = Boolean(
-    tabib?.images.cover && khaled && khaledMobile && waPlatform
+    tabib?.images.cover && restaurant && restaurantMobile && vitrin?.images.cover
   );
 
   return (
@@ -214,12 +213,11 @@ export function HomeHero({
           </div>
 
           {/* End column: floating 3D stack of real project visuals */}
-          {hasShowcase && tabib?.images.cover && khaled && khaledMobile && waPlatform ? (
+          {hasShowcase && tabib?.images.cover && restaurant && restaurantMobile && vitrin?.images.cover ? (
             <HomeHeroShowcase
               dir={copy.dir}
               ariaLabel={copy.home.showcaseAriaLabel}
               caseStudyLabel={copy.work.caseStudy}
-              waCoverCopy={copy.work.waCover}
               tabib={{
                 title: tabib.title[locale],
                 browserLabel: tabib.browserLabel,
@@ -227,17 +225,18 @@ export function HomeHero({
                 coverAlt: tabib.images.cover.alt[locale],
                 href: localePath(locale, `/work/${tabib.slug}`),
               }}
-              khaled={{
-                title: khaled.title[locale],
-                mobileSrc: khaledMobile.src,
-                mobileAlt: khaledMobile.alt[locale],
-                href: localePath(locale, `/work/${khaled.slug}`),
+              restaurant={{
+                title: restaurant.title[locale],
+                mobileSrc: restaurantMobile.src,
+                mobileAlt: restaurantMobile.alt[locale],
+                href: localePath(locale, `/work/${restaurant.slug}`),
               }}
-              waPlatform={{
-                title: waPlatform.title[locale],
-                browserLabel: waPlatform.browserLabel,
-                coverAlt: waPlatform.images.coverAlt[locale],
-                href: localePath(locale, `/work/${waPlatform.slug}`),
+              vitrin={{
+                title: vitrin.title[locale],
+                browserLabel: vitrin.browserLabel,
+                coverSrc: vitrin.images.cover.src,
+                coverAlt: vitrin.images.cover.alt[locale],
+                href: localePath(locale, `/work/${vitrin.slug}`),
               }}
             />
           ) : null}

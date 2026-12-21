@@ -10,15 +10,12 @@ import {
   useFinePointer,
   useMotionReduced,
 } from "@/components/motion";
-import { WaPlatformCover } from "@/components/wa-platform-cover";
-import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export type HeroShowcaseProps = {
   dir: "rtl" | "ltr";
   ariaLabel: string;
   caseStudyLabel: string;
-  waCoverCopy: Dictionary["work"]["waCover"];
   tabib: {
     title: string;
     browserLabel: string;
@@ -26,15 +23,16 @@ export type HeroShowcaseProps = {
     coverAlt: string;
     href: string;
   };
-  khaled: {
+  restaurant: {
     title: string;
     mobileSrc: string;
     mobileAlt: string;
     href: string;
   };
-  waPlatform: {
+  vitrin: {
     title: string;
     browserLabel: string;
+    coverSrc: string;
     coverAlt: string;
     href: string;
   };
@@ -44,10 +42,9 @@ export function HomeHeroShowcase({
   dir,
   ariaLabel,
   caseStudyLabel,
-  waCoverCopy,
   tabib,
-  khaled,
-  waPlatform,
+  restaurant,
+  vitrin,
 }: HeroShowcaseProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const finePointer = useFinePointer();
@@ -167,7 +164,7 @@ export function HomeHeroShowcase({
             </div>
           </motion.div>
 
-          {/* Card 2 (Bottom-end overlap): wa-platform live token-native architecture */}
+          {/* Card 2 (Bottom-end overlap): Vitrin storefront */}
           <motion.div
             style={interactive ? { x: midX, y: midY } : undefined}
             className="absolute bottom-[2px] end-0 z-30 w-[65%]"
@@ -175,8 +172,8 @@ export function HomeHeroShowcase({
             <div className="motion-enter" style={enterDelay(360)}>
               <div className="hero-float-alt">
                 <Link
-                  href={waPlatform.href}
-                  aria-label={`${waPlatform.title} — ${caseStudyLabel}`}
+                  href={vitrin.href}
+                  aria-label={`${vitrin.title} — ${caseStudyLabel}`}
                   className={cn(
                     "group block rounded-xl transition-[transform,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
                     isRtl
@@ -185,21 +182,17 @@ export function HomeHeroShowcase({
                   )}
                 >
                   <BrowserFrame
-                    label={waPlatform.browserLabel}
+                    label={vitrin.browserLabel}
                     className="hero-frame-shadow-secondary border-border-strong/80 transition-colors duration-200 group-hover:border-primary-border"
                   >
-                    <WaPlatformCover
-                      copy={waCoverCopy}
-                      alt={waPlatform.coverAlt}
-                      variant="card"
-                    />
+                    <Image src={vitrin.coverSrc} alt={vitrin.coverAlt} fill sizes="(max-width: 1024px) 92vw, 360px" className="object-cover object-top" />
                   </BrowserFrame>
                 </Link>
               </div>
             </div>
           </motion.div>
 
-          {/* Card 3 (Bottom-start foreground phone): Khaled's Lessons mobile view */}
+          {/* Card 3 (Bottom-start foreground phone): restaurant menu */}
           <motion.div
             style={interactive ? { x: frontX, y: frontY } : undefined}
             className="absolute bottom-[12px] start-0 z-40 w-[134px] xl:w-[142px]"
@@ -210,8 +203,8 @@ export function HomeHeroShowcase({
                 style={{ animationDelay: "-3.2s" }}
               >
                 <Link
-                  href={khaled.href}
-                  aria-label={`${khaled.title} — ${caseStudyLabel}`}
+                  href={restaurant.href}
+                  aria-label={`${restaurant.title} — ${caseStudyLabel}`}
                   className={cn(
                     "group block rounded-[22px] transition-transform duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
                     isRtl
@@ -222,8 +215,8 @@ export function HomeHeroShowcase({
                   <PhoneFrame className="hero-frame-shadow-secondary max-w-none rounded-[22px] border border-border-strong bg-surface-2/95 p-1.5 transition-colors duration-200 group-hover:border-primary-border">
                     <div className="relative aspect-[9/16.2] w-full overflow-hidden rounded-[15px]">
                       <Image
-                        src={khaled.mobileSrc}
-                        alt={khaled.mobileAlt}
+                        src={restaurant.mobileSrc}
+                        alt={restaurant.mobileAlt}
                         fill
                         priority
                         sizes="160px"
@@ -263,8 +256,8 @@ export function HomeHeroShowcase({
 
           {/* Compact mobile phone peek nestled inside the lower-end corner */}
           <Link
-            href={khaled.href}
-            aria-label={`${khaled.title} — ${caseStudyLabel}`}
+            href={restaurant.href}
+            aria-label={`${restaurant.title} — ${caseStudyLabel}`}
             className={cn(
               "group absolute -bottom-5 end-2 z-20 block w-[98px] rounded-[18px] ring-2 ring-background/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:-bottom-6 sm:end-4 sm:w-[118px]",
               isRtl ? "-rotate-2" : "rotate-2"
@@ -273,8 +266,8 @@ export function HomeHeroShowcase({
             <PhoneFrame className="hero-frame-shadow-secondary max-w-none rounded-[18px] border border-border-strong bg-surface-2 p-1">
               <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[12px]">
                 <Image
-                  src={khaled.mobileSrc}
-                  alt={khaled.mobileAlt}
+                  src={restaurant.mobileSrc}
+                  alt={restaurant.mobileAlt}
                   fill
                   sizes="120px"
                   className="object-cover object-top dark:brightness-[0.95] dark:contrast-[1.03]"
@@ -286,19 +279,15 @@ export function HomeHeroShowcase({
 
         <div className="motion-enter mt-9 sm:mt-11" style={enterDelay(360)}>
           <Link
-            href={waPlatform.href}
-            aria-label={`${waPlatform.title} — ${caseStudyLabel}`}
+            href={vitrin.href}
+            aria-label={`${vitrin.title} — ${caseStudyLabel}`}
             className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <BrowserFrame
-              label={waPlatform.browserLabel}
+              label={vitrin.browserLabel}
               className="hero-frame-shadow-secondary border-border-strong/75"
             >
-              <WaPlatformCover
-                copy={waCoverCopy}
-                alt={waPlatform.coverAlt}
-                variant="card"
-              />
+              <Image src={vitrin.coverSrc} alt={vitrin.coverAlt} fill sizes="(max-width: 640px) 92vw, 540px" className="object-cover object-top" />
             </BrowserFrame>
           </Link>
         </div>
