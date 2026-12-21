@@ -618,14 +618,14 @@ export const projects: readonly Project[] = [
           height: 900,
           device: "desktop",
           alt: {
-            ar: "صفحة المنتج في متجر فيترين وتعرض معرض الصور وخيارات الألوان المصغّرة المرتبطة بكل صورة والمقاس والمواصفات",
-            en: "Vitrin product detail page showing the zoomable gallery, photo-linked color chips, size selector, and specifications",
-            tr: "Yakınlaştırmalı galeri, fotoğrafla eşleşen renk seçenekleri, beden seçici ve teknik detaylarıyla Vitrin ürün sayfası",
+            ar: "صفحة حقيبة كتف في متجر فيترين تعرض معرض الصور وخيارات الألوان المرتبطة بالصور والكمية وتفاصيل المنتج",
+            en: "Vitrin shoulder bag detail page showing the image gallery, photo-linked color choices, quantity control, and product details",
+            tr: "Görsel galerisi, fotoğrafla eşleşen renk seçenekleri, adet kontrolü ve ürün detaylarıyla Vitrin omuz çantası sayfası",
           },
           caption: {
-            ar: "صفحة المنتج — اختيار اللون ينقل المعرض مباشرة لصورته المطابقة (4 / 5)، مع تكبير عند التمرير والمقاسات والمواصفات.",
-            en: "Product detail page — selecting a color jumps directly to its matching photo (4 / 5), alongside hover zoom, sizes, and specs.",
-            tr: "Ürün sayfası — renk seçildiğinde galeri doğrudan eşleşen fotoğrafa (4 / 5) geçer; yakınlaştırma, beden ve detaylar yer alır.",
+            ar: "صفحة حقيبة الكتف — معرض صور مع خيارات ألوان مرتبطة بالصور، والتحكم بالكمية وتفاصيل المنتج.",
+            en: "Shoulder bag detail page — image gallery with photo-linked color choices, quantity control, and product details.",
+            tr: "Omuz çantası sayfası — fotoğrafla eşleşen renk seçenekleri, adet kontrolü ve ürün detayları.",
           },
         },
         {
@@ -634,9 +634,9 @@ export const projects: readonly Project[] = [
           height: 900,
           device: "desktop",
           alt: {
-            ar: "درج السلة الجانبي المنزلق في متجر فيترين مع شارات المقاس واللون والتحكم بالكمية والمجموع الفرعي",
-            en: "RTL slide-over cart drawer in Vitrin showing selected size and color chips, quantity controls, subtotal, and checkout action",
-            tr: "Seçili beden ve renk etiketleri, adet kontrolü, ara toplam ve ödeme düğmesiyle Vitrin yan sepet çekmecesi",
+            ar: "درج السلة الجانبي في متجر فيترين يعرض حقيبة كتف مع اللون المحدد والتحكم بالكمية والمجموع الفرعي",
+            en: "RTL slide-over cart drawer in Vitrin showing a shoulder bag, selected color, quantity controls, subtotal, and checkout action",
+            tr: "Omuz çantası, seçili renk, adet kontrolü, ara toplam ve ödeme düğmesiyle Vitrin yan sepet çekmecesi",
           },
           caption: {
             ar: "درج السلة الجانبي — ينزلق من طرف الشاشة متوافقاً مع RTL ويعرض الخيارات المختارة وتعديل الكمية والمجموع وزر إتمام الطلب.",
